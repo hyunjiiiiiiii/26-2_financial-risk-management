@@ -47,7 +47,7 @@ git push -u origin member/2
 ```
 
 - GitHub에서 PR을 `member/2 → main`으로 만듭니다. 설명은 구현한 내용을 한두 줄로 적으면 충분합니다.
-- 이 단계는 AI에게 "담당 파일만 commit하고 push해줘"라고 맡겨도 됩니다.
+- commit과 push는 AI에게 맡겨도 됩니다. 담당 파일만 포함됐는지 확인하세요.
 - PR을 연 뒤 다시 push하면 같은 PR에 반영됩니다.
 
 ## 통합 에디터
