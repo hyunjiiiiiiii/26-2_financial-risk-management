@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 10. Portfolio Selection</title>
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <!-- CHAPTER_CSS_START -->
+  <style>
+    /* 필요할 때만 추가. 모든 선택자는 .chapter-ch10 범위로 제한 */
+  </style>
+  <!-- CHAPTER_CSS_END -->
+</head>
+<body>
+  <main id="preview-main">
+    <!-- CHAPTER_CONTENT_START -->
+    <article class="chapter chapter-ch10" data-chapter="ch10">
+      <header>
+        <div class="meta"><span class="badge">제3부 · Chapter 10</span><span class="badge">강의노트: 10번 Section 1–5 (p.1–11, Section 6 CAPM 이전까지)</span></div>
+        <h1>Portfolio Selection · 포트폴리오 선택</h1>
+        <p class="todo">학습 목표 및 소개: 담당 강의노트에서 보완하고자 하는 학습 내용을 작성합니다.</p>
+        <div class="note"><b>담당 범위 (분담안 기준)</b> · 10_Lec_CAPM.pdf<ul><li>Portfolio of a Risky Asset and a Risk-Free Asset</li><li>Portfolio of Two Risky Assets</li><li>Portfolio of Two Risky Assets and a Risk-Free Asset</li><li>Portfolio of n Risky Assets</li><li>위험자산 및 무위험자산을 포함한 포트폴리오 선택</li><li>Numerical Procedure in Portfolio Selection</li></ul>
+        아래 절 구성은 예시입니다. 강의노트 주제에 맞게 절을 나누고, 개념·수식·시각화를 한 절 안에 함께 배치해도 됩니다. 작업 방법은 templates/chapter_template.html 과 chapters/ch04.html 을 참고하세요.</div>
+      </header>
+
+      <section id="ch10-s1">
+        <h2>10.1 핵심 개념</h2>
+        <p class="todo">직관적인 설명과 근거 강의노트 페이지</p>
+      </section>
+
+      <section id="ch10-s2">
+        <h2>10.2 수식과 기호</h2>
+        <p class="todo">MathML 수식, 기호표 (강의노트의 정의·가정·표기 유지)</p>
+      </section>
+
+      <section id="ch10-s3">
+        <h2>10.3 인터랙티브 시각화</h2>
+        <p class="todo">입력 UI(단위·범위 표시)와 SVG/Canvas 그래프 (축·범례·단위 포함)</p>
+      </section>
+
+      <section id="ch10-s4">
+        <h2>10.4 계산 예제</h2>
+        <p class="todo">문제, 가정, 단계별 풀이, 결과 해석</p>
+      </section>
+
+      <section id="ch10-quiz">
+        <h2>10.5 확인 퀴즈</h2>
+        <p class="todo">선택형 또는 입력형 문제, 즉시 채점, 정답 및 해설</p>
+      </section>
+
+      <section id="ch10-ai">
+        <h2>10.6 AI 활용 및 검증</h2>
+        <p class="todo">실제 사용한 AI 도구, 활용 내용, 검증 방법, 수정 사항</p>
+      </section>
+
+      <section id="ch10-ref">
+        <h2>10.7 참고자료</h2>
+        <p class="todo">강의노트 페이지 및 외부 자료 출처</p>
+      </section>
+    </article>
+    <!-- CHAPTER_CONTENT_END -->
+  </main>
+  <script src="../assets/js/common.js"></script>
+  <!-- CHAPTER_JS_START -->
+  <script>
+    window.Textbook.registerChapter('ch10', function init(root) {
+      'use strict';
+      var ui = window.Textbook.ui;
+      var $ = function (name) { return root.querySelector('#ch10-' + name); };
+      // 이 장의 인터랙티브 기능을 여기에 작성합니다. (예시: templates/chapter_template.html, chapters/ch04.html)
+
+      return function cleanup() {
+        // 위에서 추가한 이벤트 리스너, ResizeObserver, setInterval 등을 여기서 정리합니다.
+      };
+    });
+  </script>
+  <!-- CHAPTER_JS_END -->
+  <script>
+    window.Textbook.mountChapter('ch10', document.querySelector('.chapter-ch10'));
+  </script>
+</body>
+</html>

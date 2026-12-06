@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 5. Theory of Immunization</title>
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <!-- CHAPTER_CSS_START -->
+  <style>
+    /* 필요할 때만 추가. 모든 선택자는 .chapter-ch05 범위로 제한 */
+  </style>
+  <!-- CHAPTER_CSS_END -->
+</head>
+<body>
+  <main id="preview-main">
+    <!-- CHAPTER_CONTENT_START -->
+    <article class="chapter chapter-ch05" data-chapter="ch05">
+      <header>
+        <div class="meta"><span class="badge">제1부 · Chapter 5</span><span class="badge">강의노트: 5번 전체 (p.1–24)</span></div>
+        <h1>Theory of Immunization · 면역 이론</h1>
+        <p class="todo">학습 목표 및 소개: 담당 강의노트에서 보완하고자 하는 학습 내용을 작성합니다.</p>
+        <div class="note"><b>담당 범위 (분담안 기준)</b> · 5_ImmunizationNote_v1h.pdf<ul><li>Simple Asset Liability Management (ALM)</li><li>Immunization for Single Liability</li><li>Single-liability Immunization Theory</li><li>Multiple Liabilities Immunization</li><li>Redington’s Immunization Theory</li><li>Portfolio Rebalancing</li><li>Immunization Strategy and Optimization</li><li>Other Immunization Techniques</li></ul>
+        아래 절 구성은 예시입니다. 강의노트 주제에 맞게 절을 나누고, 개념·수식·시각화를 한 절 안에 함께 배치해도 됩니다. 작업 방법은 templates/chapter_template.html 과 chapters/ch04.html 을 참고하세요.</div>
+      </header>
+
+      <section id="ch05-s1">
+        <h2>5.1 핵심 개념</h2>
+        <p class="todo">직관적인 설명과 근거 강의노트 페이지</p>
+      </section>
+
+      <section id="ch05-s2">
+        <h2>5.2 수식과 기호</h2>
+        <p class="todo">MathML 수식, 기호표 (강의노트의 정의·가정·표기 유지)</p>
+      </section>
+
+      <section id="ch05-s3">
+        <h2>5.3 인터랙티브 시각화</h2>
+        <p class="todo">입력 UI(단위·범위 표시)와 SVG/Canvas 그래프 (축·범례·단위 포함)</p>
+      </section>
+
+      <section id="ch05-s4">
+        <h2>5.4 계산 예제</h2>
+        <p class="todo">문제, 가정, 단계별 풀이, 결과 해석</p>
+      </section>
+
+      <section id="ch05-quiz">
+        <h2>5.5 확인 퀴즈</h2>
+        <p class="todo">선택형 또는 입력형 문제, 즉시 채점, 정답 및 해설</p>
+      </section>
+
+      <section id="ch05-ai">
+        <h2>5.6 AI 활용 및 검증</h2>
+        <p class="todo">실제 사용한 AI 도구, 활용 내용, 검증 방법, 수정 사항</p>
+      </section>
+
+      <section id="ch05-ref">
+        <h2>5.7 참고자료</h2>
+        <p class="todo">강의노트 페이지 및 외부 자료 출처</p>
+      </section>
+    </article>
+    <!-- CHAPTER_CONTENT_END -->
+  </main>
+  <script src="../assets/js/common.js"></script>
+  <!-- CHAPTER_JS_START -->
+  <script>
+    window.Textbook.registerChapter('ch05', function init(root) {
+      'use strict';
+      var ui = window.Textbook.ui;
+      var $ = function (name) { return root.querySelector('#ch05-' + name); };
+      // 이 장의 인터랙티브 기능을 여기에 작성합니다. (예시: templates/chapter_template.html, chapters/ch04.html)
+
+      return function cleanup() {
+        // 위에서 추가한 이벤트 리스너, ResizeObserver, setInterval 등을 여기서 정리합니다.
+      };
+    });
+  </script>
+  <!-- CHAPTER_JS_END -->
+  <script>
+    window.Textbook.mountChapter('ch05', document.querySelector('.chapter-ch05'));
+  </script>
+</body>
+</html>

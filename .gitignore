@@ -1,0 +1,28 @@
+# 기획 자료 (분담안 PDF, 작업 지시서, 원본 HTML 초안): 로컬에만 보관
+plan/
+
+# 빌드 결과물: 통합 에디터가 python build.py 로 생성
+dist/
+.textbook-*.tmp
+
+# 강의노트 원본, Notion 내보내기 등 저작권/개인정보 자료
+lecture_notes/
+*.pdf
+*.zip
+
+# 비밀값
+.env
+.env.*
+*.key
+
+# OS / 에디터 / Python
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+venv/

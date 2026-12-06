@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter N. 제목 (템플릿)</title>
+  <!--
+    ======================= 공통 Chapter 템플릿 =======================
+    이 파일은 "참고용 예시"입니다. 실제 작업은 chapters/chXX.html (본인 담당 파일)에서 합니다.
+    아래 예시 코드(슬라이더, 그래프, 예제, 퀴즈)를 필요한 만큼 복사해서 쓰세요.
+    복사할 때 'chXX' 를 본인 장 번호(예: ch01)로 모두 바꿔야 합니다.
+
+    규칙 요약 (자세한 내용은 docs/GUIDELINES.md)
+      1. 마커 주석(CHAPTER_..._START / _END)은 지우거나 바꾸지 않습니다.
+      2. 모든 id 와 radio name 은 'chXX-' 로 시작합니다.
+      3. CSS 선택자는 모두 '.chapter-chXX' 로 시작합니다.
+      4. JS 는 window.Textbook.registerChapter('chXX', function init(root) {...}) 안에만 작성합니다.
+      5. 문서 전체가 아니라 root.querySelector(...) 로 요소를 찾습니다.
+    ===================================================================
+  -->
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <!-- CHAPTER_CSS_START -->
+  <style>
+    /* 필요할 때만 추가. 모든 선택자는 .chapter-chXX 범위로 제한 */
+    .chapter-chXX .chXX-big{font-size:18px}
+  </style>
+  <!-- CHAPTER_CSS_END -->
+</head>
+<body>
+  <main id="preview-main">
+    <!-- CHAPTER_CONTENT_START -->
+    <article class="chapter chapter-chXX" data-chapter="chXX">
+      <header>
+        <div class="meta"><span class="badge">제N부 · Chapter N</span><span class="badge">강의노트: N번 (p.?–?)</span></div>
+        <h1>English Title · 한글 제목</h1>
+        <p>학습 목표 및 소개: 이 장에서 강의노트의 어떤 부분을 보완하는지 2–3문장으로 씁니다.</p>
+      </header>
+
+      <section id="chXX-s1">
+        <h2>N.1 핵심 개념 (예시)</h2>
+        <p>직관적인 설명을 쓰고, 근거가 되는 강의노트 페이지를 밝힙니다. <span class="hint">(강의노트 p.3)</span></p>
+        <div class="note">강조하고 싶은 핵심 메시지는 note 상자에 넣습니다.</div>
+        <div class="todo">아직 쓰지 않은 부분은 이렇게 todo 상자로 표시합니다. 완성되면 지웁니다.</div>
+      </section>
+
+      <section id="chXX-s2">
+        <h2>N.2 수식과 기호 (예시)</h2>
+        <p>수식은 MathML 로 씁니다. 강의노트의 기호를 그대로 사용하세요.</p>
+        <math display="block"><mi>F</mi><mi>V</mi><mo>=</mo><mi>P</mi><mi>V</mi><mo>·</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow><mi>n</mi></msup></math>
+        <div class="scroll"><table>
+          <tr><th>기호</th><th>뜻</th></tr>
+          <tr><td>r</td><td>연이자율</td></tr>
+          <tr><td>n</td><td>기간 (년)</td></tr>
+        </table></div>
+      </section>
+
+      <section id="chXX-s3">
+        <h2>N.3 인터랙티브 시각화 (예시 · 교체용)</h2>
+        <div class="ctrl">
+          <div><label for="chXX-demo-rate">이자율 r (0–10%) <output id="chXX-demo-rate-out" for="chXX-demo-rate"></output></label><input type="range" id="chXX-demo-rate" min="0" max="10" step="0.5" value="5"></div>
+          <div><label for="chXX-demo-n">기간 n (1–30년) <output id="chXX-demo-n-out" for="chXX-demo-n"></output></label><input type="range" id="chXX-demo-n" min="1" max="30" step="1" value="10"></div>
+        </div>
+        <div class="kpi" aria-live="polite"><div><span>100원의 미래가치</span><b id="chXX-demo-fv"></b></div></div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>FV(t) = 100(1+r)<sup>t</sup></span></div>
+        <div class="fig" id="chXX-demo-fig"><svg role="img" aria-label="시점별 미래가치 그래프"></svg></div>
+        <p class="hint">축 이름, 단위, 범례를 꼭 넣습니다. 그래프 색은 style="stroke:var(--cob)" 처럼 공통 색 변수를 씁니다 (다크 테마 자동 대응).</p>
+      </section>
+
+      <section id="chXX-s4">
+        <h2>N.4 계산 예제 (예시)</h2>
+        <p><b>문제.</b> 100원을 연 5%로 2년 예치하면 얼마가 되는가?</p>
+        <button type="button" class="pri" id="chXX-ex-next">다음 단계 보기</button> <button type="button" id="chXX-ex-reset">처음부터</button>
+        <div class="step"><h3>1단계 · 가정</h3><p>연 1회 복리, 세금·수수료 없음.</p></div>
+        <div class="step"><h3>2단계 · 계산</h3><p>100 × 1.05² = <b class="num">110.25</b></p></div>
+        <div class="step"><h3>3단계 · 해석</h3><p>이자에도 이자가 붙어 단리(110)보다 0.25 많습니다.</p></div>
+      </section>
+
+      <section id="chXX-quiz">
+        <h2>N.5 확인 퀴즈 (예시)</h2>
+        <div id="chXX-quiz-box"></div>
+      </section>
+
+      <section id="chXX-ai">
+        <h2>N.6 AI 활용 및 검증</h2>
+        <p class="hint">실제로 한 일만 적습니다. 지어낸 검증 기록은 쓰지 않습니다.</p>
+        <div class="scroll"><table><tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
+          <tr><td>(예: Claude, ChatGPT)</td><td>(예: 예제 초안)</td><td>(예: Python 재계산, 강의노트 p.5 대조)</td><td>(예: 기호 r → i 로 수정)</td></tr>
+        </table></div>
+      </section>
+
+      <section id="chXX-ref">
+        <h2>N.7 참고자료</h2>
+        <ul><li>강의노트: 파일명, 페이지</li><li>외부 자료: 저자, 제목, 링크, 확인 날짜</li></ul>
+      </section>
+    </article>
+    <!-- CHAPTER_CONTENT_END -->
+  </main>
+  <script src="../assets/js/common.js"></script>
+  <!-- CHAPTER_JS_START -->
+  <script>
+    window.Textbook.registerChapter('chXX', function init(root) {
+      'use strict';
+      var ui = window.Textbook.ui;
+      var $ = function (name) { return root.querySelector('#chXX-' + name); };
+
+      /* --- 예시 입력 (교체용) --- */
+      var rate = $('demo-rate'), n = $('demo-n');
+      function fv(r, t) { return 100 * Math.pow(1 + r, t); }
+      function draw() {
+        var s = $('demo-fig').querySelector('svg'), W = s.clientWidth, H = s.clientHeight;
+        if (!W || !H) return;                                   // 화면에 안 보이면 그리지 않음
+        var r = +rate.value / 100, N = +n.value, L = 52, R = 16, Tp = 16, B = 36;
+        var max = fv(r, N), X = function (t) { return L + t / N * (W - L - R); }, Y = function (v) { return Tp + (1 - v / max) * (H - Tp - B); };
+        var pts = []; for (var t = 0; t <= N; t++) pts.push(X(t).toFixed(1) + ',' + Y(fv(r, t)).toFixed(1));
+        s.innerHTML =
+          '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" style="stroke:var(--line)"/>' +
+          '<polyline fill="none" stroke-width="2" style="stroke:var(--cob)" points="' + pts.join(' ') + '"/>' +
+          '<text x="' + (W - R) + '" y="' + (H - 8) + '" font-size="11" text-anchor="end" style="fill:var(--sub)">시점 t (년)</text>' +
+          '<text x="' + (L - 6) + '" y="' + (Tp + 10) + '" font-size="11" text-anchor="end" style="fill:var(--sub)">' + ui.fmt(max, 0) + '</text>' +
+          '<text x="' + (L - 6) + '" y="' + (H - B) + '" font-size="11" text-anchor="end" style="fill:var(--sub)">0</text>';
+      }
+      function update() {
+        $('demo-rate-out').textContent = (+rate.value).toFixed(1) + '%';
+        $('demo-n-out').textContent = n.value + '년';
+        $('demo-fv').textContent = ui.fmt(fv(+rate.value / 100, +n.value), 2) + '원';  // NaN/Infinity 는 '–' 로 표시됨
+        draw();
+      }
+      rate.addEventListener('input', update);
+      n.addEventListener('input', update);
+      var stopResize = ui.observeResize($('demo-fig'), draw);
+
+      /* --- 단계별 예제 --- */
+      var stopSteps = ui.setupSteps({ steps: root.querySelectorAll('#chXX-s4 .step'), next: $('ex-next'), reset: $('ex-reset') });
+
+      /* --- 퀴즈: a 는 정답 보기의 번호(0부터 시작) --- */
+      var stopQuiz = ui.setupQuiz($('quiz-box'), [
+        { q: '연 5% 복리로 2년 뒤 100원은?', o: ['110', '110.25', '105'], a: 1, x: '100 × 1.05² = 110.25 입니다.' }
+      ], 'chXX-quiz');
+
+      update();
+
+      /* 장을 떠날 때 실행됨: 추가한 이벤트·타이머를 모두 정리 */
+      return function cleanup() {
+        rate.removeEventListener('input', update);
+        n.removeEventListener('input', update);
+        stopResize(); stopSteps(); stopQuiz();
+      };
+    });
+  </script>
+  <!-- CHAPTER_JS_END -->
+  <script>
+    window.Textbook.mountChapter('chXX', document.querySelector('.chapter-chXX'));
+  </script>
+</body>
+</html>

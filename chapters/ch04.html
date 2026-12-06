@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 4. Duration &amp; Convexity</title>
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <!-- CHAPTER_CSS_START -->
+  <style>
+    /* Chapter 4 전용 스타일. 모든 선택자는 .chapter-ch04 로 시작해야 합니다. */
+    .chapter-ch04 .ch04-seesaw-hint{margin-top:4px}
+  </style>
+  <!-- CHAPTER_CSS_END -->
+</head>
+<body>
+  <main id="preview-main">
+    <!-- CHAPTER_CONTENT_START -->
+    <article class="chapter chapter-ch04" data-chapter="ch04">
+      <header>
+        <div class="meta"><span class="badge">제1부 · Chapter 4</span><span class="badge">강의노트: 4번 전체 (p.1–33)</span></div>
+        <h1>Duration &amp; Convexity · 듀레이션과 볼록성</h1>
+        <p>금리가 조금 움직였을 때 채권가격이 얼마나 변하는지를 숫자 하나(듀레이션)로 요약하고, 그 근사가 어디서 틀리는지(볼록성)까지 확인합니다.</p>
+        <div class="note">이 장은 공통 템플릿이 어떻게 동작하는지 보여 주는 <b>예시</b>입니다. 내용은 담당자(팀원 3)가 강의노트 4번에 맞춰 새로 작성합니다.</div>
+      </header>
+
+      <section id="ch04-s1">
+        <h2>4.1 맥컬리 듀레이션: 현금흐름의 무게중심</h2>
+        <p>맥컬리 듀레이션은 각 현금흐름이 들어오는 시점 t를, 그 현금흐름의 현재가치 비중으로 가중평균한 값입니다. 아래 그림처럼 막대(현재가치 비중)를 시간축 위에 올려놓았을 때 시소가 균형을 이루는 점이 바로 듀레이션입니다.</p>
+        <math display="block"><mi>D</mi><mo>=</mo><mfrac><mn>1</mn><mi>P</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>t</mi><mo>·</mo><mfrac><msub><mi>CF</mi><mi>t</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mi>t</mi></msup></mfrac><mo>,</mo><mspace width="1em"></mspace><msup><mi>D</mi><mo>*</mo></msup><mo>=</mo><mfrac><mi>D</mi><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow></mfrac></math>
+        <div class="scroll"><table>
+          <tr><th>기호</th><th>뜻</th><th>기호</th><th>뜻</th></tr>
+          <tr><td>P</td><td>채권가격 (현금흐름 현재가치 합)</td><td>CF<sub>t</sub></td><td>t시점 현금흐름 (쿠폰, 만기에는 쿠폰+액면)</td></tr>
+          <tr><td>y</td><td>만기수익률 (연복리)</td><td>T</td><td>만기 (년)</td></tr>
+          <tr><td>D</td><td>맥컬리 듀레이션 (년)</td><td>D*</td><td>수정듀레이션 (가격의 수익률 민감도)</td></tr>
+        </table></div>
+        <div class="ctrl">
+          <div><label for="ch04-sc">쿠폰이자율 c (0–12%) <b id="ch04-oc"></b></label><input type="range" id="ch04-sc" min="0" max="12" step="0.5" value="5"></div>
+          <div><label for="ch04-sT">만기 T (1–30년) <b id="ch04-oT"></b></label><input type="range" id="ch04-sT" min="1" max="30" step="1" value="10"></div>
+          <div><label for="ch04-sy">수익률 y (1–15%) <b id="ch04-oy"></b></label><input type="range" id="ch04-sy" min="1" max="15" step="0.25" value="6"></div>
+        </div>
+        <div class="kpi" aria-live="polite"><div><span>가격 P</span><b id="ch04-kP"></b></div><div><span>맥컬리 D (년)</span><b id="ch04-kD"></b></div><div><span>수정 D*</span><b id="ch04-kM"></b></div><div><span>볼록성 C</span><b id="ch04-kC"></b></div></div>
+        <div class="fig" id="ch04-f1"><svg role="img" aria-label="시점별 현금흐름 현재가치 비중 막대와 그 무게중심인 듀레이션"></svg></div>
+        <p class="hint ch04-seesaw-hint">해볼 것: 쿠폰을 0으로 내리면(무이표채) 균형점이 만기와 같아집니다. 쿠폰을 올리면 앞쪽 막대가 무거워져 균형점이 앞으로 옵니다.</p>
+      </section>
+
+      <section id="ch04-s2">
+        <h2>4.2 볼록성: 직선 근사가 틀리는 만큼</h2>
+        <p>수정듀레이션은 가격-수익률 곡선의 접선 기울기 <i>dP/dy</i>를 가격 P로 나누고 부호를 바꾼 값입니다. 즉 접선의 기울기 그 자체가 아니라 <b>가격 대비 상대적인(정규화된) 음의 기울기</b>이며, 1차 근사(주황 점선)는 그 접선을 따라가는 직선입니다. 실제 곡선은 아래로 볼록하기 때문에, 수익률 변화 Δy가 커질수록 접선과 곡선 사이가 벌어집니다. 2차항(볼록성)을 더하면 이 간격이 대부분 메워집니다.</p>
+        <math display="block"><msup><mi>D</mi><mo>*</mo></msup><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>P</mi></mfrac><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>y</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mi>P</mi></mfrac><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>P</mi></mrow><mrow><mi>d</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></math>
+        <math display="block"><mfrac><mrow><mi>Δ</mi><mi>P</mi></mrow><mi>P</mi></mfrac><mo>≈</mo><mo>−</mo><msup><mi>D</mi><mo>*</mo></msup><mi>Δ</mi><mi>y</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><mrow><mo>(</mo><mi>Δ</mi><mi>y</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="1em"></mspace><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>P</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mfrac><msub><mi>CF</mi><mi>t</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mi>t</mi></msup></mfrac></math>
+        <div class="ctrl"><div><label for="ch04-sd">수익률 변화 Δy (−300~+300bp) <b id="ch04-od"></b></label><input type="range" id="ch04-sd" min="-300" max="300" step="25" value="150"></div><div class="hint" style="align-self:end">채권 조건은 4.1의 슬라이더를 그대로 사용합니다. 1bp = 0.01%p.</div></div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>실제 가격 P(y)</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>듀레이션 근사</span><span><i style="border-color:var(--grn);border-top-style:dotted"></i>듀레이션 + 볼록성</span><span><i style="border-color:var(--sub);border-top-style:dashed"></i>y + Δy 위치</span></div>
+        <div class="fig" id="ch04-f2"><svg role="img" aria-label="가격-수익률 곡선과 1차, 2차 근사 비교"></svg></div>
+        <div class="scroll"><table><tr><th>가격 변화율 ΔP/P</th><th class="r">값</th><th class="r">실제와의 오차</th></tr><tbody id="ch04-tb2"></tbody></table></div>
+      </section>
+
+      <section id="ch04-s3">
+        <h2>4.3 계산 예제</h2>
+        <p><b>문제.</b> 액면 100, 쿠폰이자율 5%(연 1회), 만기 3년 채권의 만기수익률이 6%입니다. 가격, 맥컬리 듀레이션, 수정듀레이션, 볼록성을 구하고, 수익률이 7%로 오를 때 가격 변화율을 근사해 보세요.</p>
+        <button type="button" class="pri" id="ch04-nx">다음 단계 보기</button> <button type="button" id="ch04-rs">처음부터</button>
+        <div class="step"><h3>1단계 · 현금흐름과 현재가치</h3><div class="scroll"><table><tr><th>t</th><th class="r">CF<sub>t</sub></th><th class="r">PV = CF/(1.06)<sup>t</sup></th><th class="r">t·PV</th><th class="r">t(t+1)·PV</th></tr>
+          <tr><td>1</td><td class="r">5</td><td class="r">4.7170</td><td class="r">4.7170</td><td class="r">9.4340</td></tr>
+          <tr><td>2</td><td class="r">5</td><td class="r">4.4500</td><td class="r">8.9000</td><td class="r">26.6999</td></tr>
+          <tr><td>3</td><td class="r">105</td><td class="r">88.1600</td><td class="r">264.4801</td><td class="r">1057.9203</td></tr>
+          <tr><th>합</th><td></td><td class="r"><b>97.3270</b></td><td class="r">278.0970</td><td class="r">1094.0542</td></tr></table></div>
+          <p class="hint">표의 값은 소수 넷째 자리 반올림. 합계는 반올림 전 값으로 계산했습니다.</p></div>
+        <div class="step"><h3>2단계 · 가격과 듀레이션</h3><p>P = 97.3270, D = 278.0970 / 97.3270 = <b class="num">2.8573년</b>, D* = 2.8573 / 1.06 = <b class="num">2.6956</b></p></div>
+        <div class="step"><h3>3단계 · 볼록성</h3><p>C = 1094.0542 / (97.3270 × 1.06²) = <b class="num">10.0045</b></p></div>
+        <div class="step"><h3>4단계 · Δy = +1%p일 때 비교</h3><div class="scroll"><table><tr><th>방법</th><th class="r">ΔP/P</th></tr>
+          <tr><td>실제 (7%로 재계산, P = 94.7514)</td><td class="r">−2.6464%</td></tr>
+          <tr><td>듀레이션 근사 −D*Δy</td><td class="r">−2.6956%</td></tr>
+          <tr><td>듀레이션 + 볼록성</td><td class="r">−2.6456%</td></tr></table></div>
+          <p>듀레이션만 쓰면 하락폭을 약 0.049%p 과대평가하고, 볼록성을 더하면 오차가 약 0.0008%p(소수 셋째 자리 반올림 시 0.001%p)로 줄어듭니다.</p></div>
+      </section>
+
+      <section id="ch04-s4">
+        <h2>4.4 확인 퀴즈</h2>
+        <div id="ch04-quiz"></div>
+      </section>
+
+      <section id="ch04-s5">
+        <h2>4.5 AI 활용 및 검증</h2>
+        <div class="note ai">아래 표는 기록 형식 <b>예시</b>입니다. 실제 작업 내용으로 교체하세요.</div>
+        <div class="scroll"><table><tr><th>항목</th><th>AI 초안</th><th>검증 방법</th><th>결과</th></tr>
+          <tr><td>예제 가격 P</td><td>97.33</td><td>Python으로 현재가치 합 재계산</td><td>97.3270 일치</td></tr>
+          <tr><td>볼록성 공식</td><td>Σt(t+1)PV / (P(1+y)²)</td><td>강의노트 식과 대조</td><td>일치</td></tr>
+        </table></div>
+      </section>
+    </article>
+    <!-- CHAPTER_CONTENT_END -->
+  </main>
+  <script src="../assets/js/common.js"></script>
+  <!-- CHAPTER_JS_START -->
+  <script>
+    window.Textbook.registerChapter('ch04', function init(root) {
+      'use strict';
+      var ui = window.Textbook.ui;
+      var $ = function (name) { return root.querySelector('#ch04-' + name); };
+
+      /* 채권 계산: 액면 100, 연 1회 쿠폰, 연복리 수익률 y */
+      function bond(c, T, y) {
+        var P = 0, w = 0, cx = 0, pv = [];
+        for (var t = 1; t <= T; t++) {
+          var v = (100 * c + (t === T ? 100 : 0)) / Math.pow(1 + y, t);
+          pv.push(v); P += v; w += t * v; cx += t * (t + 1) * v;
+        }
+        return { pv: pv, P: P, D: w / P, M: w / P / (1 + y), C: cx / (P * Math.pow(1 + y, 2)) };
+      }
+      function price(c, T, y) { return bond(c, T, y).P; }
+
+      var S = { c: 0.05, T: 10, y: 0.06, d: 0.015 };
+
+      function drawSeesaw() {
+        var s = $('f1').querySelector('svg');
+        var W = s.clientWidth, H = s.clientHeight;
+        if (!W || !H) return;
+        var L = 40, R = 20, Tp = 36, B = 54, pw = W - L - R, ph = H - Tp - B;
+        var b = bond(S.c, S.T, S.y), wts = b.pv.map(function (v) { return v / b.P; }), mx = Math.max.apply(null, wts);
+        var x = function (t) { return L + (t - 0.5) / S.T * pw; }, bw = Math.min(24, pw / S.T * 0.6), base = Tp + ph;
+        var step = S.T > 15 ? 5 : S.T > 8 ? 2 : 1, small = W < 520;
+        var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + base + '" y2="' + base + '" style="stroke:var(--ink)" stroke-width="2"/>';
+        wts.forEach(function (w, k) {
+          var t = k + 1, h = w / mx * ph;
+          g += '<rect x="' + (x(t) - bw / 2) + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="3" style="fill:var(--cob)" opacity="' + (t === S.T ? 1 : 0.55) + '"/>';
+          if (t % step === 0 || t === 1) g += '<text x="' + x(t) + '" y="' + (base + 18) + '" font-size="12" text-anchor="middle" style="fill:var(--sub)">' + t + '</text>';
+          if (!small && (S.T <= 12 || t === S.T)) g += '<text x="' + x(t) + '" y="' + (base - h - 6) + '" font-size="11" text-anchor="middle" style="fill:var(--sub)">' + (w * 100).toFixed(S.T <= 12 ? 1 : 0) + '%</text>';
+        });
+        var fx = x(b.D);
+        g += '<path d="M' + fx + ' ' + (base + 2) + ' L' + (fx - 11) + ' ' + (base + 22) + ' L' + (fx + 11) + ' ' + (base + 22) + 'Z" style="fill:var(--org)"/>';
+        g += '<text x="' + Math.min(Math.max(fx, 70), W - 70) + '" y="' + (base + 40) + '" font-size="13" font-weight="600" text-anchor="middle" style="fill:var(--org)">균형점 D = ' + ui.fmt(b.D, 2) + '년</text>';
+        g += '<text x="' + L + '" y="20" font-size="12" style="fill:var(--sub)">막대 = 현금흐름 현재가치 비중 (가로축: 시점 t, 년)</text>';
+        s.innerHTML = g;
+      }
+
+      function drawCurve() {
+        var s = $('f2').querySelector('svg');
+        var W = s.clientWidth, H = s.clientHeight;
+        if (!W || !H) return;
+        var L = 52, R = 20, Tp = 20, B = 40, pw = W - L - R, ph = H - Tp - B;
+        var b = bond(S.c, S.T, S.y), lo = Math.max(0.0025, S.y - 0.04), hi = S.y + 0.04, ys = [];
+        for (var v = lo; v <= hi + 1e-9; v += 0.001) ys.push(v);
+        var act = ys.map(function (v) { return price(S.c, S.T, v); });
+        var dur = ys.map(function (v) { return b.P * (1 - b.M * (v - S.y)); });
+        var cv = ys.map(function (v) { return b.P * (1 - b.M * (v - S.y) + 0.5 * b.C * Math.pow(v - S.y, 2)); });
+        var all = act.concat(dur, cv), mn = Math.min.apply(null, all), mxv = Math.max.apply(null, all);
+        var X = function (v) { return L + (v - lo) / (hi - lo) * pw; }, Y = function (p) { return Tp + (mxv - p) / (mxv - mn) * ph; };
+        var line = function (arr, col, dash) {
+          return '<polyline fill="none" style="stroke:var(' + col + ')" stroke-width="2" stroke-linejoin="round" ' + (dash ? 'stroke-dasharray="' + dash + '"' : '') +
+            ' points="' + arr.map(function (p, k) { return X(ys[k]).toFixed(1) + ',' + Y(p).toFixed(1); }).join(' ') + '"/>';
+        };
+        var g = '';
+        for (var k = 0; k <= 4; k++) {
+          var p = mn + (mxv - mn) * k / 4;
+          g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" style="stroke:var(--line)"/><text x="' + (L - 6) + '" y="' + (Y(p) + 4) + '" font-size="11" text-anchor="end" style="fill:var(--sub)">' + p.toFixed(0) + '</text>';
+        }
+        var tk = W < 520 ? 2 : 1;
+        for (var pc = Math.ceil(lo * 100); pc <= hi * 100 + 1e-9; pc += tk) g += '<text x="' + X(pc / 100) + '" y="' + (H - B + 18) + '" font-size="11" text-anchor="middle" style="fill:var(--sub)">' + pc + '%</text>';
+        var yn = S.y + S.d;
+        if (yn >= lo && yn <= hi) g += '<line x1="' + X(yn) + '" x2="' + X(yn) + '" y1="' + Tp + '" y2="' + (Tp + ph) + '" style="stroke:var(--sub)" stroke-dasharray="3 4"/>';
+        g += line(act, '--cob') + line(dur, '--org', '7 5') + line(cv, '--grn', '2 4');
+        g += '<circle cx="' + X(S.y) + '" cy="' + Y(b.P) + '" r="5" style="fill:var(--cob);stroke:var(--bg)" stroke-width="2"/>';
+        g += '<text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="11" text-anchor="end" style="fill:var(--sub)">수익률 y</text>';
+        g += '<text x="' + (L - 6) + '" y="12" font-size="11" text-anchor="end" style="fill:var(--sub)">가격</text>';
+        s.innerHTML = g;
+        var a = (price(S.c, S.T, yn) - b.P) / b.P * 100, d1 = -b.M * S.d * 100, d2 = d1 + 0.5 * b.C * S.d * S.d * 100;
+        var f = function (val) { return ui.signed(val, 3) + '%'; };
+        $('tb2').innerHTML = '<tr><td>실제 (재계산)</td><td class="r">' + f(a) + '</td><td class="r">–</td></tr>' +
+          '<tr><td>듀레이션 근사</td><td class="r">' + f(d1) + '</td><td class="r">' + f(d1 - a) + 'p</td></tr>' +
+          '<tr><td>듀레이션 + 볼록성</td><td class="r">' + f(d2) + '</td><td class="r">' + f(d2 - a) + 'p</td></tr>';
+      }
+
+      function upd() {
+        S.c = +$('sc').value / 100; S.T = +$('sT').value; S.y = +$('sy').value / 100; S.d = +$('sd').value / 10000;
+        $('oc').textContent = (S.c * 100).toFixed(1) + '%';
+        $('oT').textContent = S.T + '년';
+        $('oy').textContent = (S.y * 100).toFixed(2) + '%';
+        $('od').textContent = ui.signed(S.d * 10000, 0) + 'bp';
+        var b = bond(S.c, S.T, S.y);
+        $('kP').textContent = ui.fmt(b.P, 2); $('kD').textContent = ui.fmt(b.D, 2);
+        $('kM').textContent = ui.fmt(b.M, 2); $('kC').textContent = ui.fmt(b.C, 1);
+        drawSeesaw(); drawCurve();
+      }
+
+      var QZ = [
+        { q: '만기 5년 무이표채의 맥컬리 듀레이션은?', o: ['5년보다 짧다', '정확히 5년', '5년보다 길다'], a: 1, x: '현금흐름이 만기에 한 번뿐이라 무게중심이 만기와 같습니다. 4.1에서 쿠폰을 0으로 내려 확인해 보세요.' },
+        { q: '다른 조건이 같을 때 쿠폰이자율이 높아지면 듀레이션은?', o: ['짧아진다', '변하지 않는다', '길어진다'], a: 0, x: '앞쪽 현금흐름의 비중이 커져 균형점이 앞으로 이동합니다.' },
+        { q: '수익률이 크게 하락할 때 듀레이션만 쓴 근사는 실제 가격 상승을…', o: ['과대평가한다', '정확히 맞힌다', '과소평가한다'], a: 2, x: '곡선이 접선보다 위에 있으므로(양의 볼록성) 실제 상승폭이 더 큽니다. 4.2에서 Δy를 음수로 옮겨 확인해 보세요.' }
+      ];
+
+      var inputs = ['sc', 'sT', 'sy', 'sd'].map($);
+      inputs.forEach(function (el) { el.addEventListener('input', upd); });
+      var stopResize = ui.observeResize([$('f1'), $('f2')], function () { drawSeesaw(); drawCurve(); });
+      var stopSteps = ui.setupSteps({ steps: root.querySelectorAll('#ch04-s3 .step'), next: $('nx'), reset: $('rs') });
+      var stopQuiz = ui.setupQuiz($('quiz'), QZ, 'ch04-quiz');
+      upd();
+
+      return function cleanup() {
+        inputs.forEach(function (el) { el.removeEventListener('input', upd); });
+        stopResize(); stopSteps(); stopQuiz();
+      };
+    });
+  </script>
+  <!-- CHAPTER_JS_END -->
+  <script>
+    window.Textbook.mountChapter('ch04', document.querySelector('.chapter-ch04'));
+  </script>
+</body>
+</html>

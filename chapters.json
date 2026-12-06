@@ -1,0 +1,105 @@
+{
+  "title": "통계적 위험 관리 인터랙티브 보조교재",
+  "subtitle": "[26-2] 통계적 위험 관리 · 기말 팀 과제",
+  "status_labels": {
+    "planned": "작성 예정",
+    "draft": "작성 중",
+    "sample": "예시 (교체 예정)",
+    "review": "검토 중",
+    "done": "완료"
+  },
+  "members": [
+    { "slot": "팀원 1", "name": "", "branch": "member/1" },
+    { "slot": "팀원 2", "name": "", "branch": "member/2" },
+    { "slot": "팀원 3", "name": "", "branch": "member/3" },
+    { "slot": "팀원 4", "name": "", "branch": "member/4" },
+    { "slot": "팀원 5", "name": "", "branch": "member/5" },
+    { "slot": "팀원 6", "name": "", "branch": "member/6" },
+    { "slot": "팀원 7", "name": "", "branch": "member/7" }
+  ],
+  "parts": [
+    { "id": 1, "title": "제1부. 이자론 및 채권" },
+    { "id": 2, "title": "제2부. 금융 데이터 및 파생상품" },
+    { "id": 3, "title": "제3부. 포트폴리오 이론 및 최적화" }
+  ],
+  "chapters": [
+    {
+      "id": "ch01", "number": 1, "part": 1,
+      "title": "Theory of Interest", "title_ko": "이자론",
+      "lecture": "1_Lec_TheoryOfInterest_v1a.pdf", "range": "1번 전체 (p.1–14)",
+      "owner": "팀원 1", "status": "planned",
+      "scope": ["Annual Interest Rate", "Future Value and Present Value", "Annuity & Growing Annuity", "Non-annual Interest Rates", "Calculation under APR", "Internal Rate of Return (IRR)"]
+    },
+    {
+      "id": "ch02", "number": 2, "part": 1,
+      "title": "Bond Pricing", "title_ko": "채권 가격결정",
+      "lecture": "2_BondPricing_v3a.pdf", "range": "2번 p.1–20",
+      "owner": "팀원 1", "status": "planned",
+      "scope": ["Bond Introduction", "Types of Bonds", "Level Coupon Bond Valuation", "Bond Yield", "Bond Properties"]
+    },
+    {
+      "id": "ch03", "number": 3, "part": 1,
+      "title": "Term Structure of Interest Rates", "title_ko": "이자율 기간구조",
+      "lecture": "2_BondPricing_v3a.pdf, 3_TermStructure_v1c.pdf", "range": "2번 p.21–38 + 3번 전체 (p.1–13)",
+      "owner": "팀원 2", "status": "planned",
+      "scope": ["Spot Interest Rate (2번)", "Bond Pricing Using Spot Rates (2번)", "Forward Interest Rate (2번)", "Coupon Effect (2번)", "Par Rate (2번)", "Spot Rates (3번)", "Spot Rate Convention and Bootstrapping (3번)", "Forward Rates (3번)", "Short Rates (3번)", "Theories of the Term Structure (3번)"]
+    },
+    {
+      "id": "ch04", "number": 4, "part": 1,
+      "title": "Duration & Convexity", "title_ko": "듀레이션과 볼록성",
+      "lecture": "4_Duration_v1c.pdf", "range": "4번 전체 (p.1–33)",
+      "owner": "팀원 3", "status": "sample",
+      "scope": ["Interest Rate Risk of Bonds", "Bond Price Change", "Bond Sensitivity", "Full Valuation Approach", "PVBP / DV01", "Modified Duration", "Macaulay Duration", "Properties of Duration", "Portfolio Duration", "Convexity", "Extensions of Classical Duration"]
+    },
+    {
+      "id": "ch05", "number": 5, "part": 1,
+      "title": "Theory of Immunization", "title_ko": "면역 이론",
+      "lecture": "5_ImmunizationNote_v1h.pdf", "range": "5번 전체 (p.1–24)",
+      "owner": "팀원 4", "status": "planned",
+      "scope": ["Simple Asset Liability Management (ALM)", "Immunization for Single Liability", "Single-liability Immunization Theory", "Multiple Liabilities Immunization", "Redington’s Immunization Theory", "Portfolio Rebalancing", "Immunization Strategy and Optimization", "Other Immunization Techniques"]
+    },
+    {
+      "id": "ch06", "number": 6, "part": 2,
+      "title": "Properties of Financial Data", "title_ko": "금융 데이터의 특성",
+      "lecture": "6_Lec_FinancialDataFacts_v1a.pdf", "range": "6번 전체 (p.1–7, Lognormal Model 포함)",
+      "owner": "팀원 7", "status": "planned",
+      "scope": ["Introduction", "Common Characteristics", "Lognormal Model", "Expected Log Return of Stock vs. Expected Return of Stock"]
+    },
+    {
+      "id": "ch07", "number": 7, "part": 2,
+      "title": "Options & Futures Basics", "title_ko": "선도·선물과 옵션 기초",
+      "lecture": "7_Lec_OptionsFuturesBasic_v1a.pdf", "range": "7번 전체 (p.1–21, Forward/Futures 포함)",
+      "owner": "팀원 5", "status": "planned",
+      "scope": ["Introduction to Forward Contract", "Payoff on a Forward Contract", "Futures Contract", "Price of Forward and Futures Contracts", "Introduction to Options", "Payoff and Profit of an Option", "Combinations of Forward and Option Contracts", "Put-Call Parity", "Bounds of Option Prices", "Determinants of Option Value"]
+    },
+    {
+      "id": "ch08", "number": 8, "part": 2,
+      "title": "Binomial Option Pricing Model", "title_ko": "이항옵션가격결정모형",
+      "lecture": "8_Lec_BOPM_v1a.pdf", "range": "8번 전체 (p.1–25, 연속시간 확장과 BSM 포함)",
+      "owner": "팀원 6", "status": "planned",
+      "scope": ["Introduction", "Single-period Binomial Option Pricing Model", "Multi-period Binomial Option Pricing Model", "Generalization to Continuous Model", "Black-Scholes-Merton Formula"]
+    },
+    {
+      "id": "ch09", "number": 9, "part": 2,
+      "title": "Brownian Motion & GBM", "title_ko": "브라운 운동과 기하 브라운 운동",
+      "lecture": "9_GBM_v3b_simple.pdf", "range": "9번 전체 (p.1–16, GBM 포함)",
+      "owner": "팀원 7", "status": "planned",
+      "scope": ["Binomial Setup", "Arithmetic Brownian Motion", "Mathematical Properties of ABM", "Introduction to Geometric Brownian Motion", "Stochastic Differential Equation", "확률 과정의 변환 및 Itô’s Lemma 관련 내용"]
+    },
+    {
+      "id": "ch10", "number": 10, "part": 3,
+      "title": "Portfolio Selection", "title_ko": "포트폴리오 선택",
+      "lecture": "10_Lec_CAPM.pdf", "range": "10번 Section 1–5 (p.1–11, Section 6 CAPM 이전까지)",
+      "owner": "팀원 5", "status": "planned",
+      "scope": ["Portfolio of a Risky Asset and a Risk-Free Asset", "Portfolio of Two Risky Assets", "Portfolio of Two Risky Assets and a Risk-Free Asset", "Portfolio of n Risky Assets", "위험자산 및 무위험자산을 포함한 포트폴리오 선택", "Numerical Procedure in Portfolio Selection"]
+    }
+  ],
+  "appendices": [
+    { "id": "ap-glossary", "number": 1, "title": "금융 용어 및 기호 정리", "file": "appendix/glossary.html", "status": "planned" },
+    { "id": "ap-formulas", "number": 2, "title": "핵심 수식 정리", "file": "appendix/formulas.html", "status": "planned" },
+    { "id": "ap-review", "number": 3, "title": "종합 복습 문제", "file": "appendix/review.html", "status": "planned" },
+    { "id": "ap-ai", "number": 4, "title": "AI 활용 및 결과 검증", "file": "appendix/ai_verification.html", "status": "planned" },
+    { "id": "ap-contrib", "number": 5, "title": "팀원별 역할 및 기여 내용", "file": "appendix/contributions.html", "status": "planned" },
+    { "id": "ap-refs", "number": 6, "title": "참고자료 및 출처", "file": "appendix/references.html", "status": "planned" }
+  ]
+}
