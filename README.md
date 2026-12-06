@@ -50,6 +50,8 @@
 
 Python 3.8 이상 (표준 라이브러리만 사용). macOS는 `python3`, Windows는 `python` 또는 `py`를 사용한다.
 
+아래 명령은 저장소 최상위 폴더(`build.py`가 있는 위치, clone한 폴더)에서 실행한다. VS Code에서 저장소 폴더를 열고 터미널을 띄우면 해당 위치에서 시작한다. 다른 위치에서는 `python3 <저장소 경로>/build.py`로 실행할 수 있다.
+
 ```bash
 python3 build.py                              # 개발용 빌드 → dist/textbook.html
 python3 build.py --check                      # 검사만 수행 (파일 미생성)

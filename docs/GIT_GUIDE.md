@@ -33,7 +33,7 @@ git checkout -b member/2            # 이후에는 git checkout member/2
 | 내 장만 | `chapters/ch03.html`을 더블클릭해 브라우저로 엽니다. 저장한 뒤 새로고침하면 반영됩니다. |
 | 전체 교재 | `python3 build.py`(Windows: `python build.py`)를 실행한 뒤 `dist/textbook.html`을 엽니다. 목차, 장 이동, 이전·다음 버튼까지 제출본과 똑같이 보입니다. |
 
-- 빌드에는 Python 3.8 이상만 있으면 되고 추가 설치는 없습니다.
+- 빌드 명령은 저장소 최상위 폴더(`build.py`가 있는 clone한 폴더)에서 실행합니다. Python 3.8 이상만 있으면 되고 추가 설치는 없습니다.
 - 빌드가 실패하면 `[오류]` 줄에 파일과 원인이 나옵니다.
 - **`dist/`는 `.gitignore`에 들어 있어서 git에 올라가지 않습니다.** 각자 빌드해도 저장소에는 영향이 없습니다.
 - 다른 팀원이 main에 병합한 장까지 함께 보려면 `git pull origin main`을 먼저 실행합니다.
