@@ -22,13 +22,18 @@
   var nav = $('tb-nav'), main = $('tb-main'), search = $('tb-search');
   var current = null;
 
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+  var PART = {};
+  DATA.parts.forEach(function (p) { PART[p.id] = p; });
+  function partName(p) { return p.title.replace(/^제\s*\d+\s*부\.?\s*/, ''); }  // '제1부. 이자론 및 채권' → '이자론 및 채권'
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+
   function ownerLabel(slot) {
     var m = MEMBER[slot];
-    return m && m.name ? slot + ' · ' + m.name : slot + ' (이름 미입력)';
+    return m && m.name ? slot + ' · ' + m.name : slot;
   }
-  function statusBadge(s) {
-    var cls = s === 'done' ? 'ok' : 'warn';
-    return '<span class="badge ' + cls + '">' + esc(LABEL[s] || s) + '</span>';
+  function chip(s) {
+    return '<span class="chip ' + esc(s) + '">' + esc(LABEL[s] || s) + '</span>';
   }
   function dotClass(s) { return s === 'done' ? 'done' : (s === 'planned' ? '' : 'sample'); }
 
@@ -60,20 +65,20 @@
     };
     var item = function (c) {
       return '<a href="#' + c.id + '" class="' + (cur === c.id ? 'on' : '') + '"' + (cur === c.id ? ' aria-current="page"' : '') + '>' +
-        '<span class="n">' + c.number + '</span><span>' + esc(c.title) + '</span>' +
+        '<span class="n">' + two(c.number) + '</span><span>' + esc(c.title) + '</span>' +
         '<span class="dot ' + dotClass(c.status) + '" title="' + esc(LABEL[c.status] || c.status) + '"></span></a>' + subs(c);
     };
-    var h = '<a href="#home" class="' + (cur === 'home' ? 'on' : '') + '"><span class="n"></span><span>처음 화면</span></a>';
+    var h = '<a href="#home" class="home-link ' + (cur === 'home' ? 'on' : '') + '"><span class="n">⌂</span><span>처음 화면</span></a>';
     var any = false;
     DATA.parts.forEach(function (p) {
       var l = CH.filter(function (c) { return c.part === p.id && match(c); });
-      if (l.length) { any = true; h += '<div class="grp">' + esc(p.title) + '</div>' + l.map(item).join(''); }
+      if (l.length) { any = true; h += '<div class="grp"><span>Part ' + ROMAN[p.id] + '</span>' + esc(partName(p)) + '</div>' + l.map(item).join(''); }
     });
     var a = AP.filter(match);
     if (a.length) {
       any = true;
-      h += '<div class="grp">부록</div>' + a.map(function (x) {
-        return '<a href="#' + x.id + '" class="' + (cur === x.id ? 'on' : '') + '"><span class="n">' + x.number + '</span><span>' + esc(x.title) + '</span>' +
+      h += '<div class="grp"><span>Appendix</span>부록</div>' + a.map(function (x) {
+        return '<a href="#' + x.id + '" class="' + (cur === x.id ? 'on' : '') + '"><span class="n">' + 'A' + x.number + '</span><span>' + esc(x.title) + '</span>' +
           '<span class="dot ' + dotClass(x.status) + '" title="' + esc(LABEL[x.status] || x.status) + '"></span></a>' + subs(x);
       }).join('');
     }
@@ -84,40 +89,47 @@
   /* ----------------------------- 화면 ----------------------------- */
   function titleOf(id) {
     var x = byId[id];
-    return x.kind === 'chapter' ? x.number + '장 ' + x.title : '부록 ' + x.number + '. ' + x.title;
+    return x.kind === 'chapter' ? 'Chapter ' + x.number + '. ' + x.title : '부록 ' + x.number + '. ' + x.title;
   }
   function pager(id) {
     var i = ORDER.indexOf(id), pv = ORDER[i - 1], nx = ORDER[i + 1];
     return '<nav class="pager" aria-label="이전·다음">' +
-      (pv ? '<a href="#' + pv + '">← ' + esc(titleOf(pv)) + '</a>' : '<a href="#home">← 처음 화면</a>') +
-      (nx ? '<a href="#' + nx + '">' + esc(titleOf(nx)) + ' →</a>' : '<span></span>') + '</nav>';
+      (pv ? '<a href="#' + pv + '"><small>← 이전</small>' + esc(titleOf(pv)) + '</a>' : '<a href="#home"><small>← 처음으로</small>처음 화면</a>') +
+      (nx ? '<a class="next" href="#' + nx + '"><small>다음 →</small>' + esc(titleOf(nx)) + '</a>' : '') + '</nav>';
+  }
+  function crumbs(x) {
+    var path = '<a href="#home">처음 화면</a><i>/</i>' + (x.kind === 'chapter'
+      ? esc('Part ' + ROMAN[x.part] + ' · ' + partName(PART[x.part])) + '<i>/</i>Chapter ' + x.number
+      : '부록<i>/</i>' + esc(x.title));
+    var who = (x.kind === 'chapter' ? '<span>담당 ' + esc(ownerLabel(x.owner)) + '</span>' : '') + chip(x.status);
+    return '<div class="crumbs"><nav aria-label="현재 위치">' + path + '</nav><div class="who">' + who + '</div></div>';
   }
 
   function homeHTML() {
     var cnt = {};
     CH.forEach(function (c) { cnt[c.status] = (cnt[c.status] || 0) + 1; });
-    var summary = Object.keys(LABEL).filter(function (k) { return cnt[k]; })
-      .map(function (k) { return LABEL[k] + ' ' + cnt[k] + '개'; }).join(' · ');
-    var h = '<span class="badge">' + esc(DATA.subtitle) + '</span>' +
+    var h = '<section class="hero"><div class="eyebrow">' + esc(DATA.subtitle) + '</div>' +
       '<h1>' + esc(DATA.title) + '</h1>' +
-      '<p>강의노트를 옆에 펴고 함께 보는 보조교재입니다. 강의노트만으로 감이 잘 오지 않는 부분을 골라, 직접 움직여 보는 그림과 단계별 예제로 보충합니다.</p>' +
-      '<div class="note">작성 현황: ' + esc(summary) + '. 왼쪽 목차의 초록 점은 완료, 주황 점은 작성 중·검토 필요 장입니다.</div>' +
-      '<h2>모든 장이 따르는 틀</h2><div class="frame">' +
-      '<div><b>학습 목표·핵심 개념</b>강의노트 쪽수와 직관적 설명</div><div><b>수식과 기호</b>강의노트와 같은 기호</div>' +
-      '<div><b>인터랙티브 시각화</b>직접 조작하는 그림</div><div><b>계산 예제</b>단계별 풀이 펼치기</div>' +
-      '<div><b>확인 퀴즈</b>즉시 채점과 해설</div><div><b>AI 활용 및 검증</b>AI 출력과 직접 계산 비교</div></div>';
+      '<p class="lead">강의노트와 함께 읽는 학습 보조교재. 강의노트만으로 이해하기 어려운 개념을 선별하여 직관적 설명, 조작 가능한 시각화, 단계별 계산 예제로 보완한다.</p>' +
+      '<div class="stats"><div><b>' + DATA.parts.length + '</b>Parts</div><div><b>' + CH.length + '</b>Chapters</div><div><b>' + AP.length + '</b>Appendices</div>' +
+      '<div><b>' + (cnt.done || 0) + '<span style="font-size:1rem;color:var(--faint)"> / ' + CH.length + '</span></b>완료된 장</div></div></section>';
+    h += '<h2><span class="eyebrow">Structure</span>각 장의 구성</h2><div class="frame">' +
+      [['학습 목표·핵심 개념', '강의노트 페이지와 직관적 설명'], ['수식과 기호', '강의노트와 동일한 정의·기호'], ['인터랙티브 시각화', '입력에 따라 갱신되는 그림'],
+       ['계산 예제', '가정, 단계별 풀이, 해석'], ['확인 퀴즈', '즉시 채점과 해설'], ['AI 활용 및 검증', 'AI 출력의 검증 기록']]
+        .map(function (f, k) { return '<div><i>' + two(k + 1) + '</i><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('') + '</div>';
     DATA.parts.forEach(function (p) {
-      h += '<h2>' + esc(p.title) + '</h2><div class="cards">' + CH.filter(function (c) { return c.part === p.id; }).map(function (c) {
-        return '<a class="card" href="#' + c.id + '"><span class="num">Chapter ' + c.number + ' · ' + esc(LABEL[c.status] || c.status) + '</span>' +
-          '<b>' + esc(c.title) + '</b><small>' + esc(c.title_ko) + ' · ' + esc(c.range) + '</small></a>';
-      }).join('') + '</div>';
+      h += '<h2><span class="eyebrow">Part ' + ROMAN[p.id] + '</span>' + esc(partName(p)) + '</h2><div class="cards">' +
+        CH.filter(function (c) { return c.part === p.id; }).map(function (c) {
+          return '<a class="card" href="#' + c.id + '"><span class="num">' + two(c.number) + '</span><b>' + esc(c.title) + '</b>' +
+            '<small>' + esc(c.title_ko) + ' · 강의노트 ' + esc(c.range) + '</small>' + chip(c.status) + '</a>';
+        }).join('') + '</div>';
     });
-    h += '<h2>부록</h2><div class="cards">' + AP.map(function (a) {
-      return '<a class="card" href="#' + a.id + '"><span class="num">부록 ' + a.number + ' · ' + esc(LABEL[a.status] || a.status) + '</span><b>' + esc(a.title) + '</b></a>';
+    h += '<h2><span class="eyebrow">Appendix</span>부록</h2><div class="cards">' + AP.map(function (a) {
+      return '<a class="card" href="#' + a.id + '"><span class="num">A' + a.number + '</span><b>' + esc(a.title) + '</b>' + chip(a.status) + '</a>';
     }).join('') + '</div>';
-    h += '<h2>분담표</h2><div class="scroll"><table><tr><th>팀원</th><th>담당 Chapter</th><th>작업 브랜치</th></tr>' +
+    h += '<h2><span class="eyebrow">Team</span>분담</h2><div class="scroll"><table><tr><th>팀원</th><th>담당 Chapter</th><th>브랜치</th></tr>' +
       DATA.members.map(function (m) {
-        var mine = CH.filter(function (c) { return c.owner === m.slot; }).map(function (c) { return c.number + '장 ' + c.title; });
+        var mine = CH.filter(function (c) { return c.owner === m.slot; }).map(function (c) { return c.number + '. ' + c.title; });
         return '<tr><td>' + esc(ownerLabel(m.slot)) + '</td><td>' + esc(mine.join(', ')) + '</td><td><code>' + esc(m.branch) + '</code></td></tr>';
       }).join('') + '</table></div>';
     return h;
@@ -131,15 +143,11 @@
       document.title = DATA.title;
     } else {
       var x = byId[v], tpl = $('tpl-' + v);
-      var isCh = x.kind === 'chapter';
-      var bar = document.createElement('div');
-      bar.className = 'meta';
-      bar.innerHTML = statusBadge(x.status) + (isCh ? '<span class="badge">담당: ' + esc(ownerLabel(x.owner)) + '</span>' : '');
-      main.appendChild(bar);
+      main.insertAdjacentHTML('beforeend', crumbs(x));
       main.appendChild(tpl.content.cloneNode(true));
       main.insertAdjacentHTML('beforeend', pager(v));
       document.title = titleOf(v) + ' · ' + DATA.title;
-      if (isCh) TB.mountChapter(v, main.querySelector('.chapter-' + v));
+      if (x.kind === 'chapter') TB.mountChapter(v, main.querySelector('.chapter-' + v));
     }
     current = v;
   }
@@ -156,22 +164,41 @@
     else if (changed) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
 
-  /* ----------------------------- 테마 ----------------------------- */
-  var THEMES = ['auto', 'light', 'dark'], THEME_LABEL = { auto: '테마: 자동', light: '테마: 밝게', dark: '테마: 어둡게' };
-  function applyTheme(t) {
-    if (t === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = t;
-    $('tb-theme').textContent = THEME_LABEL[t];
-    try { localStorage.setItem('tb-theme', t); } catch (e) { /* file:// 등 저장 불가 환경 무시 */ }
+  /* ----------------------------- 표시 설정 ----------------------------- */
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* file:// 등 저장 불가 환경 무시 */ } }
+  var root = document.documentElement, themeBtn = $('tb-theme'), fsBox = $('tb-fs');
+  var setBtn = $('tb-settings-btn'), panel = $('tb-settings');
+  function syncSettings() {
+    themeBtn.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+    var fs = root.dataset.fs || 'm';
+    [].forEach.call(fsBox.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.dataset.fs === fs)); });
   }
-  var theme = 'auto';
-  try { theme = localStorage.getItem('tb-theme') || 'auto'; } catch (e) { /* 무시 */ }
-  if (THEMES.indexOf(theme) === -1) theme = 'auto';
-  applyTheme(theme);
-  $('tb-theme').addEventListener('click', function () {
-    theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
-    applyTheme(theme);
+  themeBtn.addEventListener('click', function () {
+    var dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    store('tb-theme', dark ? 'dark' : 'light');
+    syncSettings();
   });
+  fsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-fs]');
+    if (!b) return;
+    if (b.dataset.fs === 'm') delete root.dataset.fs; else root.dataset.fs = b.dataset.fs;
+    store('tb-fs', b.dataset.fs);
+    syncSettings();
+  });
+  function openSettings(open) {
+    panel.hidden = !open;
+    setBtn.setAttribute('aria-expanded', String(open));
+    if (open) themeBtn.focus();
+  }
+  setBtn.addEventListener('click', function () { openSettings(panel.hidden); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !setBtn.contains(e.target)) openSettings(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { openSettings(false); setBtn.focus(); }
+  });
+  syncSettings();
 
   /* ----------------------------- 이벤트 ----------------------------- */
   search.addEventListener('input', function () { navHTML(current || 'home', search.value); });

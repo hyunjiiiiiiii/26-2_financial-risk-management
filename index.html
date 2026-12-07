@@ -13,14 +13,27 @@
 <style>
 <!-- BUILD:STYLE -->
 </style>
+<script>
+/* 저장된 표시 설정을 화면 그리기 전에 적용 (깜빡임 방지) */
+try{var d=document.documentElement,t=localStorage.getItem('tb-theme'),f=localStorage.getItem('tb-fs');
+if(t==='dark')d.dataset.theme='dark';if(f==='s'||f==='l')d.dataset.fs=f;}catch(e){}
+</script>
 </head>
 <body>
 <div class="app">
 <aside class="side" id="tb-side">
-<div class="brand"><b>통계적 위험 관리 보조교재</b><small>[26-2] 통계적 위험 관리 · 강의노트 1–10</small></div>
-<div class="side-tools"><button type="button" class="tog" id="tb-tog" aria-expanded="true" aria-controls="tb-navwrap">목차 접기</button><button type="button" id="tb-theme">테마: 자동</button></div>
+<div class="brand">
+<a class="brand-link" href="#home"><span class="brand-eyebrow">Statistical Risk Management</span><b>통계적 위험 관리</b><small>인터랙티브 보조교재 · 2026-2</small></a>
+<button type="button" class="icon-btn" id="tb-settings-btn" aria-label="표시 설정" aria-haspopup="dialog" aria-expanded="false" aria-controls="tb-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<div class="settings" id="tb-settings" role="dialog" aria-label="표시 설정" hidden>
+<h4>Display</h4>
+<div class="set-row"><span id="tb-theme-label">다크 모드</span><button type="button" class="switch" id="tb-theme" role="switch" aria-checked="false" aria-labelledby="tb-theme-label"></button></div>
+<div class="set-row"><span id="tb-fs-label">글자 크기</span><div class="seg" id="tb-fs" role="radiogroup" aria-labelledby="tb-fs-label"><button type="button" role="radio" data-fs="s" aria-checked="false">작게</button><button type="button" role="radio" data-fs="m" aria-checked="true">보통</button><button type="button" role="radio" data-fs="l" aria-checked="false">크게</button></div></div>
+</div>
+</div>
+<button type="button" class="tog" id="tb-tog" aria-expanded="true" aria-controls="tb-navwrap">목차 접기</button>
 <div class="navwrap" id="tb-navwrap">
-<input id="tb-search" type="search" placeholder="목차 검색 (예: Duration, 4, 팀원 3)" aria-label="목차 검색">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tb-search" type="search" placeholder="목차 검색" aria-label="목차 검색"></div>
 <nav class="nav" id="tb-nav" aria-label="교재 목차"></nav>
 </div>
 </aside>
