@@ -25,62 +25,44 @@
       <header>
         <div class="meta"><span class="badge">제1부 · Chapter 3</span><span class="badge">강의노트: 2번 p.21–38 + 3번 전체 (p.1–13)</span></div>
         <h1>Term Structure of Interest Rates · 이자율 기간구조</h1>
-        <p>지금까지는 채권 하나에 수익률 r 하나만 썼습니다. 이 장에서는 만기마다 다른 이자율인 현물이자율 벡터 s = (s<sub>1</sub>, …, s<sub>n</sub>)로 채권 가격을 매기고, 그 안에 숨은 선도이자율과 단기이자율을 찾아낸 뒤, 곡선 모양을 설명하는 이론까지 연결합니다.</p>
-        <div class="note"><b>이 장에서 보완하는 부분</b>
+        <p>만기마다 다른 이자율인 현물이자율로 채권 가격을 매기고, 현물이자율에서 선도이자율을 구하고, 곡선 모양을 설명하는 이론을 정리합니다.</p>
+        <div class="note"><b>학습 목표</b>
           <ul>
-            <li>현물이자율 → 선도이자율 → 가격 → YTM이 <b>어떻게 한 줄로 이어지는지</b>: 3.4의 실험실에서 곡선을 직접 바꿔 보며 확인합니다.</li>
-            <li>강의노트 2번(f<sub>1,2</sub>)과 3번(f<sub>1</sub>)의 <b>표기 차이</b>, APR 표기 s<sub>k</sub><sup>(m)</sup>와 기간 단위 표기 z<sub>t</sub>의 관계를 정리합니다.</li>
-            <li>미국 재무부의 실제 국채 수익률 5년치(월말)에 강의노트의 부트스트래핑과 par rate 식을 적용해, 곡선이 상승형 → 역전형 → 다시 상승형으로 바뀌는 과정을 직접 확인합니다(3.9).</li>
+            <li>현물이자율의 뜻을 알고, 현물이자율로 채권 가격을 계산한다.</li>
+            <li>무차익 조건으로 현물이자율에서 선도이자율을 구한다.</li>
+            <li>YTM, par rate, 쿠폰효과의 관계를 설명한다.</li>
+            <li>부트스트래핑으로 이표채 가격에서 현물이자율을 구한다.</li>
+            <li>선도이자율과 단기이자율의 차이, 기간구조 이론을 설명한다.</li>
           </ul>
         </div>
-        <div class="scroll"><table>
-          <tr><th>절</th><th>내용</th><th>강의노트</th></tr>
-          <tr><td>3.1</td><td>현물이자율 = 무이표채 수익률</td><td>2번 p.21–26, 3번 p.1</td></tr>
-          <tr><td>3.2</td><td>현물이자율로 채권 가격 매기기, Z-spread</td><td>2번 p.27–29, 3번 p.1</td></tr>
-          <tr><td>3.3</td><td>선도이자율, 무차익 논증(Example 3.4), 선도계약 가격</td><td>2번 p.30–35, 3번 p.6–8</td></tr>
-          <tr><td>3.4</td><td>인터랙티브: 현물곡선 실험실</td><td>2번 p.28, 33, 38 / 3번 p.7</td></tr>
-          <tr><td>3.5</td><td>쿠폰효과와 Par rate</td><td>2번 p.36–38</td></tr>
-          <tr><td>3.6</td><td>APR 표기와 부트스트래핑</td><td>3번 p.1–6</td></tr>
-          <tr><td>3.7</td><td>단기이자율과 기간구조 이론</td><td>3번 p.8–11</td></tr>
-          <tr><td>3.8</td><td>연속복리 현물·선도이자율</td><td>3번 p.11–13</td></tr>
-          <tr><td>3.9</td><td>실제 데이터: 미국 국채 5년치로 현물·선도곡선 만들기</td><td>2번 p.21, 38 / 3번 p.2–5, 9–10</td></tr>
-        </table></div>
       </header>
 
       <section id="ch03-s1">
-        <h2>3.1 현물이자율: 무이표채의 수익률</h2>
-        <p>미국 국채 수익률은 만기마다 다릅니다 <span class="hint">(2번 p.21 Figure 4)</span>. 그래서 "시장이자율"은 숫자 하나가 아니라 <b>만기별 이자율의 벡터</b>로 봐야 합니다 <span class="hint">(2번 p.22, p.28 각주 10)</span>.</p>
-        <p>가장 쉬운 출발점은 무이표채(zcb)입니다. 무이표채는 중간 현금흐름이 없으니 사는 순간 n년 동안 돈이 <b>묶입니다(locked in)</b>. 이렇게 n년 동안 묶어 두고 받는 연이자율이 <b>n년 현물이자율 s<sub>n</sub></b>입니다 <span class="hint">(2번 p.24)</span>.</p>
+        <h2>3.1 현물이자율</h2>
+        <p>실제 국채 수익률은 만기마다 다릅니다. 그래서 시장이자율은 숫자 하나가 아니라 만기별 이자율의 <b>벡터</b>로 나타냅니다.</p>
+        <p><b>n년 현물이자율 s<sub>n</sub></b>은 오늘부터 n년 동안 돈을 묶어 둘 때(locked in) 받는 연이자율이고, n년 만기 무이표채의 수익률과 같습니다(n-year zero rate).</p>
         <math display="block"><mi>P</mi><mo>=</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></math>
-        <p class="hint">2번 p.25: n년 현물이자율 s<sub>n</sub> = n년 무이표채 수익률. 그래서 s<sub>n</sub>을 n-year zero rate라고도 부릅니다.</p>
-        <p>예를 들어 액면 $1,000인 1년, 2년 무이표채가 각각 925.926, 826.446에 거래되면 s<sub>1</sub> = 8%, s<sub>2</sub> = 10%입니다 <span class="hint">(2번 p.23)</span>.</p>
-        <div class="note">s<sub>2</sub> = 10%는 "두 해 모두 10%"라는 뜻이 아닙니다. <b>2년을 통째로 묶었을 때의 연평균</b>입니다. 첫해는 s<sub>1</sub> = 8%이므로 둘째 해에는 8%보다 높은 이자율이 숨어 있어야 하는데, 이것이 3.3의 선도이자율입니다.</div>
-        <p>만기 1년, 2년, …의 현물이자율을 만기 순서로 늘어놓은 것을 <b>현물곡선(spot curve)</b> 또는 <b>이자율 기간구조(term structure of interest rates)</b>라고 하고, 벡터로 (s<sub>1</sub>, …, s<sub>n</sub>)라고 씁니다 <span class="hint">(2번 p.25)</span>. 곡선 모양은 시간에 따라 바뀝니다 <span class="hint">(2번 p.26 Figure 5)</span>.</p>
+        <p>예: 액면 $1,000인 1년, 2년 무이표채 가격이 925.926, 826.446이면 s<sub>1</sub> = 8%, s<sub>2</sub> = 10%입니다.</p>
+        <div class="note">s<sub>2</sub> = 10%는 매년 10%라는 뜻이 아니라, <b>2년을 묶었을 때의 연평균</b>입니다. 첫해가 8%이므로 둘째 해에는 더 높은 이자율이 숨어 있습니다(3.3의 선도이자율).</div>
+        <p>현물이자율을 만기 순으로 늘어놓은 (s<sub>1</sub>, …, s<sub>n</sub>)을 <b>현물곡선</b> 또는 <b>이자율 기간구조</b>라고 하며, 그 모양은 시간에 따라 바뀝니다.</p>
       </section>
 
       <section id="ch03-s2">
         <h2>3.2 현물이자율로 채권 가격 매기기</h2>
-        <p>핵심 아이디어는 <b>이표채는 무이표채 여러 개의 묶음</b>이라는 것입니다 <span class="hint">(2번 p.27)</span>. t년에 받는 쿠폰 C는 "t년 만기 무이표채"와 같으므로 t년 현물이자율 s<sub>t</sub>로 할인합니다. 만기가 다른 현금흐름에는 서로 다른 할인율이 붙습니다.</p>
-        <p class="hint">식 (2), 2번 p.28 · 연 1회 쿠폰 가정</p>
+        <p>이표채는 <b>무이표채 여러 개의 묶음</b>입니다. t년의 현금흐름은 t년 현물이자율 s<sub>t</sub>로 할인합니다(연 1회 쿠폰).</p>
         <math display="block"><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="bold">s</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>C</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></math>
-        <p>곡선이 수평이면, 즉 r = s<sub>1</sub> = … = s<sub>n</sub>이면 익숙한 식 (3)으로 돌아갑니다 <span class="hint">(2번 p.28)</span>.</p>
+        <p>곡선이 수평(r = s<sub>1</sub> = … = s<sub>n</sub>)이면 익숙한 식이 됩니다.</p>
         <math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>C</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></math>
-        <div class="note">두 식은 <b>쓰는 방향이 반대</b>입니다. 식 (2)는 현물곡선 s를 넣으면 가격 P가 나오는 <b>가격결정 도구</b>입니다. 식 (3)은 시장가격 P를 넣고 r을 푸는 <b>분석 도구</b>로, 이렇게 구한 r이 YTM입니다 <span class="hint">(2번 p.12, p.28)</span>.</div>
-
-        <h3>벡터로 쓰기 (3번 p.1)</h3>
-        <p>할인계수를 벡터 v로, 현금흐름을 벡터 c = (c<sub>1</sub>, …, c<sub>n</sub>)′로 쓰면 가격은 두 벡터의 내적입니다.</p>
+        <div class="note">위 식은 s를 넣어 P를 구하는 <b>가격결정 도구</b>이고, 아래 식은 시장가격 P를 넣어 r(YTM)을 구하는 <b>분석 도구</b>입니다.</div>
+        <p>할인계수 벡터 v와 현금흐름 벡터 c = (c<sub>1</sub>, …, c<sub>n</sub>)′로 쓰면 가격은 내적입니다.</p>
         <math display="block"><mi mathvariant="bold">v</mi><mo>=</mo><msup><mrow><mo>(</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>,</mo><mo>…</mo><mo>,</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>,</mo><mspace width="1em"></mspace><mi>P</mi><mo>=</mo><msup><mi mathvariant="bold">c</mi><mo>′</mo></msup><mi mathvariant="bold">v</mi></math>
-        <p class="hint">강의노트 3번 p.1에는 P = c′d로 적혀 있습니다. 바로 위에서 정의한 할인벡터가 식 (3.1)의 v이므로 이 장에서는 c′v로 씁니다 (3.12 참고).</p>
-
-        <h3>회사채와 Z-spread (2번 p.29 Example 3)</h3>
-        <p>국채에서 얻은 무위험 현물곡선을 회사채에 그대로 쓰면 가격이 <b>과대평가</b>됩니다. 위험한 현금흐름에는 더 높은 할인율이 필요하기 때문입니다 <span class="hint">(3번 p.6)</span>. 그래서 실제 시장가격은 식 (2)로 계산한 값보다 낮습니다. 현물곡선 전체에 같은 상수 θ &gt; 0을 더해 시장가격을 맞출 때, 이 θ를 <b>Z-spread</b>라고 합니다.</p>
+        <p><b>Z-spread</b>: 무위험 현물곡선으로 회사채 가격을 계산하면 실제 가격보다 높게 나옵니다(위험한 현금흐름에는 더 높은 할인율이 필요). 현물곡선에 상수 θ &gt; 0을 더해 시장가격 P와 맞출 때 θ를 Z-spread라고 합니다.</p>
         <math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>C</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>t</mi></msub><mo>+</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo>+</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></math>
-        <p class="hint">3.4 실험실의 θ 슬라이더로 θ가 커질수록 가격이 내려가는 것을 확인할 수 있습니다.</p>
       </section>
 
       <section id="ch03-s3">
-        <h2>3.3 선도이자율: 현물이자율 사이에 숨은 이자율</h2>
-        <p>3.1의 예시(s<sub>1</sub> = 8%, s<sub>2</sub> = 10%)에서 "둘째 해 [1, 2] 동안의 이자율"은 표에 나타나지 않습니다. 이 숨은 이자율이 <b>선도이자율 f<sub>1,2</sub></b>입니다 <span class="hint">(2번 p.30)</span>. 아래 그림처럼 1달러를 2년 동안 운용하는 두 가지 방법을 비교하면 구할 수 있습니다.</p>
+        <h2>3.3 선도이자율</h2>
+        <p>s<sub>1</sub> = 8%, s<sub>2</sub> = 10%일 때 둘째 해 [1, 2]의 이자율 <b>f<sub>1,2</sub></b>를 선도이자율이라고 합니다. 무차익 조건에서 두 투자 방법의 2년 뒤 금액은 같아야 합니다.</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 220" role="img" aria-label="1달러를 2년 묶는 투자와 1년 투자 후 선도이자율로 재투자하는 방법의 비교">
             <line x1="80" y1="190" x2="560" y2="190" style="stroke:var(--line)" stroke-width="1.5"/>
@@ -103,77 +85,49 @@
           </svg>
         </div>
         <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>10</mn><mo>%</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>8</mn><mo>%</mo><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msub><mi>f</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>1.21</mn><mn>1.08</mn></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mn>12.04</mn><mo>%</mo></math>
-        <p class="hint">2번 p.31. 이 관계가 깨지면 한쪽으로 빌리고 다른 쪽에 투자해 위험 없이 이익을 낼 수 있습니다(차익거래). 아래 Example 3.4에서 확인합니다.</p>
+        <h3>일반식</h3>
+        <p>f<sub>j,k</sub>는 j년부터 k년까지의 선도이자율이고, 한 기간 선도이자율은 f<sub>k</sub> = f<sub>k,k+1</sub>, f<sub>0</sub> = f<sub>0,1</sub> = s<sub>1</sub>입니다.</p>
+        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo></math>
+        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mi>j</mi></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>j</mi><mo>&lt;</mo><mi>k</mi></math>
+        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mi>j</mi></msup></mfrac><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>j</mi></mrow></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></mfrac></math>
+        <math display="block"><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo>[</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>⋯</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>]</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>k</mi></mrow></msup></math>
+        <div class="note"><b>현물이자율은 선도이자율의 기하평균</b>입니다. 그래서 현물곡선이 오르는 구간에서는 선도이자율이 현물이자율보다 높고, 내리는 구간에서는 낮으며, 선도이자율이 더 크게 움직입니다. 두 곡선은 서로를 유일하게 결정합니다.</div>
+        <p>채권 가격을 선도이자율로 쓰면 다음과 같습니다.</p>
+        <math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mi>C</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mfrac><mi>F</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></math>
 
-        <h3>무차익 논증: Example 3.4 (3번 p.7, 수업 풀이)</h3>
-        <p>투자자가 쓸 수 있는 전략은 두 가지입니다.</p>
-        <ul>
-          <li><b>(a)</b> $1을 2년 동안 투자 → t = 2에 (1 + s<sub>2</sub>)<sup>2</sup> 받음</li>
-          <li><b>(b)</b> $1을 1년 투자해 (1 + s<sub>1</sub>)을 받고, 이를 선도계약으로 f<sub>1,2</sub>에 재투자 → t = 2에 (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>) 받음</li>
-        </ul>
-        <p>(1 + s<sub>2</sub>)<sup>2</sup> = (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)가 <b>성립하지 않으면</b> 위험 없는 이익을 낼 수 있음을 보입니다. 원리는 <b>싼 쪽으로 빌리고 비싼 쪽에 투자</b>하는 것입니다.</p>
+        <h3>무차익 논증 (Example 3.4)</h3>
+        <p>(a) $1을 2년 투자 → (1 + s<sub>2</sub>)<sup>2</sup>, (b) $1을 1년 투자 후 선도계약으로 f<sub>1,2</sub>에 재투자 → (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>). 두 값이 다르면 싼 쪽으로 빌려 비싼 쪽에 투자해 위험 없는 이익을 냅니다.</p>
         <div class="scroll"><table>
-          <tr><th></th><th>Case 1: (1 + s<sub>2</sub>)<sup>2</sup> &lt; (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)</th><th>Case 2: (1 + s<sub>2</sub>)<sup>2</sup> &gt; (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)</th></tr>
-          <tr><td class="r">t=0</td><td>$1을 2년 동안 s<sub>2</sub>로 빌리고, 전략 (b)로 투자</td><td>$1을 1년 동안 s<sub>1</sub>로 빌리고, 1년 뒤 $(1 + s<sub>1</sub>)을 f<sub>1,2</sub>로 1년 빌리는 선도계약 체결. 빌린 $1은 전략 (a)로 투자</td></tr>
-          <tr><td class="r">t=1</td><td>(1 + s<sub>1</sub>)을 f<sub>1,2</sub>로 재투자</td><td>빚 (1 + s<sub>1</sub>)을 선도계약으로 새로 빌린 돈으로 갚음</td></tr>
-          <tr><td class="r">t=2</td><td>(1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)를 받고 빚 (1 + s<sub>2</sub>)<sup>2</sup>를 갚음</td><td>(1 + s<sub>2</sub>)<sup>2</sup>를 받고 빚 (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)를 갚음</td></tr>
-          <tr><td class="r">결과</td><td>이익 (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>) − (1 + s<sub>2</sub>)<sup>2</sup> &gt; 0</td><td>이익 (1 + s<sub>2</sub>)<sup>2</sup> − (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>) &gt; 0</td></tr>
+          <tr><th></th><th>(1 + s<sub>2</sub>)<sup>2</sup> &lt; (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)</th><th>(1 + s<sub>2</sub>)<sup>2</sup> &gt; (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>)</th></tr>
+          <tr><td class="r">t=0</td><td>s<sub>2</sub>로 2년 빌려 (b)에 투자</td><td>s<sub>1</sub>로 1년 빌리고, 1년 뒤 (1 + s<sub>1</sub>)을 f<sub>1,2</sub>로 빌리는 선도계약 체결, (a)에 투자</td></tr>
+          <tr><td class="r">t=1</td><td>(1 + s<sub>1</sub>)을 f<sub>1,2</sub>로 재투자</td><td>새로 빌린 돈으로 빚 (1 + s<sub>1</sub>) 상환</td></tr>
+          <tr><td class="r">t=2</td><td>(1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>) 받고 (1 + s<sub>2</sub>)<sup>2</sup> 상환</td><td>(1 + s<sub>2</sub>)<sup>2</sup> 받고 (1 + s<sub>1</sub>)(1 + f<sub>1,2</sub>) 상환</td></tr>
         </table></div>
-        <p>두 경우 모두 t = 0에 내 돈이 들지 않는데 t = 2에 확실한 이익이 남습니다. 그래서 시장에서는 f<sub>1,2</sub>가 등식을 만족하는 값으로 정해집니다. 실제로는 거래비용 때문에 이런 이익을 내기 어렵습니다.</p>
-        <p class="hint">아래 슬라이더로 시장이 제시하는 선도이자율을 바꿔 보세요. 현물이자율은 2번 예시(s<sub>1</sub> = 8%, s<sub>2</sub> = 10%)이고, 무차익 선도이자율은 12.04%입니다.</p>
         <div class="ctrl">
-          <div><label for="ch03-arb">시장의 선도이자율 f₁,₂ (8–16%) <b id="ch03-arb-o"></b></label><input type="range" id="ch03-arb" min="8" max="16" step="0.01" value="13"></div>
+          <div><label for="ch03-arb">시장 선도이자율 f₁,₂ (8–16%) <b id="ch03-arb-o"></b></label><input type="range" id="ch03-arb" min="8" max="16" step="0.01" value="13"></div>
         </div>
         <div class="kpi" aria-live="polite">
           <div><span>(a) (1 + s₂)²</span><b id="ch03-arb-a"></b></div>
           <div><span>(b) (1 + s₁)(1 + f₁,₂)</span><b id="ch03-arb-b"></b></div>
-          <div><span>$1당 t = 2 무위험 이익</span><b id="ch03-arb-p"></b></div>
+          <div><span>$1당 무위험 이익</span><b id="ch03-arb-p"></b></div>
         </div>
         <p class="ch03-insight" id="ch03-arb-ins" aria-live="polite"></p>
 
-        <h3>일반식과 두 강의노트의 표기</h3>
-        <p>2번 노트는 구간을 그대로 첨자로 씁니다(f<sub>n−1,n</sub>). 3번 노트는 한 기간짜리 선도이자율을 줄여서 f<sub>k</sub> = f<sub>k,k+1</sub>로 씁니다 <span class="hint">(3번 p.6)</span>. <b>같은 대상인데 첨자가 하나씩 밀려 보이니</b> 주의하세요.</p>
-        <div class="scroll"><table>
-          <tr><th>구간</th><th>2번 표기</th><th>3번 표기</th><th>관례</th></tr>
-          <tr><td>[0, 1]</td><td>f<sub>0,1</sub></td><td>f<sub>0</sub></td><td>f<sub>0,1</sub> = f<sub>0</sub> = s<sub>1</sub> <span class="hint">(2번 p.32, 3번 p.7)</span></td></tr>
-          <tr><td>[1, 2]</td><td>f<sub>1,2</sub></td><td>f<sub>1</sub></td><td></td></tr>
-          <tr><td>[n−1, n]</td><td>f<sub>n−1,n</sub></td><td>f<sub>n−1</sub></td><td></td></tr>
-        </table></div>
-        <p class="hint">2번 p.33 (한 기간)</p>
-        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo></math>
-        <p class="hint">식 (3.6), 3번 p.6 (임의의 두 시점 j &lt; k)</p>
-        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mi>j</mi></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>j</mi><mo>&lt;</mo><mi>k</mi></math>
-        <p class="hint">식 (3.7), 3번 p.6: 선도이자율은 무이표채 가격(할인계수)의 비율로도 쓸 수 있습니다.</p>
-        <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mi>j</mi></msup></mfrac><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>j</mi></mrow></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></mfrac></math>
-        <p>한 기간 관계를 k번 이어 붙이면 식 (3.8)이 나옵니다 <span class="hint">(3번 p.7)</span>.</p>
-        <math display="block"><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo>[</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>⋯</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>]</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>k</mi></mrow></msup></math>
-        <div class="note"><b>현물이자율은 선도이자율의 기하평균입니다.</b> 평균이니까 현물곡선이 오르려면 새로 더해지는 선도이자율이 지금까지의 평균보다 커야 합니다. 그래서 <b>상승 구간에서는 선도곡선이 현물곡선보다 위, 하강 구간에서는 아래</b>에 있고, 선도이자율이 더 크게 출렁입니다 <span class="hint">(3번 p.7 Figure 1)</span>. 또 두 곡선은 서로를 유일하게 결정합니다.</div>
-        <p>식 (3.8)을 식 (2)에 넣으면 채권 가격을 선도이자율만으로 쓸 수 있습니다 <span class="hint">(식 (3.9), 3번 p.8)</span>.</p>
-        <math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mi>C</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mfrac><mi>F</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></math>
-        <p>선도이자율은 오늘 시장이 암시하는 미래 구간의 이자율입니다. 하지만 [n−1, n] 동안의 실제 이자율은 n−1 시점이 되기 전에는 알 수 없습니다 <span class="hint">(2번 p.33)</span>. 이 차이는 3.7의 단기이자율에서 다룹니다.</p>
-
-        <h3>응용: 국채 선도계약의 가격 (2번 p.34–35)</h3>
-        <p>미래 시점 τ에 발행될 국채(액면 F, 연 쿠폰 C, 만기 n)를 τ 시점에 사기로 오늘 약정할 때 오늘 정하는 가격, 즉 선도가격을 구합니다. ① 모든 현금흐름을 오늘 가치 P<sub>0</sub>로 할인한 뒤, ② τ 시점까지 s<sub>τ</sub>로 부리면 됩니다.</p>
+        <h3>선도계약 가격</h3>
+        <p>τ 시점에 발행될 국채(액면 F, 연 쿠폰 C, 만기 n)를 τ 시점에 사기로 오늘 약정할 때의 가격은, 모든 현금흐름을 오늘로 할인한 P<sub>0</sub>를 τ까지 s<sub>τ</sub>로 부린 값입니다.</p>
         <math display="block"><msub><mi>P</mi><mn>0</mn></msub><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>τ</mi></msub><mo stretchy="false">)</mo></mrow><mi>τ</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mi>C</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>τ</mi></msub><mo stretchy="false">)</mo></mrow><mi>τ</mi></msup></mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mrow><mi>τ</mi><mo>+</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>τ</mi><mo>+</mo><mi>t</mi></mrow></msup></mfrac><mo>+</mo><mfrac><mrow><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>τ</mi></msub><mo stretchy="false">)</mo></mrow><mi>τ</mi></msup></mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mrow><mi>τ</mi><mo>+</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>τ</mi><mo>+</mo><mi>n</mi></mrow></msup></mfrac></math>
-        <div class="note"><b>숫자로 확인</b> (이 장에서 만든 예시. 현물이자율은 3번 Example 3.5의 s<sub>1</sub> = 5%, s<sub>2</sub> = 7%, s<sub>3</sub> = 10%를 사용). τ = 1년 뒤 발행, 만기 n = 2년, 액면 100, 연 쿠폰 C = 8인 국채라면
-          <ul>
-            <li>① P<sub>0</sub> = 8/1.07² + 108/1.10³ = 6.9875 + 81.1420 = <b>88.1295</b></li>
-            <li>② 선도가격 = 88.1295 × 1.05 = <b>92.5360</b></li>
-            <li>선도이자율로 계산(강의노트의 "Alternatively"): 8/(1 + f<sub>1</sub>) + 108/[(1 + f<sub>1</sub>)(1 + f<sub>2</sub>)] = <b>92.5360</b>으로 같습니다 (f<sub>1</sub> = 9.0381%, f<sub>2</sub> = 16.2547%).</li>
-          </ul>
-        </div>
       </section>
 
       <section id="ch03-lab">
         <h2>3.4 인터랙티브: 현물곡선 실험실</h2>
-        <p>현물이자율 s<sub>1</sub>–s<sub>5</sub>를 바꾸면 한 기간 선도이자율 f<sub>k−1,k</sub>, 채권 가격 P(s), YTM, par rate가 함께 바뀝니다. 연 1회 쿠폰, 액면 F = 100을 가정합니다.</p>
+        <p>현물이자율을 바꾸면 선도이자율, 가격, YTM, par rate가 함께 바뀝니다. (연 1회 쿠폰, 액면 F = 100)</p>
         <div class="ch03-presets" id="ch03-presets">
-          <span>곡선 모양 불러오기:</span>
+          <span>곡선 모양:</span>
           <button type="button" data-preset="up">상승형</button>
           <button type="button" data-preset="down">하강형</button>
           <button type="button" data-preset="flat">수평형</button>
-          <button type="button" data-preset="ex35">Example 3.5 (5, 7, 10, 12%)</button>
-          <button type="button" data-preset="ex2">2번 예시 (8, 10%)</button>
+          <button type="button" data-preset="ex35">5, 7, 10, 12%</button>
+          <button type="button" data-preset="ex2">8, 10%</button>
         </div>
         <div class="ctrl">
           <div><label for="ch03-sp1">s₁ (0–15%) <b id="ch03-sp1-o"></b></label><input type="range" id="ch03-sp1" min="0" max="15" step="0.1" value="5"></div>
@@ -188,194 +142,148 @@
           <div><label for="ch03-th">Z-spread θ (0–300bp) <b id="ch03-th-o"></b></label><input type="range" id="ch03-th" min="0" max="300" step="10" value="0"></div>
         </div>
         <div class="kpi" aria-live="polite">
-          <div><span>가격 P(s), 식 (2)</span><b id="ch03-kP"></b></div>
-          <div><span>YTM r (연복리)</span><b id="ch03-kY"></b></div>
+          <div><span>가격 P(s)</span><b id="ch03-kP"></b></div>
+          <div><span>YTM r</span><b id="ch03-kY"></b></div>
           <div><span>Par rate c*</span><b id="ch03-kC"></b></div>
-          <div><span>θ 반영 가격 P(s + θ)</span><b id="ch03-kZ"></b></div>
+          <div><span>P(s + θ)</span><b id="ch03-kZ"></b></div>
         </div>
-        <div class="leg"><span><i style="border-color:var(--cob)"></i>현물이자율 s<sub>k</sub> (만기 k에 점)</span><span><i style="border-color:var(--org);border-top-width:4px"></i>선도이자율 f<sub>k−1,k</sub> (구간 [k−1, k]의 가로 막대)</span><span><i style="border-color:var(--grn);border-top-style:dashed"></i>YTM r (만기 n까지)</span></div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>현물이자율 s<sub>k</sub></span><span><i style="border-color:var(--org);border-top-width:4px"></i>선도이자율 f<sub>k−1,k</sub></span><span><i style="border-color:var(--grn);border-top-style:dashed"></i>YTM r</span></div>
         <div class="fig" id="ch03-f1"><svg role="img" aria-label="현물이자율 곡선, 한 기간 선도이자율, YTM 비교 그래프"></svg></div>
         <p class="ch03-insight" id="ch03-ins" aria-live="polite"></p>
         <div class="scroll"><table>
-          <tr><th>k (년)</th><th class="r">s<sub>k</sub></th><th class="r">f<sub>k−1,k</sub></th><th class="r">할인계수 (1+s<sub>k</sub>)<sup>−k</sup></th><th class="r">현금흐름 CF<sub>k</sub></th><th class="r">현재가치 PV<sub>k</sub></th></tr>
+          <tr><th>k (년)</th><th class="r">s<sub>k</sub></th><th class="r">f<sub>k−1,k</sub></th><th class="r">(1+s<sub>k</sub>)<sup>−k</sup></th><th class="r">CF<sub>k</sub></th><th class="r">PV<sub>k</sub></th></tr>
           <tbody id="ch03-tb"></tbody>
         </table></div>
-        <p class="hint">해볼 것 ① "수평형"을 누르면 선도·현물·YTM이 모두 한 직선이 되고 c* = r이 됩니다 (2번 p.38). ② c를 0으로 내리면(무이표채) YTM = s<sub>n</sub>입니다. ③ "상승형"에서 c를 올리면 YTM이 s<sub>n</sub>보다 더 낮아집니다. 이것이 쿠폰효과입니다(3.5). ④ 현물곡선이 꺾이는 곳에서 선도 막대가 크게 출렁입니다.</p>
       </section>
 
       <section id="ch03-s5">
         <h2>3.5 쿠폰효과와 Par rate</h2>
-        <p>YTM은 현물이자율들을 <b>현금흐름 크기로 가중한 복잡한 평균</b>입니다 <span class="hint">(2번 p.37)</span>. 쿠폰이 크면 앞쪽(짧은 만기) 현물이자율의 비중이 커집니다. 그래서 같은 현물곡선 아래에서 둘 다 공정하게 가격이 매겨진 채권이라도 YTM이 다를 수 있습니다.</p>
-        <p>그래서 <b>곡선이 수평이 아니면 YTM의 크기 순서로 투자 우열을 가릴 수 없습니다</b>. 이 YTM 차이를 <b>쿠폰효과(coupon effect, coupon bias)</b>라고 합니다 <span class="hint">(2번 p.36–37, Example 4)</span>. 3.4 실험실에서 "상승형"을 고르고 쿠폰 c를 0%에서 올려 보면, 같은 현물곡선인데도 YTM이 만기 현물이자율 s<sub>n</sub>에서 점점 멀어집니다.</p>
-
-        <h3>Par rate (2번 p.38)</h3>
-        <p>Par rate c*는 채권 가격을 정확히 액면 F로 만드는 (가상의) 쿠폰이자율입니다.</p>
+        <p>YTM은 현물이자율들을 현금흐름 크기로 가중한 복잡한 평균입니다. 그래서 같은 현물곡선에서 공정하게 가격이 매겨진 두 채권도 YTM이 다를 수 있고, 곡선이 수평이 아니면 <b>YTM 순서로 투자 우열을 가릴 수 없습니다</b>. 이를 <b>쿠폰효과(coupon bias)</b>라고 합니다.</p>
+        <p><b>Par rate c*</b>는 가격을 액면 F와 같게 만드는 쿠폰이자율입니다.</p>
         <math display="block"><mi>F</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>F</mi><msup><mi>c</mi><mo>*</mo></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msup><mi>c</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></mrow></mfrac></math>
         <math display="block"><mi>P</mi><mo>=</mo><mi>F</mi><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><msup><mi>c</mi><mo>*</mo></msup><mo stretchy="false">)</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></math>
-        <p>아래 식에서 c &gt; c*이면 P &gt; F(할증채), c &lt; c*이면 P &lt; F(할인채)입니다. 2번 p.20의 "c와 r 비교"를 현물곡선 버전으로 바꾼 셈입니다. 곡선이 수평이면(r = s<sub>1</sub> = … = s<sub>n</sub>) c* = r입니다.</p>
+        <p>c &gt; c*이면 할증채(P &gt; F), c &lt; c*이면 할인채(P &lt; F)이고, 곡선이 수평이면 c* = r입니다.</p>
       </section>
 
       <section id="ch03-s6">
-        <h2>3.6 APR 표기와 부트스트래핑</h2>
-        <h3>복리 횟수가 다른 현물이자율 (3번 p.1–3)</h3>
-        <p>현물이자율도 YTM처럼 APR로 표시합니다. 연 m회 복리, 만기 k년인 현물이자율을 s<sub>k</sub><sup>(m)</sup>로 쓰고, s<sub>k</sub><sup>(1)</sup> = s<sub>k</sub>로 둡니다. 계산할 때는 기간 수 t = mk와 기간당 실효 현물이자율 z<sub>t</sub>를 쓰면 편합니다.</p>
-        <p class="hint">식 (3.2)–(3.4), 3번 p.2</p>
+        <h2>3.6 복리 표기와 부트스트래핑</h2>
+        <p>현물이자율도 APR로 표시합니다. 연 m회 복리, 만기 k년 현물이자율을 s<sub>k</sub><sup>(m)</sup>(s<sub>k</sub><sup>(1)</sup> = s<sub>k</sub>), 기간 수를 t = mk, 기간당 실효 현물이자율을 z<sub>t</sub>로 씁니다.</p>
         <math display="block"><mi>F</mi><mi>V</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>m</mi></mfrac><mo>)</mo></mrow><mrow><mi>m</mi><mi>k</mi></mrow></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>A</mi><mi>E</mi><mi>R</mi><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mi>t</mi></msup><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mo>=</mo><mi>m</mi><mi>k</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mfrac><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>m</mi></mfrac></math>
-        <p class="hint">z<sub>t</sub>의 첨자는 연수 k가 아니라 <b>기간 수 t</b>입니다. 그래서 같은 1.5년, APR 6%라도 반기 복리면 z<sub>3</sub> = 3%, 분기 복리면 z<sub>6</sub> = 1.5%입니다 (3번 Example 3.1). Example 3.2처럼 미국 채권 가격도 P = Σ<sub>t=1</sub><sup>4</sup> 2.5(1 + z<sub>t</sub>)<sup>−t</sup> + 100(1 + z<sub>4</sub>)<sup>−4</sup>로 간단히 쓸 수 있습니다.</p>
-
-        <h3>부트스트래핑 (3번 p.3–5, Example 3.3)</h3>
-        <p>무이표채가 모든 만기에 있지는 않습니다. 대신 <b>이표채 가격에서 현물이자율을 짧은 만기부터 하나씩</b> 뽑아냅니다. 앞에서 구한 z<sub>1</sub>, …, z<sub>t−1</sub>로 앞쪽 쿠폰을 할인하고 나면, 식에 남는 미지수는 z<sub>t</sub> 하나뿐이기 때문입니다.</p>
-        <p class="hint">3번 Example 3.3: 미국 국채 6개의 가격에서 순서대로 z<sub>1</sub>, …, z<sub>6</sub>를 구합니다. 계산 전에 쿠폰이자율과 YTM을 2로 나눠 반기 단위로 바꾸는 것이 첫 단계입니다.</p>
-        <p>각 채권의 현금흐름을 행으로 쌓은 행렬 C는 아래삼각행렬입니다. 그래서 짧은 만기부터 하나씩 푸는 과정이 곧 연립방정식 P = Cv를 푸는 것과 같습니다 <span class="hint">(3번 p.5 Solution II)</span>.</p>
+        <p class="hint">예: s<sub>1.5</sub><sup>(2)</sup> = 6%이면 t = 3, z<sub>3</sub> = 3%, FV = 1.03³ = 1.0927</p>
+        <p><b>부트스트래핑</b>: 무이표채가 모든 만기에 있지 않으므로, 이표채 가격에서 현물이자율을 짧은 만기부터 하나씩 구합니다. 앞에서 구한 z<sub>1</sub>, …, z<sub>t−1</sub>로 앞쪽 쿠폰을 할인하면 남는 미지수는 z<sub>t</sub> 하나입니다. 채권들의 현금흐름 행렬 C로 쓰면 다음과 같습니다(C가 가역일 때).</p>
         <math display="block"><mi mathvariant="bold">P</mi><mo>=</mo><mi mathvariant="bold">C</mi><mi mathvariant="bold">v</mi><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><mi mathvariant="bold">v</mi><mo>=</mo><msup><mi mathvariant="bold">C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant="bold">P</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup></math>
-        <p>C의 역행렬이 없으면, 즉 다른 채권들의 선형결합으로 복제되는 채권이 있으면 그 채권은 빼야 합니다 <span class="hint">(3번 p.5 각주 3)</span>. 실제 미국 국채 데이터로 부트스트래핑을 해 보는 것은 3.9에서 합니다.</p>
       </section>
 
       <section id="ch03-s7">
         <h2>3.7 단기이자율과 기간구조 이론</h2>
-        <h3>선도이자율 f<sub>k</sub>와 단기이자율 r<sub>k</sub> (3번 p.8)</h3>
         <div class="scroll"><table>
           <tr><th></th><th>선도이자율 f<sub>k</sub></th><th>단기이자율 r<sub>k</sub></th></tr>
-          <tr><td>적용 구간</td><td>[k, k+1]</td><td>[k, k+1]</td></tr>
-          <tr><td>언제 정해지나</td><td><b>오늘(0 시점)</b> 약정</td><td><b>k 시점</b>에 시장에서 실현</td></tr>
-          <tr><td>오늘 보기에</td><td>이미 아는 숫자 (현물곡선에서 계산)</td><td>확률변수: E(r<sub>k</sub>), Var(r<sub>k</sub>)를 정의할 수 있음</td></tr>
-          <tr><td>k = 0</td><td colspan="2">r<sub>0</sub> = f<sub>0</sub> = s<sub>1</sub> (확률변수가 아님)</td></tr>
+          <tr><td>구간</td><td>[k, k+1]</td><td>[k, k+1]</td></tr>
+          <tr><td>정해지는 시점</td><td>오늘(0)</td><td>k 시점</td></tr>
+          <tr><td>오늘 보기에</td><td>알려진 값</td><td>확률변수: E(r<sub>k</sub>), Var(r<sub>k</sub>)</td></tr>
         </table></div>
-        <p>기간구조 이론은 <b>f<sub>k</sub>와 E(r<sub>k</sub>) 사이의 차이를 어떻게 보느냐</b>로 정리할 수 있습니다. 이 이론들은 미래 금리를 예측하는 것이 아니라, 곡선 모양을 움직이는 힘을 설명합니다 <span class="hint">(3번 p.9)</span>.</p>
+        <p class="hint">r<sub>0</sub> = f<sub>0</sub> = s<sub>1</sub>은 확률변수가 아닙니다.</p>
+        <p>기간구조 이론은 곡선 모양을 설명할 뿐 미래 금리를 예측하지는 않습니다.</p>
         <div class="scroll"><table>
-          <tr><th>이론 (3번 p.9–11)</th><th>f<sub>k</sub>와 E(r<sub>k</sub>)의 관계</th><th>상승형 곡선의 해석</th></tr>
-          <tr><td>순수(불편) 기대이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>)</td><td>시장이 금리 상승을 기대</td></tr>
-          <tr><td>유동성선호이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub>, L<sub>k</sub> &gt; 0, k에 따라 증가</td><td>유동성 프리미엄 증가만 반영했을 수도 있음 (금리 상승 기대가 아닐 수 있음)</td></tr>
-          <tr><td>선호서식이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub>, L<sub>k</sub> ∈ (−∞, +∞)</td><td>만기 구간별 수요·공급과 위험 프리미엄(양·음 모두 가능)</td></tr>
-          <tr><td>시장분할이론</td><td>(선호서식의 극단형) 만기 구간 사이를 옮겨 다니지 않음</td><td>각 만기 구간의 수요·공급이 따로 결정</td></tr>
+          <tr><th>이론</th><th>관계</th><th>상승형 곡선의 의미</th></tr>
+          <tr><td>순수기대이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>)</td><td>금리 상승 기대</td></tr>
+          <tr><td>유동성선호이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub>, L<sub>k</sub> &gt; 0 (k에 따라 증가)</td><td>프리미엄 증가만 반영했을 수 있음</td></tr>
+          <tr><td>선호서식이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub>, L<sub>k</sub> ∈ (−∞, +∞)</td><td>만기 구간별 수요·공급과 위험 프리미엄</td></tr>
+          <tr><td>시장분할이론</td><td>만기 구간이 서로 분리된 시장</td><td>각 구간의 수요·공급으로 결정</td></tr>
         </table></div>
-        <p>유동성선호이론에서 곡선이 수평이면 프리미엄을 뺀 실제 기대 금리는 시간이 갈수록 <b>내려가고</b>, 곡선이 하강형이면 <b>더 빨리 내려간다</b>고 해석합니다 <span class="hint">(3번 p.10)</span>. 아래 그림에서 L<sub>k</sub>를 바꿔 이 해석을 직접 확인해 보세요.</p>
+        <p>유동성선호이론에서 곡선이 수평이면 프리미엄을 뺀 기대 금리는 하락하고, 하강형이면 더 빠르게 하락합니다. 실제로는 여러 이론의 조합이며, 기대이론이 가장 분석적입니다.</p>
         <div class="ctrl">
           <div><label for="ch03-lp">프리미엄 기울기 ℓ (−100~+100bp/년) <b id="ch03-lp-o"></b></label><input type="range" id="ch03-lp" min="-100" max="100" step="5" value="50"></div>
-          <div class="hint" style="align-self:end">선도이자율 f<sub>k</sub>는 3.4 실험실의 현물곡선에서 계산합니다. 그림을 위해 L<sub>k</sub> = ℓ·k로 가정했습니다(강의노트에는 L<sub>k</sub>의 구체적인 형태가 없음).</div>
+          <div class="hint" style="align-self:end">f<sub>k</sub>는 3.4의 현물곡선에서 계산. 예시로 L<sub>k</sub> = ℓ·k</div>
         </div>
-        <div class="leg"><span><i style="border-color:var(--org)"></i>선도이자율 f<sub>k</sub> (현물곡선에서 계산)</span><span><i style="border-color:var(--cob);border-top-style:dashed"></i>기대 단기이자율 E(r<sub>k</sub>) = f<sub>k</sub> − L<sub>k</sub></span></div>
+        <div class="leg"><span><i style="border-color:var(--org)"></i>선도이자율 f<sub>k</sub></span><span><i style="border-color:var(--cob);border-top-style:dashed"></i>E(r<sub>k</sub>) = f<sub>k</sub> − L<sub>k</sub></span></div>
         <div class="fig" id="ch03-f2"><svg role="img" aria-label="선도이자율과 프리미엄을 뺀 기대 단기이자율 비교 그래프"></svg></div>
         <p class="ch03-insight" id="ch03-th-ins" aria-live="polite"></p>
-        <p class="hint">해볼 것: 3.4에서 "수평형"을 누른 뒤 ℓ &gt; 0으로 두면 E(r<sub>k</sub>)가 내려가는 것이 보입니다 (3번 p.10의 해석). 결론적으로 각 이론은 모두 일리가 있고 실제는 이들의 조합일 가능성이 크며, 그중 기대이론이 가장 분석적이라 수치 계산에 쓰기 좋습니다 <span class="hint">(3번 p.11)</span>.</p>
       </section>
 
       <section id="ch03-s8">
         <h2>3.8 연속복리 현물·선도이자율</h2>
-        <p>이자율 파생상품 등에서는 현물이자율을 연속복리 APR s<sub>k</sub><sup>(∞)</sup>로 표시합니다 <span class="hint">(3번 p.11)</span>. 반기 쿠폰이면 t = mk로 바꿔 쓰는 방법은 3.6과 같습니다.</p>
-        <p class="hint">식 (4.1), 3번 p.12</p>
+        <p>연속복리 APR 현물이자율 s<sub>k</sub><sup>(∞)</sup>를 쓰면 다음과 같습니다(t = mk, m은 연간 쿠폰 횟수).</p>
         <math display="block"><mi>F</mi><mi>V</mi><mo>=</mo><msup><mi>e</mi><mrow><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>·</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mfrac><mi>t</mi><mi>m</mi></mfrac><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>×</mo><mfrac><mi>t</mi><mi>m</mi></mfrac></mrow></msup><mo>+</mo><mi>F</mi><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mfrac><mi>n</mi><mi>m</mi></mfrac><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>×</mo><mfrac><mi>n</mi><mi>m</mi></mfrac></mrow></msup></math>
-        <p class="hint">식 (4.3), 3번 p.13</p>
         <math display="block"><msubsup><mi>f</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mfrac><mrow><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>·</mo><mi>k</mi><mo>−</mo><msubsup><mi>s</mi><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>·</mo><mi>j</mi></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></mfrac></math>
-        <div class="note">연속복리에서는 이자가 <b>지수 위에서 더해지기</b> 때문에 식 (3.6)의 곱셈이 덧셈으로 바뀝니다. s<sub>k</sub><sup>(∞)</sup>·k는 [0, k] 동안 쌓인 총 이자율입니다. 그 차이를 구간 길이 k − j로 나눈 값이 선도이자율입니다. 이산복리의 "기하평균"이 연속복리에서는 <b>산술평균</b>이 됩니다.</div>
-        <p class="hint">예: s<sub>1.5</sub><sup>(∞)</sup> = 6.4%이면 1.5년 뒤 $1의 FV = e<sup>0.064×1.5</sup> = 1.1008입니다 (3번 p.12).</p>
+        <p class="hint">예: s<sub>1.5</sub><sup>(∞)</sup> = 6.4%이면 FV = e<sup>0.064×1.5</sup> = 1.1008</p>
       </section>
 
       <section id="ch03-real">
-        <h2>3.9 실제 데이터: 미국 국채 수익률 곡선 5년</h2>
-        <p>강의노트 2번 p.21 Figure 4처럼 실제 국채 수익률은 만기마다 다릅니다. 미국 재무부가 매일 발표하는 <b>par 수익률 곡선</b>의 최근 5년치 월말 값(2021-12 ~ 2026-11, 그리고 2026-12-11)을 이 파일 안에 넣어 두었습니다. 이 데이터에 3.6의 부트스트래핑과 2번 p.38의 par rate 식을 적용해 현물곡선과 선도이자율을 직접 계산합니다. 강의노트 2번 p.26 Figure 5처럼 <b>곡선 모양이 시간에 따라 어떻게 바뀌는지</b>도 볼 수 있습니다.</p>
-        <div class="note"><b>데이터와 가정</b>
-          <ul>
-            <li><b>출처</b>: U.S. Department of the Treasury, <i>Daily Treasury Par Yield Curve Rates</i>. 각 달의 마지막 발표일 값이며, 만기 6개월, 1, 2, 3, 5, 7, 10년만 사용했습니다(단위 %). 값은 2026-12-12에 재무부 XML 피드에서 가져와 파일에 직접 넣었으므로 실시간 값이 아닙니다. 교재 규칙상 인터넷 연결 없이 동작해야 하기 때문입니다.</li>
-            <li><b>의미</b>: 재무부 설명에 따르면 각 값은 그 만기의 가상 신규 국채가 액면가에 거래되도록 하는 수익률(par yield)이고, 반기 이자 지급 채권 기준의 연율(bond equivalent yield)입니다. 즉 2번 p.38의 <b>par rate c*</b>이고, 3번 표기로는 <b>m = 2</b>인 APR입니다.</li>
-            <li><b>강의노트에 없는 가정</b>: 발표 만기 사이(1.5년, 2.5년, 4년 …)의 par 수익률은 <b>직선으로 보간</b>했습니다. 재무부는 다른 방법(monotone convex)을 쓰므로 아래 현물곡선은 근사값입니다. 선도이자율이 발표 만기 지점에서 꺾이는 것도 이 보간 때문입니다.</li>
-          </ul>
-        </div>
-
-        <h3>par 수익률 → 현물이자율 → 선도이자율</h3>
-        <p>t번째 반기 만기의 par 수익률을 c<sub>t</sub>라고 하면, 액면 100에 반기 쿠폰 100·c<sub>t</sub>/2를 주는 채권의 가격이 정확히 100입니다. 2번 p.38의 par rate 식을 3번의 z<sub>t</sub> 표기로 쓰고 v<sub>i</sub> = (1 + z<sub>i</sub>)<sup>−i</sup>로 두면 다음과 같습니다.</p>
+        <h2>3.9 실제 데이터: 미국 국채 수익률 곡선</h2>
+        <p>미국 재무부가 발표한 국채 par 수익률(반기 쿠폰 기준 APR, m = 2)의 최근 5년 월말 값으로 현물곡선과 선도이자율을 계산합니다.</p>
+        <p class="hint">데이터: U.S. Treasury, Daily Treasury Par Yield Curve Rates (2021-12 ~ 2026-12-11, 만기 6개월, 1, 2, 3, 5, 7, 10년). 발표 만기 사이는 직선 보간.</p>
         <math display="block"><mn>100</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><mn>100</mn><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac><msub><mi>v</mi><mi>i</mi></msub><mo>+</mo><mn>100</mn><msub><mi>v</mi><mi>t</mi></msub><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>v</mi><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac></mrow></mfrac></math>
-        <p>앞에서 구한 v<sub>1</sub>, …, v<sub>t−1</sub>만 있으면 v<sub>t</sub>가 나오므로 짧은 만기부터 차례로 풉니다(3.6과 같은 부트스트래핑). 그다음 현물이자율은 s<sub>k</sub><sup>(2)</sup> = 2z<sub>t</sub> (k = t/2)이고, [k−1, k] 1년 선도이자율은 식 (3.7)을 반기 단위로 쓴 아래 식에서 APR(반기)로 구합니다.</p>
         <math display="block"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><msub><mi>v</mi><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><msub><mi>v</mi><mrow><mn>2</mn><mi>k</mi></mrow></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>
-
-        <h3>5년 동안의 변화: 2년물과 10년물</h3>
-        <div class="leg"><span><i style="border-color:var(--cob)"></i>2년 par 수익률</span><span><i style="border-color:var(--org)"></i>10년 par 수익률</span><span><i style="border-color:var(--sub);border-top-style:dashed"></i>선택한 달</span></div>
-        <div class="fig" id="ch03-rd-hist"><svg role="img" aria-label="2021년 12월부터 2026년 12월까지 미국 국채 2년, 10년 par 수익률 추이와 선택한 달 표시"></svg></div>
-        <p class="hint">주황선(10년)이 파란선(2년) 아래로 내려간 기간이 <b>역전형 곡선</b>입니다. 아래 슬라이더로 달을 고르면 그 달의 곡선 전체를 볼 수 있습니다.</p>
-
-        <h3>선택한 달의 곡선</h3>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>2년</span><span><i style="border-color:var(--org)"></i>10년</span><span><i style="border-color:var(--sub);border-top-style:dashed"></i>선택한 달</span></div>
+        <div class="fig" id="ch03-rd-hist"><svg role="img" aria-label="2021년 12월부터 2026년 12월까지 미국 국채 2년, 10년 par 수익률 추이"></svg></div>
+        <p class="hint">음영 구간: 10년 &lt; 2년(역전형)</p>
         <div class="ctrl">
           <div><label for="ch03-rd-i">월말 날짜 (2021-12 ~ 2026-12) <b id="ch03-rd-i-o"></b></label><input type="range" id="ch03-rd-i" min="0" max="60" step="1" value="60"></div>
         </div>
         <div class="ch03-presets" id="ch03-rd-dates">
           <span>바로 가기:</span>
           <button type="button" data-date="2021-12-31">2021-12 (상승형)</button>
-          <button type="button" data-date="2023-06-30">2023-06 (역전 최대)</button>
-          <button type="button" data-date="2024-09-30">2024-09 (역전 해소 직후)</button>
-          <button type="button" data-date="2026-12-11">2026-12-11 (가장 최근)</button>
+          <button type="button" data-date="2023-06-30">2023-06 (역전형)</button>
+          <button type="button" data-date="2026-12-11">2026-12-11 (최근)</button>
         </div>
-        <div class="leg"><span><i style="border-color:var(--grn);border-top-width:0;border-radius:50%;width:.6rem;height:.6rem;background:var(--grn)"></i>재무부 par 수익률 (발표값)</span><span><i style="border-color:var(--cob)"></i>현물이자율 s<sub>k</sub><sup>(2)</sup> (부트스트래핑)</span><span><i style="border-color:var(--org);border-top-width:4px"></i>1년 선도이자율 f<sub>k−1,k</sub> (구간 [k−1, k])</span></div>
-        <div class="fig" id="ch03-rd-fig"><svg role="img" aria-label="선택한 날짜의 미국 국채 par 수익률, 부트스트래핑한 현물이자율, 1년 선도이자율 그래프"></svg></div>
-        <p class="hint">세로축 범위는 달마다 자동으로 맞춰지므로 눈금 값을 함께 확인하세요.</p>
+        <div class="leg"><span><i style="border-color:var(--grn);border-top-width:0;border-radius:50%;width:.6rem;height:.6rem;background:var(--grn)"></i>par 수익률</span><span><i style="border-color:var(--cob)"></i>현물이자율 s<sub>k</sub><sup>(2)</sup></span><span><i style="border-color:var(--org);border-top-width:4px"></i>선도이자율 f<sub>k−1,k</sub></span></div>
+        <div class="fig" id="ch03-rd-fig"><svg role="img" aria-label="선택한 달의 par 수익률, 현물이자율, 1년 선도이자율 그래프"></svg></div>
         <p class="ch03-insight" id="ch03-rd-ins" aria-live="polite"></p>
         <div class="scroll"><table>
-          <tr><th class="r">만기 k (년)</th><th class="r">t = 2k</th><th class="r">par 수익률 c (발표)</th><th class="r">할인계수 v<sub>t</sub></th><th class="r">현물 s<sub>k</sub><sup>(2)</sup></th><th class="r">선도 f<sub>k−1,k</sub></th></tr>
+          <tr><th class="r">k (년)</th><th class="r">t</th><th class="r">par 수익률</th><th class="r">v<sub>t</sub></th><th class="r">s<sub>k</sub><sup>(2)</sup></th><th class="r">f<sub>k−1,k</sub></th></tr>
           <tbody id="ch03-rd-tb"></tbody>
         </table></div>
-
-        <h3>이 곡선으로 채권 가격 매기기</h3>
-        <p>선택한 달의 현물곡선으로 반기 쿠폰 국채(액면 100)의 가격을 식 (2)로 계산하고, 그 가격에서 YTM을 거꾸로 구합니다. 연습용 가상 채권이며 실제 거래 가격이 아닙니다.</p>
         <div class="ctrl">
-          <div><label for="ch03-rd-c">쿠폰이자율 c (0–10%, 연율) <b id="ch03-rd-c-o"></b></label><input type="range" id="ch03-rd-c" min="0" max="10" step="0.25" value="4"></div>
+          <div><label for="ch03-rd-c">쿠폰이자율 c (0–10%) <b id="ch03-rd-c-o"></b></label><input type="range" id="ch03-rd-c" min="0" max="10" step="0.25" value="4"></div>
           <div><label for="ch03-rd-m">만기 (0.5–10년) <b id="ch03-rd-m-o"></b></label><input type="range" id="ch03-rd-m" min="0.5" max="10" step="0.5" value="3"></div>
         </div>
         <div class="kpi" aria-live="polite">
           <div><span>가격 P(s)</span><b id="ch03-rd-kP"></b></div>
           <div><span>YTM i<sup>(2)</sup></span><b id="ch03-rd-kY"></b></div>
-          <div><span>만기 현물 s<sup>(2)</sup></span><b id="ch03-rd-kS"></b></div>
-          <div><span>만기 par 수익률 c*</span><b id="ch03-rd-kC"></b></div>
+          <div><span>현물 s<sup>(2)</sup></span><b id="ch03-rd-kS"></b></div>
+          <div><span>par 수익률 c*</span><b id="ch03-rd-kC"></b></div>
         </div>
         <p class="ch03-insight" id="ch03-rd-ins2" aria-live="polite"></p>
 
-        <h3>단계별 계산 (2026-12-11 데이터)</h3>
+        <h3>계산 예제</h3>
+        <p><b>문제.</b> 2026-12-11 곡선으로 만기 3년, 쿠폰 4%(반기 지급), 액면 100 국채의 가격과 YTM을 구하라.</p>
         <button type="button" class="pri" id="ch03-rd-nx">다음 단계 보기</button> <button type="button" id="ch03-rd-rs">처음부터</button>
         <div id="ch03-rd-steps">
-          <div class="step"><h3>1단계 · 데이터를 반기 단위로</h3>
-            <p>발표값: 6개월 4.55%, 1년 4.69%, 2년 4.74%, 3년 4.72%, 5년 4.73%, 7년 4.80%, 10년 4.88%. 1.5년은 1년과 2년 사이 직선 보간으로 (4.69 + 4.74)/2 = 4.715%입니다. 반기 쿠폰은 액면 100당 c/2입니다.</p></div>
-          <div class="step"><h3>2단계 · t = 1 (6개월)</h3>
-            <p>100 = (100 + 2.275) v<sub>1</sub> → v<sub>1</sub> = 0.977756, z<sub>1</sub> = 0.02275, s<sub>0.5</sub><sup>(2)</sup> = <b>4.5500%</b></p>
-            <p class="hint">한 번만 지급하는 만기에서는 par 수익률과 현물이자율이 같습니다.</p></div>
-          <div class="step"><h3>3단계 · t = 2 (1년)</h3>
-            <p>100 = 2.345 v<sub>1</sub> + 102.345 v<sub>2</sub> → v<sub>2</sub> = (100 − 2.345 × 0.977756) / 102.345 = 0.954684</p>
-            <p>z<sub>2</sub> = v<sub>2</sub><sup>−1/2</sup> − 1 = 0.023458, s<sub>1</sub><sup>(2)</sup> = <b>4.6916%</b>. 현물곡선이 오르는 구간이라 par 수익률 4.69%보다 조금 높습니다.</p></div>
-          <div class="step"><h3>4단계 · t = 3 (1.5년, 보간값)</h3>
-            <p>100 = 2.3575 (v<sub>1</sub> + v<sub>2</sub>) + 102.3575 v<sub>3</sub> → v<sub>3</sub> = 0.932460, z<sub>3</sub> = 0.023583, s<sub>1.5</sub><sup>(2)</sup> = <b>4.7167%</b></p></div>
-          <div class="step"><h3>5단계 · t = 20 (10년)까지 반복</h3>
-            <p>같은 식을 반복하면 위 표의 값이 나옵니다. 예: s<sub>3</sub><sup>(2)</sup> = 4.7204%, s<sub>10</sub><sup>(2)</sup> = 4.9037%. 이 과정은 3번 p.5의 행렬식 v = C<sup>−1</sup>P를 푸는 것과 같습니다.</p></div>
-          <div class="step"><h3>6단계 · 3년 만기, 쿠폰 4% 국채의 가격과 해석</h3>
-            <p>P = Σ<sub>t=1</sub><sup>6</sup> 2 v<sub>t</sub> + 100 v<sub>6</sub> = <b>98.0076</b>, YTM i<sup>(2)</sup> = <b>4.7201%</b>. 쿠폰 4%가 3년 par 수익률 4.72%보다 낮으므로 할인채(P &lt; 100)입니다(2번 p.38).</p>
-            <p>같은 채권을 역전형인 2023-07(월말) 곡선으로 계산하면 P = 98.5916, YTM = 4.5072%이고, 3년 현물이자율 4.4833%보다 2.4bp 높습니다. 역전된 곡선에서는 앞쪽의 높은 현물이자율이 쿠폰만큼 가중되어 YTM을 끌어올리기 때문입니다(쿠폰효과, 3.5). 2026-12-11처럼 곡선이 완만하면 YTM과 현물이자율이 거의 같습니다.</p></div>
+          <div class="step"><h3>1단계 · 6개월, 1년 현물이자율</h3>
+            <p>6개월: 100 = 102.275 v<sub>1</sub> → v<sub>1</sub> = 0.977756, s<sub>0.5</sub><sup>(2)</sup> = 4.5500%</p>
+            <p>1년: 100 = 2.345 v<sub>1</sub> + 102.345 v<sub>2</sub> → v<sub>2</sub> = 0.954684, s<sub>1</sub><sup>(2)</sup> = 2(v<sub>2</sub><sup>−1/2</sup> − 1) = 4.6916%</p></div>
+          <div class="step"><h3>2단계 · 3년까지 반복</h3>
+            <p>같은 방법으로 v<sub>3</sub>, …, v<sub>6</sub>를 구하면 v<sub>6</sub> = 0.869386, s<sub>3</sub><sup>(2)</sup> = 4.7204%</p></div>
+          <div class="step"><h3>3단계 · 가격과 YTM</h3>
+            <p>P = Σ<sub>t=1</sub><sup>6</sup> 2 v<sub>t</sub> + 100 v<sub>6</sub> = <b>98.0076</b>, YTM i<sup>(2)</sup> = <b>4.7201%</b></p>
+            <p>쿠폰 4% &lt; 3년 par 수익률 4.72%이므로 할인채입니다. 곡선이 완만해 YTM ≈ s<sub>3</sub>이지만, 역전형인 2023-06 곡선에서는 YTM이 s<sub>3</sub>보다 높게 나옵니다(쿠폰효과). 위 슬라이더로 확인해 보세요.</p></div>
         </div>
       </section>
 
       <section id="ch03-sym">
-        <h2>3.10 기호와 핵심 수식 정리</h2>
+        <h2>3.10 기호와 핵심 수식</h2>
         <div class="scroll"><table>
-          <tr><th>기호</th><th>뜻</th><th>강의노트</th></tr>
-          <tr><td>s<sub>n</sub></td><td>n년 현물이자율 (= n년 무이표채 수익률, 연복리)</td><td>2번 p.24–25</td></tr>
-          <tr><td><b>s</b> = (s<sub>1</sub>, …, s<sub>n</sub>)</td><td>현물곡선 (이자율 기간구조)</td><td>2번 p.25, 28</td></tr>
-          <tr><td>s<sub>k</sub><sup>(m)</sup></td><td>만기 k년, 연 m회 복리 APR 현물이자율 (s<sub>k</sub><sup>(1)</sup> = s<sub>k</sub>)</td><td>3번 p.1–2</td></tr>
-          <tr><td>t = mk, z<sub>t</sub></td><td>기간 수, 기간당 실효 현물이자율 z<sub>t</sub> = s<sub>k</sub><sup>(m)</sup>/m</td><td>3번 p.2</td></tr>
-          <tr><td><b>v</b>, <b>c</b>, <b>C</b>, <b>P</b></td><td>할인계수 벡터, 현금흐름 벡터, 현금흐름 행렬, 가격 벡터</td><td>3번 p.1, 5</td></tr>
-          <tr><td>f<sub>j,k</sub></td><td>j년부터 k년까지의 선도이자율 (오늘 약정)</td><td>2번 p.32, 3번 p.6</td></tr>
-          <tr><td>f<sub>k</sub></td><td>한 기간 선도이자율 f<sub>k,k+1</sub> (f<sub>0</sub> = s<sub>1</sub>)</td><td>3번 p.6–7</td></tr>
-          <tr><td>r<sub>k</sub></td><td>k 시점에 실현되는 [k, k+1] 단기이자율 (확률변수, r<sub>0</sub> = s<sub>1</sub>)</td><td>3번 p.8</td></tr>
-          <tr><td>L<sub>k</sub></td><td>유동성(위험) 프리미엄</td><td>3번 p.10</td></tr>
-          <tr><td>θ</td><td>Z-spread (현물곡선에 더하는 상수)</td><td>2번 p.29</td></tr>
-          <tr><td>c, c*</td><td>쿠폰이자율, par rate</td><td>2번 p.38</td></tr>
-          <tr><td>F, C, n, P</td><td>액면, 쿠폰 금액, 만기(지급 횟수), 가격</td><td>2번 p.11</td></tr>
-          <tr><td>s<sub>k</sub><sup>(∞)</sup>, f<sub>j,k</sub><sup>(∞)</sup></td><td>연속복리 현물·선도이자율</td><td>3번 p.11–13</td></tr>
+          <tr><th>기호</th><th>뜻</th></tr>
+          <tr><td>s<sub>n</sub></td><td>n년 현물이자율 (n년 무이표채 수익률)</td></tr>
+          <tr><td>s<sub>k</sub><sup>(m)</sup>, z<sub>t</sub></td><td>연 m회 복리 APR 현물이자율, 기간당 실효 현물이자율 (t = mk)</td></tr>
+          <tr><td>f<sub>j,k</sub>, f<sub>k</sub></td><td>j년~k년 선도이자율, 한 기간 선도이자율 f<sub>k,k+1</sub> (f<sub>0</sub> = s<sub>1</sub>)</td></tr>
+          <tr><td>r<sub>k</sub></td><td>k 시점에 실현되는 단기이자율</td></tr>
+          <tr><td>L<sub>k</sub></td><td>유동성(위험) 프리미엄</td></tr>
+          <tr><td>θ</td><td>Z-spread</td></tr>
+          <tr><td>c, c*</td><td>쿠폰이자율, par rate</td></tr>
+          <tr><td>F, C, n, P</td><td>액면, 쿠폰 금액, 만기, 가격</td></tr>
+          <tr><td><b>v</b>, <b>c</b>, <b>C</b></td><td>할인계수 벡터, 현금흐름 벡터, 현금흐름 행렬</td></tr>
         </table></div>
         <div class="scroll"><table>
-          <tr><th>핵심 수식</th><th>식</th><th>강의노트</th></tr>
-          <tr><td>무이표채 가격</td><td>P = F(1 + s<sub>n</sub>)<sup>−n</sup></td><td>2번 p.25</td></tr>
-          <tr><td>현물이자율 가격식 (2)</td><td>P(<b>s</b>) = Σ<sub>t=1</sub><sup>n</sup> C(1 + s<sub>t</sub>)<sup>−t</sup> + F(1 + s<sub>n</sub>)<sup>−n</sup></td><td>2번 p.28</td></tr>
-          <tr><td>현물–선도 관계 (3.6)</td><td>(1 + s<sub>k</sub>)<sup>k</sup> = (1 + s<sub>j</sub>)<sup>j</sup>(1 + f<sub>j,k</sub>)<sup>k−j</sup></td><td>3번 p.6</td></tr>
-          <tr><td>기하평균 (3.8)</td><td>1 + s<sub>k</sub> = [(1 + f<sub>0</sub>)⋯(1 + f<sub>k−1</sub>)]<sup>1/k</sup></td><td>3번 p.7</td></tr>
-          <tr><td>Par rate</td><td>c* = [1 − (1 + s<sub>n</sub>)<sup>−n</sup>] / Σ<sub>k=1</sub><sup>n</sup>(1 + s<sub>k</sub>)<sup>−k</sup></td><td>2번 p.38</td></tr>
-          <tr><td>부트스트래핑</td><td><b>v</b> = <b>C</b><sup>−1</sup><b>P</b></td><td>3번 p.5</td></tr>
-          <tr><td>기간구조 이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub> (기대이론은 L<sub>k</sub> = 0)</td><td>3번 p.9–10</td></tr>
-          <tr><td>연속복리 선도 (4.3)</td><td>f<sub>j,k</sub><sup>(∞)</sup> = (s<sub>k</sub><sup>(∞)</sup>k − s<sub>j</sub><sup>(∞)</sup>j)/(k − j)</td><td>3번 p.13</td></tr>
+          <tr><th>핵심 수식</th><th>식</th></tr>
+          <tr><td>현물이자율 가격식</td><td>P(<b>s</b>) = Σ<sub>t=1</sub><sup>n</sup> C(1 + s<sub>t</sub>)<sup>−t</sup> + F(1 + s<sub>n</sub>)<sup>−n</sup></td></tr>
+          <tr><td>현물–선도 관계</td><td>(1 + s<sub>k</sub>)<sup>k</sup> = (1 + s<sub>j</sub>)<sup>j</sup>(1 + f<sub>j,k</sub>)<sup>k−j</sup></td></tr>
+          <tr><td>기하평균</td><td>1 + s<sub>k</sub> = [(1 + f<sub>0</sub>)⋯(1 + f<sub>k−1</sub>)]<sup>1/k</sup></td></tr>
+          <tr><td>Par rate</td><td>c* = [1 − (1 + s<sub>n</sub>)<sup>−n</sup>] / Σ<sub>k=1</sub><sup>n</sup>(1 + s<sub>k</sub>)<sup>−k</sup></td></tr>
+          <tr><td>부트스트래핑</td><td><b>v</b> = <b>C</b><sup>−1</sup><b>P</b></td></tr>
+          <tr><td>기간구조 이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub></td></tr>
+          <tr><td>연속복리 선도</td><td>f<sub>j,k</sub><sup>(∞)</sup> = (s<sub>k</sub><sup>(∞)</sup>k − s<sub>j</sub><sup>(∞)</sup>j)/(k − j)</td></tr>
         </table></div>
       </section>
 
@@ -386,34 +294,25 @@
 
       <section id="ch03-ai">
         <h2>3.12 AI 활용 및 검증</h2>
-        <div class="note ai">아래 기록은 이 장을 만들 때 실제로 한 작업만 적은 것입니다. "담당자 확인" 열은 담당자(팀원 2)가 직접 확인한 뒤 결과를 적습니다.</div>
         <div class="scroll"><table>
-          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th><th>담당자 확인</th></tr>
-          <tr><td>Claude (Anthropic, Claude 앱, Claude Opus 5.5)</td><td>강의노트 PDF 2개와 docs/GUIDELINES.md를 주고 ch03.html 초안 전체(구성, 설명, MathML, 시각화·퀴즈 코드)를 작성하게 함</td><td>python3 build.py 구조 검사, 자동 테스트(tests/test_build.py), 헤드리스 브라우저로 콘솔 오류와 경계값(0%, 최대값) 확인</td><td>빌드·테스트 통과, 콘솔 오류 없음, NaN 표시 없음</td><td>확인 필요</td></tr>
-          <tr><td>Claude + Python (numpy, scipy)</td><td>본문에 쓴 강의노트 수치 재계산</td><td>Python으로 다시 계산해 강의노트 값과 비교</td><td>일치: s<sub>1</sub> = 8%, s<sub>2</sub> = 10%, f<sub>1,2</sub> = 12.04%, Example 3.1의 z<sub>3</sub> = 3%, z<sub>6</sub> = 1.5%, 연속복리 FV 1.1008. 부트스트래핑(Example 3.3)도 재계산: s<sub>2.5</sub><sup>(2)</sup> = 9.468%, s<sub>3</sub><sup>(2)</sup> = 9.787%로, 강의노트의 9.46%, 9.78%는 절사 값과 같음</td><td>확인 필요</td></tr>
-          <tr><td>Claude + Python</td><td>강의노트에 답이 없는 값과 실험실 계산 확인</td><td>Python 재계산, 두 가지 방법으로 교차 확인</td><td>선도계약 예시 92.5360(현물·선도 두 방법 일치). 3.4 실험실에서 Example 3.5 곡선, 쿠폰 8%, 4년일 때 P = 89.2530, YTM 11.5012%, c* = 11.3452%가 Python과 일치. 2번 예시 곡선, 쿠폰 15%, 2년일 때 P = 108.9302(Example 4의 1089.302와 일치)</td><td>확인 필요</td></tr>
-          <tr><td>Claude</td><td>강의노트와 표기 대조</td><td>3번 노트의 식 표기 확인</td><td>(1) p.1 P = c′d → 정의된 벡터명 v에 맞춰 c′v로 씀. (2) 식 (3.6), (3.7), (4.2)의 조건 "for any i &lt; j" → 식에 쓰인 첨자에 맞춰 j &lt; k로 씀. (3) p.3 Case 2의 "z<sub>3</sub> = 0.015"는 바로 뒤 계산이 z<sub>6</sub>이므로 z<sub>6</sub>으로 씀. (4) p.7 Example 3.4의 (1 + s<sup>2</sup>)<sup>2</sup>는 (1 + s<sub>2</sub>)<sup>2</sup>로 씀</td><td>(1), (3)은 수업 필기에서 같은 수정 확인. (2), (4)는 확인 필요</td></tr>
-          <tr><td>Claude</td><td>담당자 수업 필기본(강의노트 2번·3번 필기)과 본문 대조</td><td>필기의 수정 표시, 풀이, 강조 표시와 본문 비교</td><td>Example 3.4 수업 풀이(전략 (a), (b)와 두 경우)를 필기 방식 그대로 3.3에 추가. 기간구조 이론의 필기 해석(상승형에서 L<sub>k</sub>를 빼면 수평, 수평형에서 빼면 하락)과 3.7 내용 일치</td><td>확인 필요</td></tr>
-          <tr><td>Claude</td><td>구성 조정 (담당자 요청)</td><td>공지의 "강의노트와 중복되는 내용을 단순히 복사하지 말 것"과 대조</td><td>강의노트 예제를 그대로 옮긴 표와 단계별 풀이(Example 3.1, 3.3, 3.5, Example 4, 연속복리 Table 3)를 줄이고, 개념 설명·인터랙티브 시각화·실제 데이터 예제 중심으로 재구성</td><td>확인 필요</td></tr>
-          <tr><td>Claude + Python</td><td>3.9 실제 데이터: 미국 재무부 par 수익률 5년치(월말 61개) 수집, 부트스트래핑 코드 작성</td><td>재무부 XML 피드에서 값 수집 후 4개 달(2022-10, 2024-06, 2025-09, 2026-09)을 따로 다시 읽어 대조. Python으로 같은 부트스트래핑을 다시 계산해 웹 화면 값과 비교. 61개 곡선 모두 각 만기 par 채권을 구한 할인계수로 다시 계산해 가격 100이 나오는지 확인</td><td>대조한 4개 달 일치. 단계별 예제 값(v<sub>2</sub> = 0.954684, s<sub>3</sub><sup>(2)</sup> = 4.7204%, 3년 4% 채권 P = 98.0076 등)이 Python과 일치. 발표 만기 사이 직선 보간은 강의노트에 없는 가정이라 본문에 명시</td><td>확인 필요</td></tr>
-          <tr><td>Claude</td><td>강의노트에 없는 그림용 가정</td><td>본문에 가정임을 표시</td><td>3.7 그림의 L<sub>k</sub> = ℓ·k는 그림을 위한 예시 가정</td><td>확인 필요</td></tr>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과</th><th>담당자 확인</th></tr>
+          <tr><td>Claude (Anthropic, Claude Opus 5.5)</td><td>강의노트를 바탕으로 장 초안(설명, MathML, 시각화·퀴즈 코드) 작성</td><td>build.py 검사와 자동 테스트, 헤드리스 브라우저로 콘솔 오류와 경계값(0%, 최대값) 확인</td><td>통과, 오류 없음</td><td>확인 필요</td></tr>
+          <tr><td>Claude + Python</td><td>수치 재계산</td><td>본문 수치와 실험실 계산값을 Python으로 다시 계산</td><td>일치 (예: f<sub>1,2</sub> = 12.04%, 실험실 P = 89.2530, YTM 11.5012%)</td><td>확인 필요</td></tr>
+          <tr><td>Claude</td><td>강의노트와 식·기호 대조</td><td>강의노트 식과 본문 식 비교</td><td>오기로 보이는 표기 4곳은 문맥에 맞게 씀 (P = c′v, z<sub>6</sub>, j &lt; k, (1 + s<sub>2</sub>)<sup>2</sup>)</td><td>확인 필요</td></tr>
+          <tr><td>Claude + Python</td><td>3.9 미국 국채 데이터 수집과 부트스트래핑 코드</td><td>일부 달을 다시 받아 대조, 61개 곡선 모두 Python 결과와 비교, par 채권 가격 100 재현</td><td>일치</td><td>확인 필요</td></tr>
         </table></div>
-        <p class="hint">담당자가 직접 할 일: 수식·기호를 강의노트 페이지와 대조, 브라우저에서 슬라이더·버튼·퀴즈 조작(극단값 0%, 15% 포함), 대표값 몇 개를 엑셀이나 계산기로 확인한 뒤 위 표의 "담당자 확인" 열을 채웁니다.</p>
       </section>
 
       <section id="ch03-ref">
         <h2>3.13 참고자료</h2>
         <ul>
-          <li>강의노트 2번 <i>2. Bond Pricing Basics</i> (2_BondPricing_v3a.pdf), p.21–38: Spot/Forward rates, Appendix A (Coupon effect), Appendix B (Par rate). 개념 정의 확인용으로 p.11–20(채권 가격식, YTM, 채권 성질)도 참고</li>
-          <li>강의노트 3번 <i>Term structure of interest rates</i> (3_TermStructure_v1c.pdf), p.1–13: Spot rates, Bootstrapping, Forward rates, Short rates, Theories of the Term Structure, Continuous version</li>
-          <li>U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (XML 피드, 2026-12-12 조회): <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">home.treasury.gov · Daily Treasury Rates</a> (3.9의 데이터)</li>
-          <li>U.S. Department of the Treasury, Interest Rates – Frequently Asked Questions (par 수익률이 반기 이자 채권 기준 bond equivalent yield라는 설명): <a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/interest-rates-frequently-asked-questions">home.treasury.gov · Interest Rates FAQ</a></li>
-          <li>U.S. Department of the Treasury, Treasury Yield Curve Methodology (재무부의 곡선 추정 방법): <a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology">home.treasury.gov · Yield Curve Methodology</a></li>
-          <li>강의노트 3번 p.11 각주 7에 인용된 출처: Hull (2012), <i>Options, Futures, and Other Derivatives</i> (Table 3 연속복리 현물이자율). 이 장은 원문을 직접 확인하지 않고 강의노트의 숫자만 사용함</li>
+          <li>강의노트 2번 <i>Bond Pricing Basics</i>, p.21–38</li>
+          <li>강의노트 3번 <i>Term structure of interest rates</i>, p.1–13</li>
+          <li>U.S. Department of the Treasury, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">Daily Treasury Par Yield Curve Rates</a> (2026-12-12 조회)</li>
         </ul>
       </section>
     </article>
-    <!-- CHAPTER_CONTENT_END -->
+<!-- CHAPTER_CONTENT_END -->
   </main>
   <script src="../assets/js/common.js"></script>
   <!-- CHAPTER_JS_START -->
@@ -531,10 +430,10 @@
         g += pl(f, '--org') + pl(e, '--cob', '6 4');
         s.innerHTML = g;
         var d = e[4] - e[0], trend = Math.abs(d) < 0.0005 ? '거의 일정' : d > 0 ? '상승' : '하락';
-        var th = S.l === 0 ? '<b>순수기대이론</b>: L<sub>k</sub> = 0이므로 E(r<sub>k</sub>) = f<sub>k</sub>입니다.'
-          : S.l > 0 ? '<b>유동성선호이론</b>(선호서식이론에도 포함): L<sub>k</sub> &gt; 0이 k에 따라 커지므로 E(r<sub>k</sub>) &lt; f<sub>k</sub>입니다.'
-          : '<b>선호서식이론</b>에서만 가능합니다: L<sub>k</sub> &lt; 0 (유동성선호이론은 L<sub>k</sub> &gt; 0).';
-        $('th-ins').innerHTML = th + ' 프리미엄을 뺀 기대 단기이자율은 k = 0 → 4 동안 ' + pct(e[0]) + ' → ' + pct(e[4]) + ' (<b>' + trend + '</b>)입니다.';
+        var th = S.l === 0 ? '<b>순수기대이론</b> (L<sub>k</sub> = 0)'
+          : S.l > 0 ? '<b>유동성선호이론</b> (L<sub>k</sub> &gt; 0)'
+          : '<b>선호서식이론</b> (L<sub>k</sub> &lt; 0)';
+        $('th-ins').innerHTML = th + ': E(r<sub>k</sub>) ' + pct(e[0]) + ' → ' + pct(e[4]) + ', <b>' + trend + '</b>';
       }
 
       /* ---------------- 3.9 실제 데이터: 미국 재무부 par 수익률 (%, 반기 APR) ---------------- */
@@ -605,7 +504,7 @@
         ['2026-12-11', [4.55, 4.69, 4.74, 4.72, 4.73, 4.80, 4.88]]
       ];
       var R = { i: RD.length - 1, c: 0.04, m: 3 };
-      function rdInterp(par, k) {                                      // 발표 만기 사이 직선 보간 (강의노트에 없는 가정)
+      function rdInterp(par, k) {                                      // 발표 만기 사이 직선 보간
         for (var i = 0; i < RD_TEN.length - 1; i++) {
           if (k <= RD_TEN[i + 1] + 1e-9) {
             var a = RD_TEN[i], b = RD_TEN[i + 1];
@@ -717,9 +616,7 @@
 
         var d = par[6] - par[2], s1 = rdSpot(Bt, 2), f910 = rdFwd(Bt, 10);
         var shape = d > 0.2 ? '<b>상승형</b>' : d < -0.2 ? '<b>역전형(하강형)</b>' : '<b>거의 수평</b>';
-        $('rd-ins').innerHTML = date + ' 곡선은 ' + shape + '입니다(10년 − 2년 = ' + ui.signed(d * 100, 0) + 'bp). ' +
-          '순수기대이론으로 읽으면 1년 금리가 지금 ' + pct(s1) + '에서 9–10년 구간에는 ' + pct(f910) + ' 수준이 될 것으로 시장이 기대하는 셈입니다(f<sub>k</sub> = E(r<sub>k</sub>)). ' +
-          '유동성선호이론이라면 이 선도이자율에는 프리미엄 L<sub>k</sub>가 섞여 있어 실제 기대는 이보다 낮습니다(3.7).';
+        $('rd-ins').innerHTML = date + ': ' + shape + ' (10년 − 2년 = ' + ui.signed(d * 100, 0) + 'bp). 순수기대이론으로 보면 1년 금리 ' + pct(s1) + ' → 9–10년 구간 ' + pct(f910) + '.';
 
         var n = Math.round(2 * R.m), P = rdPrice(Bt, R.c, n), y = rdYtm(P, R.c, n), sn = rdSpot(Bt, n), cs = Bt.c[n];
         $('rd-kP').textContent = ui.fmt(P, 4);
@@ -727,8 +624,8 @@
         $('rd-kS').textContent = pct(sn, 4);
         $('rd-kC').textContent = pct(cs, 4);
         var gap = (y - sn) * 10000;
-        $('rd-ins2').innerHTML = (Math.abs(R.c - cs) < 1e-9 ? '쿠폰이 par 수익률과 같아 가격이 액면 100입니다.' : R.c > cs ? '쿠폰 &gt; par 수익률 → <b>할증채</b>(P &gt; 100).' : '쿠폰 &lt; par 수익률 → <b>할인채</b>(P &lt; 100).') +
-          ' YTM은 만기 현물이자율보다 ' + ui.fmt(Math.abs(gap), 1) + 'bp ' + (Math.abs(gap) < 0.05 ? '차이(사실상 같음)' : gap > 0 ? '높습니다' : '낮습니다') + '.';
+        $('rd-ins2').innerHTML = (Math.abs(R.c - cs) < 1e-9 ? '액면가 채권' : R.c > cs ? '<b>할증채</b> (c &gt; c*)' : '<b>할인채</b> (c &lt; c*)') +
+          ', YTM − 현물이자율 = ' + ui.signed(gap, 1) + 'bp';
         drawReal(); drawHist();
       }
       function onDate(e) {
@@ -747,10 +644,8 @@
         $('arb-b').textContent = ui.fmt(Bv, 4);
         $('arb-p').textContent = ui.fmt(Math.abs(d), 4);
         $('arb-ins').innerHTML = Math.abs(d) < 5e-5
-          ? '(a)와 (b)가 같습니다. 무차익 상태이며 f<sub>1,2</sub> = 1.21/1.08 − 1 = 12.04%입니다.'
-          : d > 0
-            ? '<b>Case 1</b>: (b)가 더 큽니다. s<sub>2</sub>로 2년 빌려 전략 (b)로 투자하면 $1당 ' + ui.fmt(d, 4) + '의 이익이 남습니다.'
-            : '<b>Case 2</b>: (a)가 더 큽니다. s<sub>1</sub>로 1년 빌리고 선도계약으로 차환한 뒤 전략 (a)로 투자하면 $1당 ' + ui.fmt(-d, 4) + '의 이익이 남습니다.';
+          ? '(a) = (b): 무차익, f<sub>1,2</sub> = 12.04%'
+          : d > 0 ? '(a) &lt; (b): s<sub>2</sub>로 빌려 (b)에 투자' : '(a) &gt; (b): s<sub>1</sub>로 빌리고 선도계약으로 차환해 (a)에 투자';
       }
 
       /* ---------------- 갱신 ---------------- */
@@ -789,10 +684,8 @@
         $('tb').innerHTML = rows;
 
         var sn = S.s[n - 1], gap = (r - sn) * 10000;
-        var cmp = Math.abs(gap) < 0.05 ? '만기 현물이자율 s<sub>' + n + '</sub>와 같습니다'
-          : '만기 현물이자율 s<sub>' + n + '</sub> = ' + pct(sn) + '보다 ' + ui.fmt(Math.abs(gap), 1) + 'bp ' + (gap < 0 ? '낮습니다' : '높습니다') + '. 앞쪽 현물이자율이 쿠폰 크기만큼 가중되기 때문입니다(쿠폰효과)';
-        var prem = Math.abs(S.c - cs) < 1e-6 ? '액면가(par)' : S.c > cs ? '할증채(P &gt; F)' : '할인채(P &lt; F)';
-        $('ins').innerHTML = '현재 곡선: <b>' + shapeOf() + '</b>. YTM ' + pct(r) + '는 ' + cmp + '. c = ' + pct(S.c, 1) + ' ' + (S.c > cs ? '&gt;' : S.c < cs ? '&lt;' : '=') + ' c* = ' + pct(cs) + ' → <b>' + prem + '</b>.';
+        var prem = Math.abs(S.c - cs) < 1e-6 ? '액면가 채권' : S.c > cs ? '할증채' : '할인채';
+        $('ins').innerHTML = '<b>' + shapeOf() + '</b> · YTM − s<sub>' + n + '</sub> = ' + ui.signed(gap, 1) + 'bp · <b>' + prem + '</b> (c ' + (S.c > cs ? '&gt;' : S.c < cs ? '&lt;' : '=') + ' c*)';
 
         drawLab(); drawTheory();
       }
@@ -820,22 +713,22 @@
 
       /* ---------------- 퀴즈 ---------------- */
       var QZ = [
-        { q: '1년 무이표채 가격이 925.926, 2년 무이표채 가격이 826.446(액면 1,000)일 때 선도이자율 f<sub>1,2</sub>는?', o: ['10%', '12%', '12.04%', '2%'], a: 2,
-          x: 's₁ = 8%, s₂ = 10%이고 (1.10)² = (1.08)(1 + f₁,₂)에서 f₁,₂ = 1.21/1.08 − 1 = 12.04%입니다 (2번 p.31). 12%는 (8% + f)/2 = 10%처럼 산술평균으로 푼 근삿값이라 정확하지 않습니다.' },
-        { q: '현물곡선이 상승형일 때 한 기간 선도이자율 f<sub>k−1,k</sub>와 현물이자율 s<sub>k</sub>의 관계는?', o: ['f<sub>k−1,k</sub> &gt; s<sub>k</sub>', 'f<sub>k−1,k</sub> = s<sub>k</sub>', 'f<sub>k−1,k</sub> &lt; s<sub>k</sub>', '알 수 없다'], a: 0,
-          x: '현물이자율은 선도이자율의 기하평균이므로(식 (3.8)) 평균이 오르려면 새로 더해지는 선도이자율이 평균보다 커야 합니다. 3.4에서 "상승형"을 눌러 확인해 보세요.' },
-        { q: '현물곡선이 수평이 아닐 때, 둘 다 공정하게 가격이 매겨진 두 채권의 YTM이 다르다면?', o: ['YTM이 높은 채권이 더 좋은 투자다', 'YTM이 낮은 채권은 고평가되어 있다', 'YTM 차이는 쿠폰효과일 수 있으며 YTM 순서로 우열을 가릴 수 없다'], a: 2,
-          x: 'YTM은 현금흐름으로 가중한 현물이자율의 복잡한 평균이므로 쿠폰 크기에 따라 달라집니다 (2번 p.37, Example 4).' },
-        { q: '국채에서 얻은 무위험 현물곡선으로 회사채 가격을 식 (2)로 계산하면 실제 시장가격과 비교해 어떤가?', o: ['계산값이 시장가격보다 높다(과대평가)', '계산값이 시장가격보다 낮다', '항상 같다'], a: 0,
-          x: '위험한 현금흐름에는 더 높은 할인율이 필요하므로 시장가격이 더 낮습니다. 이 차이를 맞추는 상수 θ가 Z-spread입니다 (2번 p.29, 3번 p.6).' },
-        { q: 'f<sub>k</sub>와 r<sub>k</sub>의 차이로 옳은 것은?', o: ['f<sub>k</sub>는 k 시점에, r<sub>k</sub>는 오늘 정해진다', 'f<sub>k</sub>는 오늘 약정되고, r<sub>k</sub>는 k 시점에 실현되는 확률변수다', '둘은 항상 같다'], a: 1,
-          x: '둘 다 [k, k+1] 구간의 이자율이지만 정해지는 시점이 다릅니다. 순수기대이론은 fₖ = E(rₖ)라고 봅니다 (3번 p.8–9).' },
-        { q: '유동성선호이론에 따르면 수평인 현물곡선은 무엇을 뜻하는가?', o: ['시장이 금리가 일정할 것으로 기대한다', '프리미엄을 뺀 실제 기대 금리가 시간이 갈수록 내려간다', '프리미엄이 0이다'], a: 1,
-          x: 'fₖ = E(rₖ) + Lₖ에서 Lₖ가 k에 따라 커지는데 fₖ가 일정하려면 E(rₖ)가 줄어야 합니다 (3번 p.10). 3.7 그림에서 확인해 보세요.' },
-        { q: '미국 채권 관례에서 s<sub>1.5</sub><sup>(2)</sup> = 6%일 때 1.5년 뒤 $1의 FV는?', o: ['1.06<sup>1.5</sup>', '1.03<sup>3</sup>', '1.015<sup>6</sup>', 'e<sup>0.09</sup>'], a: 1,
-          x: 'm = 2, k = 1.5이므로 t = mk = 3, z₃ = 6%/2 = 3%이고 FV = (1 + z₃)³ = 1.03³ = 1.0927입니다 (3번 Example 3.1).' },
-        { q: '현물곡선이 수평(r = s<sub>1</sub> = … = s<sub>n</sub>)이면 par rate c*는?', o: ['r보다 크다', 'r과 같다', 'r보다 작다'], a: 1,
-          x: '수평 곡선에서는 식 (2)가 식 (3)이 되므로 c = r일 때 P = F, 즉 c* = r입니다 (2번 p.20, p.38).' }
+        { q: 's<sub>1</sub> = 8%, s<sub>2</sub> = 10%일 때 f<sub>1,2</sub>는?', o: ['10%', '12%', '12.04%', '2%'], a: 2,
+          x: '(1.10)² = (1.08)(1 + f₁,₂)에서 f₁,₂ = 1.21/1.08 − 1 = 12.04%' },
+        { q: '현물곡선이 상승형일 때 f<sub>k−1,k</sub>와 s<sub>k</sub>의 관계는?', o: ['f<sub>k−1,k</sub> &gt; s<sub>k</sub>', 'f<sub>k−1,k</sub> = s<sub>k</sub>', 'f<sub>k−1,k</sub> &lt; s<sub>k</sub>'], a: 0,
+          x: '현물이자율은 선도이자율의 기하평균이므로, 평균이 오르려면 새 선도이자율이 평균보다 커야 합니다.' },
+        { q: '곡선이 수평이 아닐 때, 공정하게 가격이 매겨진 두 채권의 YTM이 다르면?', o: ['YTM이 높은 채권이 더 좋다', 'YTM이 낮은 채권은 고평가', 'YTM 순서로 우열을 가릴 수 없다'], a: 2,
+          x: 'YTM은 현금흐름으로 가중한 현물이자율의 평균이라 쿠폰 크기에 따라 달라집니다(쿠폰효과).' },
+        { q: '무위험 현물곡선으로 회사채 가격을 계산하면?', o: ['시장가격보다 높다', '시장가격보다 낮다', '같다'], a: 0,
+          x: '위험한 현금흐름에는 더 높은 할인율이 필요하므로 과대평가됩니다. 그 차이를 맞추는 상수가 Z-spread θ입니다.' },
+        { q: 'f<sub>k</sub>와 r<sub>k</sub>의 차이는?', o: ['f<sub>k</sub>는 k 시점, r<sub>k</sub>는 오늘 정해진다', 'f<sub>k</sub>는 오늘 약정, r<sub>k</sub>는 k 시점에 실현되는 확률변수', '항상 같다'], a: 1,
+          x: '둘 다 [k, k+1] 구간 이자율이지만 정해지는 시점이 다릅니다. 순수기대이론은 fₖ = E(rₖ)입니다.' },
+        { q: '유동성선호이론에서 수평인 현물곡선의 의미는?', o: ['금리가 일정할 것으로 기대', '프리미엄을 뺀 기대 금리가 하락', '프리미엄이 0'], a: 1,
+          x: 'fₖ = E(rₖ) + Lₖ에서 Lₖ가 커지는데 fₖ가 일정하려면 E(rₖ)가 줄어야 합니다.' },
+        { q: 's<sub>1.5</sub><sup>(2)</sup> = 6%일 때 1.5년 뒤 $1의 FV는?', o: ['1.06<sup>1.5</sup>', '1.03<sup>3</sup>', '1.015<sup>6</sup>', 'e<sup>0.09</sup>'], a: 1,
+          x: 't = mk = 3, z₃ = 3%이므로 FV = 1.03³ = 1.0927' },
+        { q: '곡선이 수평(r = s<sub>1</sub> = … = s<sub>n</sub>)이면 par rate c*는?', o: ['r보다 크다', 'r과 같다', 'r보다 작다'], a: 1,
+          x: 'c = r이면 P = F이므로 c* = r입니다.' }
       ];
       var stopQuiz = ui.setupQuiz($('quiz-box'), QZ, 'ch03-quiz');
 
