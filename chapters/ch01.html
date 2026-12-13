@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="../assets/css/common.css">
   <!-- CHAPTER_CSS_START -->
   <style>
-    /* 필요할 때만 추가. 모든 선택자는 .chapter-ch01 범위로 제한 */
+    .chapter-ch01 .ch01-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.9rem}
+    .chapter-ch01 .ch01-two .fig{min-height:270px}
+    .chapter-ch01 .ch01-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:.75rem 0}
+    .chapter-ch01 .ch01-row>span{font-size:.84rem;color:var(--sub)}
+    .chapter-ch01 input[type=number]{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+    .chapter-ch01 .ch01-cf input[type=number]{min-width:4.6rem}
+    .chapter-ch01 .ch01-cf th:first-child,.chapter-ch01 .ch01-cf td:first-child{white-space:nowrap}
+    .chapter-ch01 .ch01-tl{display:block;width:100%;max-width:36rem;height:auto;margin:.5rem 0 1rem}
+    .chapter-ch01 .ch01-warn{color:var(--org);font-weight:600}
   </style>
   <!-- CHAPTER_CSS_END -->
 </head>
@@ -18,44 +26,325 @@
       <header>
         <div class="meta"><span class="badge">제1부 · Chapter 1</span><span class="badge">강의노트: 1번 전체 (p.1–14)</span></div>
         <h1>Theory of Interest · 이자론</h1>
-        <p class="todo">학습 목표 및 소개: 담당 강의노트에서 보완하고자 하는 학습 내용을 작성합니다.</p>
-        <div class="note"><b>담당 범위 (분담안 기준)</b> · 1_Lec_TheoryOfInterest_v1a.pdf<ul><li>Annual Interest Rate</li><li>Future Value and Present Value</li><li>Annuity &amp; Growing Annuity</li><li>Non-annual Interest Rates</li><li>Calculation under APR</li><li>Internal Rate of Return (IRR)</li></ul>
-        아래 절 구성은 예시입니다. 강의노트 주제에 맞게 절을 나누고, 개념·수식·시각화를 한 절 안에 함께 배치해도 됩니다. 작업 방법은 templates/chapter_template.html 과 chapters/ch04.html 을 참고하세요.</div>
+        <p>강의노트 1번은 화폐의 시간가치, 연금, 비연간 이자율, 내부수익률을 짧게 정리하고 대부분의 예제를 연습문제로 남겨 둔다. 이 장은 학생이 자주 혼동하는 네 가지, 즉 할인계수의 방향, 연금 공식의 사용 절차, APR과 AER의 변환, IRR의 계산을 그래프와 계산기로 보충하고 강의노트 예제의 풀이를 단계별로 제시한다.</p>
+        <div class="note"><b>학습 목표</b>
+          <ul>
+            <li>적립계수 <math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup></math>와 할인계수 <math><msup><mi>v</mi><mi>t</mi></msup></math>가 <math><mi>r</mi></math>, <math><mi>t</mi></math>에 따라 어느 방향으로 움직이는지 설명할 수 있다.</li>
+            <li>연금 현가 <math><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math>를 유도하고, 성장연금과 배당할인모형(DDM)으로 확장할 수 있다.</li>
+            <li>APR <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup></math>, 실효이율, AER, 연속복리 <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup></math>를 서로 변환할 수 있다.</li>
+            <li>APR이 주어졌을 때 연금 공식의 <math><mi>n</mi></math>과 <math><mi>r</mi></math>을 올바르게 정하여 대출 상환액을 계산할 수 있다.</li>
+            <li>IRR을 현금흐름의 순현재가치가 0이 되는 이자율로 정의하고 투자안 비교에 사용할 수 있다.</li>
+          </ul>
+        </div>
       </header>
 
+      <!-- ===================== 1.1 FV / PV ===================== -->
       <section id="ch01-s1">
-        <h2>1.1 핵심 개념</h2>
-        <p class="todo">직관적인 설명과 근거 강의노트 페이지</p>
+        <h2>1.1 미래가치와 현재가치 · Future Value and Present Value</h2>
+        <p>연이율 <math><mn>100</mn><mi>r</mi><mo>%</mo></math>, 연 1회 복리에서 원금 <math><mi>P</mi></math>는 <math><mi>t</mi></math>년 뒤 <math><mi>P</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup></math>가 된다. 반대로 <math><mi>t</mi></math>년 뒤의 금액 <math><mi>F</mi></math>를 얻기 위해 지금 필요한 금액이 현재가치(PV)이다. <span class="hint">강의노트 1번 p.1–2</span></p>
+        <math display="block"><mtext>FV</mtext><mo>=</mo><mi>P</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>PV</mtext><mo>=</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>=</mo><mi>F</mi><msup><mi>v</mi><mi>t</mi></msup><mo separator="true">,</mo><mspace width="1em"></mspace><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>
+        <p>두 계수는 서로 역수이므로 움직이는 방향이 정반대이다. 강의노트 p.2의 성질을 표로 정리하면 다음과 같다.</p>
+        <div class="scroll"><table>
+          <tr><th>계수</th><th>뜻</th><th><math><mi>r</mi></math>가 커지면</th><th><math><mi>t</mi></math>가 커지면</th><th>직관</th></tr>
+          <tr><td>적립계수 <math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup></math></td><td>지금 $1을 넣으면 <math><mi>t</mi></math>년 뒤 받는 금액</td><td>증가</td><td>증가</td><td>더 높은 이율로, 더 오래 불린다</td></tr>
+          <tr><td>할인계수 <math><msup><mi>v</mi><mi>t</mi></msup></math></td><td><math><mi>t</mi></math>년 뒤 $1을 받으려면 지금 필요한 금액</td><td>감소</td><td>감소</td><td>돈이 빨리 불어나거나 시간이 길수록 지금 덜 넣어도 된다</td></tr>
+        </table></div>
+        <p>할인계수가 <math><mi>r</mi></math>에 대해 감소한다는 성질은 2장에서 "금리가 오르면 채권 가격이 내린다"는 결론으로 그대로 이어진다.</p>
+
+        <h3>그래프로 확인하기</h3>
+        <div class="ctrl">
+          <div><label for="ch01-fv-r">연이율 r (0–15%) <output id="ch01-fv-r-out" for="ch01-fv-r"></output></label><input type="range" id="ch01-fv-r" min="0" max="15" step="0.5" value="6"></div>
+          <div><label for="ch01-fv-t">기간 t (0–30년) <output id="ch01-fv-t-out" for="ch01-fv-t"></output></label><input type="range" id="ch01-fv-t" min="0" max="30" step="1" value="10"></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>적립계수 (1+r)<sup>t</sup></span><b id="ch01-fv-af"></b></div>
+          <div><span>할인계수 v<sup>t</sup></span><b id="ch01-fv-df"></b></div>
+          <div><span>$100의 t년 뒤 FV</span><b id="ch01-fv-fv"></b></div>
+          <div><span>t년 뒤 $100의 PV</span><b id="ch01-fv-pv"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>선택한 r</span><span><i style="border-color:var(--faint);border-top-style:dashed"></i>비교용 r = 2%, 5%, 10%</span></div>
+        <div class="ch01-two">
+          <div class="fig" id="ch01-fv-fig1"><svg role="img" aria-label="시점별 적립계수 그래프"></svg></div>
+          <div class="fig" id="ch01-fv-fig2"><svg role="img" aria-label="시점별 할인계수 그래프"></svg></div>
+        </div>
+        <p class="hint">왼쪽은 적립계수, 오른쪽은 할인계수이다. r을 올리면 왼쪽 곡선은 위로, 오른쪽 곡선은 아래로 이동한다. r = 0이면 두 곡선 모두 1에서 평평하다.</p>
+
+        <h3>예제 1 풀이 <span class="hint">강의노트 1번 p.2</span></h3>
+        <div id="ch01-ex1">
+          <p><b>문제.</b> 연이율 6%에서 지금 $100, 1년 뒤 $100를 투자한다. (1) 2년 뒤 FV, (2) PV, (3) 4년 뒤 FV를 구하라.</p>
+          <svg class="ch01-tl" viewBox="0 0 520 90" role="img" aria-label="예제 1 현금흐름 시간 도표">
+            <line x1="30" y1="50" x2="500" y2="50" style="stroke:var(--sub)" stroke-width="1.5"/>
+            <g font-size="12" text-anchor="middle" style="fill:var(--sub)">
+              <line x1="40" y1="44" x2="40" y2="56" style="stroke:var(--sub)"/><text x="40" y="74">t = 0</text>
+              <line x1="155" y1="44" x2="155" y2="56" style="stroke:var(--sub)"/><text x="155" y="74">1</text>
+              <line x1="270" y1="44" x2="270" y2="56" style="stroke:var(--sub)"/><text x="270" y="74">2</text>
+              <line x1="385" y1="44" x2="385" y2="56" style="stroke:var(--sub)"/><text x="385" y="74">3</text>
+              <line x1="490" y1="44" x2="490" y2="56" style="stroke:var(--sub)"/><text x="490" y="74">4</text>
+            </g>
+            <g font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--cob)"><text x="40" y="34">$100</text><text x="155" y="34">$100</text></g>
+            <g font-size="12" text-anchor="middle" style="fill:var(--org)"><text x="270" y="34">FV₂ ?</text><text x="490" y="34">FV₄ ?</text></g>
+          </svg>
+          <button type="button" class="pri" id="ch01-ex1-next">다음 단계 보기</button> <button type="button" id="ch01-ex1-reset">처음부터</button>
+          <div class="step"><h3>1단계 · 각 현금흐름을 기준 시점으로 옮긴다</h3><p>t = 0의 $100은 2년, t = 1의 $100은 1년 불린다. FV<sub>2</sub> = 100(1.06)<sup>2</sup> + 100(1.06) = 112.36 + 106 = <b>$218.36</b></p></div>
+          <div class="step"><h3>2단계 · 현재가치</h3><p>PV = 100 + 100·v = 100 + 100/1.06 = <b>$194.34</b></p></div>
+          <div class="step"><h3>3단계 · 한 시점의 값만 알면 나머지는 계수만 곱한다</h3><p>FV<sub>4</sub> = FV<sub>2</sub> × (1.06)<sup>2</sup> = 218.36 × 1.1236 = <b>$245.35</b>. PV에서 출발해도 194.34 × (1.06)<sup>4</sup> = 245.35로 같다.</p></div>
+          <div class="step"><h3>해석</h3><p>여러 현금흐름의 가치는 반드시 <b>같은 시점</b>으로 옮긴 다음 더한다. 시점이 다른 금액을 그대로 더한 $200은 어느 시점의 가치도 아니다.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 1.2 Annuity ===================== -->
       <section id="ch01-s2">
-        <h2>1.2 수식과 기호</h2>
-        <p class="todo">MathML 수식, 기호표 (강의노트의 정의·가정·표기 유지)</p>
+        <h2>1.2 연금과 성장연금 · Annuity and Growing Annuity</h2>
+        <p>연금(annuity)은 일정 기간 동안 정해진 간격으로 지급되는 현금흐름이다. 채권, 자동차 할부, 주택담보대출, 리스, 생명보험이 모두 연금의 조합으로 표현된다. 1년 뒤부터 매년 $1씩 <math><mi>n</mi></math>번 받는 연금의 현재가치를 보험수리 기호로 다음과 같이 쓴다. <span class="hint">강의노트 1번 p.3</span></p>
+        <math display="block"><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub><mo>=</mo><mi>v</mi><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>v</mi><mi>n</mi></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>v</mi><mi>n</mi></msup></mrow><mi>r</mi></mfrac><mspace width="2em"></mspace><mtext>(1)</mtext></math>
+        <ul>
+          <li>회당 지급액이 $C이면 현재가치는 <math><mi>C</mi><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math>이다.</li>
+          <li>시점 <math><mi>k</mi></math>에서의 가치는 <math><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub><mo>×</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>k</mi></msup></math>이다.</li>
+          <li>지급액이 일정하지 않으면 그대로 쓸 수 없다. 또한 <math><mi>n</mi></math>은 "기간(년)"이 아니라 <b>지급 횟수</b>이다(1.4절).</li>
+        </ul>
+
+        <h3>예제 2 · 연금 공식 유도 <span class="hint">강의노트 1번 p.3 (힌트: a − v·a)</span></h3>
+        <div id="ch01-ex2">
+          <button type="button" class="pri" id="ch01-ex2-next">다음 단계 보기</button> <button type="button" id="ch01-ex2-reset">처음부터</button>
+          <div class="step"><h3>1단계 · 정의와 v배</h3><p>a = v + v<sup>2</sup> + ⋯ + v<sup>n</sup>, &nbsp; v·a = v<sup>2</sup> + ⋯ + v<sup>n</sup> + v<sup>n+1</sup></p></div>
+          <div class="step"><h3>2단계 · 빼면 가운데 항이 모두 지워진다</h3><p>a − v·a = v − v<sup>n+1</sup> &nbsp;⇒&nbsp; a(1 − v) = v(1 − v<sup>n</sup>)</p></div>
+          <div class="step"><h3>3단계 · 1 − v = r·v 를 이용</h3><p>1 − v = 1 − 1/(1+r) = r/(1+r) = r·v 이므로 a·r·v = v(1 − v<sup>n</sup>), 따라서 <b>a = (1 − v<sup>n</sup>)/r</b></p></div>
+        </div>
+
+        <h3>성장연금과 배당할인모형 <span class="hint">강의노트 1번 p.4</span></h3>
+        <p>첫 지급액이 $1이고 매기 <math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy="false">)</mo></math>배씩 늘어나는 연금의 현재가치는 다음과 같다. 지급이 끝없이 이어지면(<math><mi>n</mi><mo>→</mo><mi>∞</mi></math>) 배당할인모형(DDM, Gordon 성장모형)의 주가가 된다.</p>
+        <math display="block"><mtext>PV</mtext><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>g</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow></mfrac><mo>)</mo></mrow><mi>n</mi></msup></mrow><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mspace width="1.5em"></mspace><mtext>(2)</mtext><mspace width="2.5em"></mspace><mtext>Stock Price</mtext><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mtext>PV</mtext><mo>=</mo><mfrac><mn>1</mn><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>r</mi><mo>&gt;</mo><mi>g</mi></math>
+        <p>조건 <math><mi>r</mi><mo>&gt;</mo><mi>g</mi></math>가 왜 필요한지는 아래 그래프에서 바로 보인다. 지급 횟수 <math><mi>n</mi></math>을 늘려 가며 누적 현재가치를 그리면, <math><mi>r</mi><mo>&gt;</mo><mi>g</mi></math>일 때는 <math><mfrac><mi>C</mi><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac></math>에 수렴하고 <math><mi>r</mi><mo>≤</mo><mi>g</mi></math>이면 끝없이 커진다.</p>
+        <div class="ctrl">
+          <div><label for="ch01-ga-c">첫 지급액 C (1–10달러) <output id="ch01-ga-c-out" for="ch01-ga-c"></output></label><input type="range" id="ch01-ga-c" min="1" max="10" step="0.5" value="3"></div>
+          <div><label for="ch01-ga-r">할인율 r (0–15%) <output id="ch01-ga-r-out" for="ch01-ga-r"></output></label><input type="range" id="ch01-ga-r" min="0" max="15" step="0.25" value="5"></div>
+          <div><label for="ch01-ga-g">성장률 g (−5–10%) <output id="ch01-ga-g-out" for="ch01-ga-g"></output></label><input type="range" id="ch01-ga-g" min="-5" max="10" step="0.25" value="4"></div>
+          <div><label for="ch01-ga-n">지급 횟수 n (1–100회) <output id="ch01-ga-n-out" for="ch01-ga-n"></output></label><input type="range" id="ch01-ga-n" min="1" max="100" step="1" value="30"></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>n회 성장연금 PV (식 2)</span><b id="ch01-ga-pv"></b></div>
+          <div><span>영구 성장연금 C/(r−g)</span><b id="ch01-ga-inf"></b></div>
+          <div><span>n회 PV ÷ 영구 PV</span><b id="ch01-ga-ratio"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>누적 PV (지급 횟수 n까지)</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>극한 C/(r−g)</span><span><i style="border-color:var(--sub);border-top-style:dotted"></i>선택한 n</span></div>
+        <div class="fig" id="ch01-ga-fig"><svg role="img" aria-label="지급 횟수에 따른 성장연금 누적 현재가치 그래프"></svg></div>
+        <p class="hint">g = 0으로 두면 일반 연금 C·a<sub>n|r</sub>가 된다. r과 g가 같으면 식 (2)는 분모가 0이 되지만, 각 항이 모두 C/(1+r)이므로 PV = nC/(1+r)로 계산한다.</p>
+
+        <h3>예제 3, 예제 4 풀이 <span class="hint">강의노트 1번 p.3–4</span></h3>
+        <div id="ch01-ex4">
+          <button type="button" class="pri" id="ch01-ex4-next">다음 단계 보기</button> <button type="button" id="ch01-ex4-reset">처음부터</button>
+          <div class="step"><h3>예제 3 · 일반 연금</h3><p>1년 뒤부터 10년간 매년 $100,000, r = 5%. PV = 100,000 · a<sub>10|5%</sub> = 100,000 × 7.72173 = <b>$772,173.49</b></p></div>
+          <div class="step"><h3>예제 4.1 · 식 (2) 증명</h3><p>q = (1+g)/(1+r)로 두면 PV = Σ<sub>t=1</sub><sup>n</sup> (1+g)<sup>t−1</sup>(1+r)<sup>−t</sup> = <sup>1</sup>⁄<sub>1+r</sub> (1 + q + ⋯ + q<sup>n−1</sup>) = <sup>1</sup>⁄<sub>1+r</sub> · (1 − q<sup>n</sup>)/(1 − q). 1 − q = (r − g)/(1 + r)이므로 <b>PV = (1 − q<sup>n</sup>)/(r − g)</b>.</p></div>
+          <div class="step"><h3>예제 4.2 · DDM</h3><p>첫 배당 $3, g = 4%, r = 5%. 주가 = 3/(0.05 − 0.04) = <b>$300</b>. 위 그래프의 기본값이 바로 이 경우이며, 30회까지의 배당($74.87)만으로는 $300의 약 25.0%만 설명된다.</p></div>
+          <div class="step"><h3>해석</h3><p>r − g가 작을수록 먼 미래 배당의 비중이 커져 주가가 r, g의 작은 변화에 민감해진다. 강의노트가 "r과 g를 고르는 것은 쉽지 않다"고 한 이유이다.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 1.3 APR / AER ===================== -->
       <section id="ch01-s3">
-        <h2>1.3 인터랙티브 시각화</h2>
-        <p class="todo">입력 UI(단위·범위 표시)와 SVG/Canvas 그래프 (축·범례·단위 포함)</p>
+        <h2>1.3 비연간 이자율: APR과 AER · Non-annual Interest Rates</h2>
+        <p>월 1%의 대출 이자를 은행이 광고하는 방법은 세 가지이다. <span class="hint">강의노트 1번 p.5–6</span></p>
+        <div class="scroll"><table>
+          <tr><th>표기</th><th>값</th><th>계산</th><th>이름</th></tr>
+          <tr><td>(a)</td><td class="r">월 1%</td><td>그대로</td><td>월 실효이율 (monthly effective rate)</td></tr>
+          <tr><td>(b)</td><td class="r">연 12.683%</td><td>(1.01)<sup>12</sup> − 1</td><td>연 실효이율 AER (복리 반영)</td></tr>
+          <tr><td>(c)</td><td class="r">연 12%</td><td>1% × 12</td><td>APR, 명목 연이율 (복리 미반영, 실무에서 가장 흔함)</td></tr>
+        </table></div>
+        <p>APR은 복리를 반영하지 않으므로 <b>복리 주기를 함께 말해야</b> 의미가 정해진다. 월 1%(은행 A)와 분기 3%(은행 B)는 둘 다 "APR 12%"이지만 실제 부담은 다르다.</p>
+        <div class="note">은행 A: APR 12% compounded monthly → AER = (1 + 0.12/12)<sup>12</sup> − 1 = <b>12.683%</b><br>은행 B: APR 12% compounded quarterly → AER = (1 + 0.12/4)<sup>4</sup> − 1 = <b>12.551%</b></div>
+        <p>일반적으로 APR <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup></math>(연 <math><mi>m</mi></math>회 복리)와 AER의 관계는 1년 뒤 FV를 같게 놓아 얻는다. 주기당 실효이율은 <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mo>/</mo><mi>m</mi></math>이다. <span class="hint">강의노트 1번 p.7–9 (Result 6, 식 3–5)</span></p>
+        <math display="block"><mtext>AER</mtext><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mi>m</mi></mfrac><mo>)</mo></mrow><mi>m</mi></msup><mo>−</mo><mn>1</mn><mspace width="1.5em"></mspace><mtext>(3)</mtext><mspace width="2.5em"></mspace><mn>1</mn><mo>+</mo><mtext>AER</mtext><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>m</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup><mi>m</mi></mfrac><mo>)</mo></mrow><mi>m</mi></msup><mo>=</mo><msup><mi>e</mi><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup></msup><mspace width="1.5em"></mspace><mtext>(4)</mtext></math>
+        <p>연속복리 APR <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mi>ln</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mtext>AER</mtext><mo stretchy="false">)</mo></math>는 보험에서 이력(force of interest)이라 부르며, 파생상품 가격결정(예: 블랙-숄즈 모형)에서 표준으로 쓴다.</p>
+
+        <h3>APR ↔ AER 변환기</h3>
+        <div class="ctrl">
+          <div><label for="ch01-apr-i">명목 연이율 i (0.5–30%) <output id="ch01-apr-i-out" for="ch01-apr-i"></output></label><input type="range" id="ch01-apr-i" min="0.5" max="30" step="0.1" value="12"></div>
+          <div><span class="hint" id="ch01-apr-m-lab">복리 주기 m (연 m회)</span><br>
+            <div class="seg" role="radiogroup" aria-labelledby="ch01-apr-m-lab" id="ch01-apr-m">
+              <button type="button" role="radio" aria-checked="false" data-m="1">연 1</button><button type="button" role="radio" aria-checked="false" data-m="2">반년 2</button><button type="button" role="radio" aria-checked="false" data-m="4">분기 4</button><button type="button" role="radio" aria-checked="true" data-m="12">월 12</button><button type="button" role="radio" aria-checked="false" data-m="365">일 365</button><button type="button" role="radio" aria-checked="false" data-m="inf">연속 ∞</button>
+            </div></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>주기당 실효이율 i<sup>(m)</sup>/m</span><b id="ch01-apr-per"></b></div>
+          <div><span>AER (식 3·4)</span><b id="ch01-apr-aer"></b></div>
+          <div><span>연속복리 한계 e<sup>i</sup> − 1</span><b id="ch01-apr-lim"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>같은 APR i의 AER (m에 따라)</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>m → ∞ 한계</span></div>
+        <div class="fig" id="ch01-apr-fig"><svg role="img" aria-label="복리 횟수에 따른 AER 그래프"></svg></div>
+        <p class="hint">가로축은 로그 눈금이다. 복리가 잦을수록 같은 APR의 AER은 커지지만 무한히 커지지 않고 e<sup>i</sup> − 1에서 멈춘다.</p>
+        <p>같은 숫자 <b id="ch01-apr-x">12%</b>를 APR로 보느냐 AER로 보느냐에 따라 결과가 달라진다. 아래 표의 왼쪽 열은 강의노트 예제 8(APR → AER), 오른쪽 열은 예제 7(AER → APR)과 같은 계산이다.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>복리 주기</th><th class="r">APR i<sup>(m)</sup> = x 일 때 AER</th><th class="r">AER = x 일 때 동치 APR i<sup>(m)</sup></th></tr></thead>
+          <tbody id="ch01-apr-tab"></tbody>
+        </table></div>
+        <p class="hint">오른쪽 열: i<sup>(m)</sup> = m[(1 + AER)<sup>1/m</sup> − 1], i<sup>(∞)</sup> = ln(1 + AER). 같은 AER을 내려면 복리가 잦을수록 APR이 작아도 된다.</p>
+
+        <h3>예제 5, 9, 10 풀이 <span class="hint">강의노트 1번 p.6–9</span></h3>
+        <div id="ch01-ex5">
+          <button type="button" class="pri" id="ch01-ex5-next">다음 단계 보기</button> <button type="button" id="ch01-ex5-reset">처음부터</button>
+          <div class="step"><h3>예제 5.1–5.3 · APR과 주기당 실효이율</h3><p>APR = 주기당 실효이율 × 연간 주기 수. (1) 월 3% → APR 36% compounded monthly. (2) APR 6% 월복리 → 월 0.5%. (3) APR 6% 분기복리 → 분기 1.5%.</p></div>
+          <div class="step"><h3>예제 5.4 · 서로 다른 복리 주기 비교</h3><p>APR 12% 월복리와 같은 APR x% 반년복리: 1년 FV를 같게 놓는다. (1.01)<sup>12</sup> = (1 + x/2)<sup>2</sup> ⇒ x = 2[(1.01)<sup>6</sup> − 1] = <b>12.304%</b>. AER로 바꾸지 않고 6개월 FV를 같게 놓아도 같은 답이다.</p></div>
+          <div class="step"><h3>예제 9, 10.1 · 연속복리 → AER</h3><p>i<sup>(∞)</sup> = 10% ⇒ AER = e<sup>0.1</sup> − 1 = <b>10.517%</b></p></div>
+          <div class="step"><h3>예제 10.2–10.3 · 연속복리의 FV와 PV</h3><p>t년 FV는 (1 + AER)<sup>t</sup> = e<sup>i<sup>(∞)</sup>t</sup>를 곱한다. 1000·e<sup>0.05×10</sup> = <b>$1,648.72</b>, PV는 1000·e<sup>−0.5</sup> = <b>$606.53</b>.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 1.4 Annuity under APR ===================== -->
       <section id="ch01-s4">
-        <h2>1.4 계산 예제</h2>
-        <p class="todo">문제, 가정, 단계별 풀이, 결과 해석</p>
+        <h2>1.4 APR에서 연금 공식 쓰기 · Loans and Mortgages</h2>
+        <p>APR이 주어지면 <math><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math>의 <math><mi>n</mi></math>과 <math><mi>r</mi></math>을 정하는 데서 실수가 가장 많다. 강의노트의 4단계 절차를 그대로 따른다. <span class="hint">강의노트 1번 p.9–10</span></p>
+        <ol>
+          <li><math><mi>n</mi></math>은 기간(년)이 아니라 <b>지급 횟수</b>이다.</li>
+          <li>지급 간격을 단위 시간으로 잡는다 (예: 월 지급이면 1개월).</li>
+          <li><math><mi>r</mi></math>은 <b>그 단위 시간에 대한 실효이율</b>이다. 지급 간격과 복리 주기가 같으면 <math><mi>r</mi><mo>=</mo><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mo>/</mo><mi>m</mi></math>이고, 다르면 실효이율을 다시 환산한다.</li>
+          <li><math><mi>n</mi></math>, <math><mi>r</mi></math>을 대입한다.</li>
+        </ol>
+        <p>대출과 상환은 다음 식 하나로 정리된다. 네 값 <math><mi>P</mi></math>(대출액), <math><mi>C</mi></math>(회당 상환액), <math><mi>n</mi></math>, <math><mi>r</mi></math> 중 셋이 주어지면 나머지 하나가 정해진다.</p>
+        <math display="block"><mi>P</mi><mo>=</mo><mi>C</mi><mo>·</mo><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub><mspace width="2em"></mspace><mtext>(6)</mtext></math>
+
+        <h3>예제 11 · 지급 간격과 복리 주기 <span class="hint">강의노트 1번 p.10</span></h3>
+        <div class="scroll"><table>
+          <tr><th>경우</th><th>지급</th><th>이율</th><th class="r">n</th><th>단위 시간의 실효이율 r</th><th class="r">PV</th></tr>
+          <tr><td>1</td><td>매년 $3, 10년</td><td>APR 5% 반년복리</td><td class="r">10</td><td>연 실효 (1.025)<sup>2</sup> − 1 = 5.0625%</td><td class="r">3·a<sub>10|5.0625%</sub> = 23.0951</td></tr>
+          <tr><td>2</td><td>6개월마다 $3, 10년</td><td>APR 5% 반년복리</td><td class="r">20</td><td>반년 실효 5%/2 = 2.5%</td><td class="r">3·a<sub>20|2.5%</sub> = 46.7675</td></tr>
+          <tr><td>3</td><td>6개월마다 $3, 10년</td><td>APR 5% 분기복리</td><td class="r">20</td><td>반년 실효 (1.0125)<sup>2</sup> − 1 = 2.515625%</td><td class="r">3·a<sub>20|2.5156%</sub> = 46.6985</td></tr>
+        </table></div>
+        <p class="hint">경우 3에서 r = 2.5%로 두면 틀린다. 복리는 분기마다 일어나므로 6개월 동안 두 번 복리된 실효이율을 써야 한다. 경우 1도 같은 이유로 r = 5%가 아니다.</p>
+
+        <h3>대출 상환 계산기 <span class="hint">강의노트 1번 p.10–11 (예제 12, 13)</span></h3>
+        <div class="ch01-row"><span>예제 불러오기</span>
+          <button type="button" id="ch01-ln-car">예제 12 · 자동차 할부</button>
+          <button type="button" id="ch01-ln-home">예제 13 · 주택 (계약금 없음)</button>
+          <button type="button" id="ch01-ln-home2">예제 13 · 계약금 $100,000</button>
+        </div>
+        <div class="ctrl">
+          <div><label for="ch01-ln-p"><span>대출액 P (달러)</span></label><input type="number" id="ch01-ln-p" min="0" step="1" value="38625"></div>
+          <div><label for="ch01-ln-apr"><span>APR i<sup>(m)</sup> (0–30%)</span></label><input type="number" id="ch01-ln-apr" min="0" max="30" step="0.01" value="4.27"></div>
+          <div><label for="ch01-ln-y"><span>상환 기간 (1–40년)</span></label><input type="number" id="ch01-ln-y" min="1" max="40" step="0.5" value="6"></div>
+          <div><span class="hint" id="ch01-ln-m-lab">상환 주기 = 복리 주기 (연 m회)</span><br>
+            <div class="seg" role="radiogroup" aria-labelledby="ch01-ln-m-lab" id="ch01-ln-m">
+              <button type="button" role="radio" aria-checked="true" data-m="12">월 12</button><button type="button" role="radio" aria-checked="false" data-m="4">분기 4</button><button type="button" role="radio" aria-checked="false" data-m="2">반년 2</button><button type="button" role="radio" aria-checked="false" data-m="1">연 1</button>
+            </div></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>지급 횟수 n</span><b id="ch01-ln-n"></b></div>
+          <div><span>주기당 실효이율 r</span><b id="ch01-ln-r"></b></div>
+          <div><span>회당 상환액 C = P / a<sub>n|r</sub></span><b id="ch01-ln-c"></b></div>
+          <div><span>총 상환액 nC</span><b id="ch01-ln-tot"></b></div>
+          <div><span>총 이자 nC − P</span><b id="ch01-ln-int"></b></div>
+        </div>
+        <p class="ch01-warn" id="ch01-ln-msg" aria-live="polite"></p>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>남은 대출 잔액 = C·a<sub>n−k|r</sub></span><span><i style="border-color:var(--org)"></i>누적 이자 지급액</span></div>
+        <div class="fig" id="ch01-ln-fig"><svg role="img" aria-label="대출 잔액과 누적 이자 그래프"></svg></div>
+        <p class="hint">k회 상환 직후의 잔액은 남은 n − k회 상환액의 현재가치이다(1.2절의 "시점 k에서의 가치"와 같은 원리). 초반에는 상환액 대부분이 이자로 나가므로 잔액이 천천히 줄어든다.</p>
+
+        <div id="ch01-ex12">
+          <button type="button" class="pri" id="ch01-ex12-next">다음 단계 보기</button> <button type="button" id="ch01-ex12-reset">처음부터</button>
+          <div class="step"><h3>예제 12 · 자동차 할부 재현</h3><p>$38,625, APR 4.27% 월복리, 72개월. n = 72, 단위 시간 = 1개월, r = 4.27%/12 = 0.35583%. a<sub>72|0.35583%</sub> = 63.4176이므로 C = 38,625 / 63.4176 = <b>$609.06</b>. 광고된 $610와의 차이는 APR을 소수 둘째 자리로 반올림해 표시했기 때문이다.</p></div>
+          <div class="step"><h3>예제 13 · 주택담보대출</h3><p>$500,000, APR 5% 월복리, 25년. n = 300, r = 5%/12 = 0.41667%, a<sub>300|0.41667%</sub> = 171.0600. 계약금이 없으면 C = 500,000 / 171.06 = <b>$2,922.95</b>, 계약금 $100,000이면 P = 400,000이므로 C = <b>$2,338.36</b>.</p></div>
+          <div class="step"><h3>해석</h3><p>계약금이 없는 경우 25년 동안 낸 총 이자는 300 × 2,922.95 − 500,000 ≈ $376,885로 원금의 75%에 이른다. 상환액은 대출액에 정비례하므로 대출액을 20% 줄이면 상환액도 정확히 20% 줄어든다.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 1.5 IRR ===================== -->
+      <section id="ch01-s5">
+        <h2>1.5 내부수익률 · Internal Rate of Return (IRR)</h2>
+        <p>IRR은 나가는 현금흐름의 현재가치와 들어오는 현금흐름의 현재가치를 같게 만드는 이자율, 즉 투자가 손익분기점에 놓이는 이자율이다. 순현금흐름 <math><msub><mi>CF</mi><mi>t</mi></msub></math>(투자는 음수, 회수는 양수)로 쓰면 다음 식의 해 <math><mi>r</mi></math>이다. <span class="hint">강의노트 1번 p.11–13 (식 7)</span></p>
+        <math display="block"><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mi>v</mi><mi>t</mi></msup><msub><mi>CF</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>
+        <p>좌변을 <math><mi>r</mi></math>의 함수 <math><mtext>NPV</mtext><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></math>로 보고 그래프를 그리면, IRR은 곡선이 가로축과 만나는 점이다. "내부(internal)"라는 이름은 시장 이자율 없이 그 투자안의 현금흐름만으로 계산하기 때문에 붙었다.</p>
+        <div class="ch01-row"><span>현금흐름 불러오기</span>
+          <button type="button" id="ch01-irr-p1">Lucy vs Peter (p.12)</button>
+          <button type="button" id="ch01-irr-p2">IRR이 두 개인 예</button>
+        </div>
+        <div class="scroll"><table class="ch01-cf">
+          <thead><tr><th>순현금흐름 ($)</th><th>t = 0</th><th>t = 1</th><th>t = 2</th><th>t = 3</th><th>t = 4</th></tr></thead>
+          <tbody>
+            <tr><td><span style="color:var(--cob)">●</span> 현금흐름 A</td><td><input type="number" id="ch01-irr-a0" step="1" aria-label="A, t=0"></td><td><input type="number" id="ch01-irr-a1" step="1" aria-label="A, t=1"></td><td><input type="number" id="ch01-irr-a2" step="1" aria-label="A, t=2"></td><td><input type="number" id="ch01-irr-a3" step="1" aria-label="A, t=3"></td><td><input type="number" id="ch01-irr-a4" step="1" aria-label="A, t=4"></td></tr>
+            <tr><td><span style="color:var(--org)">●</span> 현금흐름 B</td><td><input type="number" id="ch01-irr-b0" step="1" aria-label="B, t=0"></td><td><input type="number" id="ch01-irr-b1" step="1" aria-label="B, t=1"></td><td><input type="number" id="ch01-irr-b2" step="1" aria-label="B, t=2"></td><td><input type="number" id="ch01-irr-b3" step="1" aria-label="B, t=3"></td><td><input type="number" id="ch01-irr-b4" step="1" aria-label="B, t=4"></td></tr>
+          </tbody>
+        </table></div>
+        <div class="kpi" aria-live="polite">
+          <div><span>A의 IRR (AER)</span><b id="ch01-irr-ra"></b></div>
+          <div><span>B의 IRR (AER)</span><b id="ch01-irr-rb"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>NPV<sub>A</sub>(r)</span><span><i style="border-color:var(--org)"></i>NPV<sub>B</sub>(r)</span><span><i style="border-color:var(--sub)"></i>NPV = 0</span></div>
+        <div class="fig" id="ch01-irr-fig"><svg role="img" aria-label="이자율에 따른 순현재가치 곡선"></svg></div>
+        <p class="hint">IRR은 −50%에서 200% 사이에서 NPV의 부호가 바뀌는 점을 찾아 이분법으로 계산한다. 그래프의 가로축 범위는 찾은 IRR에 맞춰 자동으로 정해진다(100% 미만의 IRR만 표시).</p>
+
+        <div id="ch01-exirr">
+          <button type="button" class="pri" id="ch01-exirr-next">다음 단계 보기</button> <button type="button" id="ch01-exirr-reset">처음부터</button>
+          <div class="step"><h3>Peter · 현금흐름이 두 번뿐인 경우</h3><p>110 = 125v<sup>3</sup> ⇒ v<sup>−1</sup> = (125/110)<sup>1/3</sup> ⇒ r = <b>4.35%</b> AER</p></div>
+          <div class="step"><h3>Lucy · 이차방정식으로 푼다</h3><p>100 = 10v<sup>2</sup> + 110v<sup>4</sup>. x = v<sup>2</sup>로 두면 110x<sup>2</sup> + 10x − 100 = 0 ⇒ x = (−10 + √44,100)/220 = 200/220 = 10/11. 따라서 (1 + r)<sup>2</sup> = 1.1, r = √1.1 − 1 = <b>4.88%</b> AER</p></div>
+          <div class="step"><h3>비교와 주의</h3><p>Lucy의 IRR이 더 높으므로 Lucy의 투자가 더 낫다. 단, 현금흐름이 반년 간격이었다면 4.35%는 반년 실효이율이고 APR 관례로 i<sup>(2)</sup> = 2 × 4.35% = 8.7%로 연율화한다. 또한 부호가 여러 번 바뀌는 현금흐름은 IRR이 여러 개이거나 없을 수 있다("IRR이 두 개인 예"를 불러와 확인). 채권처럼 대부분의 금융자산은 IRR이 하나로 정해진다.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== 1.6 Summary ===================== -->
+      <section id="ch01-sum">
+        <h2>1.6 핵심 수식과 기호</h2>
+        <div class="scroll"><table>
+          <tr><th>기호</th><th>뜻</th><th>강의노트</th></tr>
+          <tr><td><math><mi>r</mi></math></td><td>단위 시간(기본은 1년)에 대한 실효이율. 연이율 100r%</td><td>p.1</td></tr>
+          <tr><td><math><mi>P</mi></math>, <math><mi>F</mi></math></td><td>원금(현재 금액), 미래 금액</td><td>p.1–2</td></tr>
+          <tr><td><math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup></math></td><td>적립계수 (accumulation factor)</td><td>p.1–2</td></tr>
+          <tr><td><math><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>, <math><msup><mi>v</mi><mi>t</mi></msup></math></td><td>할인계수 (discount factor)</td><td>p.2</td></tr>
+          <tr><td><math><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math></td><td>1기 말부터 $1씩 n회 지급하는 연금의 현재가치 = (1 − v<sup>n</sup>)/r</td><td>p.3</td></tr>
+          <tr><td><math><mi>n</mi></math>, <math><mi>C</mi></math></td><td>지급 횟수, 회당 지급액</td><td>p.3, p.10</td></tr>
+          <tr><td><math><mi>g</mi></math></td><td>성장연금의 매기 성장률. DDM은 r &gt; g 필요</td><td>p.4</td></tr>
+          <tr><td><math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup></math></td><td>연 m회 복리 APR (명목 연이율). 주기당 실효이율은 i<sup>(m)</sup>/m</td><td>p.6–7</td></tr>
+          <tr><td>AER</td><td>연 실효이율 = (1 + i<sup>(m)</sup>/m)<sup>m</sup> − 1</td><td>p.6–7</td></tr>
+          <tr><td><math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup></math></td><td>연속복리 APR, 이력(force of interest) = ln(1 + AER)</td><td>p.8–9</td></tr>
+          <tr><td><math><msub><mi>CF</mi><mi>t</mi></msub></math>, IRR</td><td>시점 t의 순현금흐름, Σ v<sup>t</sup>CF<sub>t</sub> = 0의 해</td><td>p.12–13</td></tr>
+        </table></div>
+        <div class="scroll"><table>
+          <tr><th>공식</th><th>쓰는 상황</th></tr>
+          <tr><td>FV = P(1+r)<sup>t</sup>, PV = Fv<sup>t</sup></td><td>현금흐름 하나를 다른 시점으로 옮길 때</td></tr>
+          <tr><td>a<sub>n|r</sub> = (1 − v<sup>n</sup>)/r</td><td>같은 금액이 같은 간격으로 n회 지급될 때</td></tr>
+          <tr><td>PV = [1 − ((1+g)/(1+r))<sup>n</sup>]/(r − g), 극한 1/(r − g)</td><td>지급액이 일정 비율로 커질 때, 배당할인모형</td></tr>
+          <tr><td>AER = (1 + i<sup>(m)</sup>/m)<sup>m</sup> − 1 = e<sup>i<sup>(∞)</sup></sup> − 1</td><td>복리 주기가 다른 이율을 비교할 때</td></tr>
+          <tr><td>P = C·a<sub>n|r</sub></td><td>대출, 할부, 주택담보대출 상환액</td></tr>
+          <tr><td>Σ v<sup>t</sup>CF<sub>t</sub> = 0</td><td>투자안의 수익률(IRR) 비교</td></tr>
+        </table></div>
+      </section>
+
+      <!-- ===================== Quiz ===================== -->
       <section id="ch01-quiz">
-        <h2>1.5 확인 퀴즈</h2>
-        <p class="todo">선택형 또는 입력형 문제, 즉시 채점, 정답 및 해설</p>
+        <h2>1.7 확인 퀴즈</h2>
+        <div id="ch01-quiz-box"></div>
       </section>
 
+      <!-- ===================== AI ===================== -->
       <section id="ch01-ai">
-        <h2>1.6 AI 활용 및 검증</h2>
-        <p class="todo">실제 사용한 AI 도구, 활용 내용, 검증 방법, 수정 사항</p>
+        <h2>1.8 AI 활용 및 검증</h2>
+        <div class="scroll"><table>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
+          <tr><td>Claude Code (Claude Opus 5.5)</td><td>강의노트 1번 PDF에서 추출한 텍스트를 바탕으로 절 구성, 설명, MathML 수식, 인터랙티브 코드, 예제 풀이, 퀴즈 초안 작성</td><td>모든 예제 수치를 Python으로 따로 계산하여 본문 값과 대조 (아래 표)</td><td>강의노트에 답이 적힌 값은 모두 일치. 예제 12의 $609.06은 강의노트 풀이와 같고, 광고 금액 $610와의 차이는 반올림 때문임을 본문에 밝힘</td></tr>
+          <tr><td>Claude Code</td><td>강의노트 기호(v, a<sub>n|r</sub>, i<sup>(m)</sup>, AER, i<sup>(∞)</sup>) 유지 여부 점검</td><td>강의노트 p.1–14 텍스트와 본문 기호를 대조</td><td>강의노트 표기를 그대로 사용. a<sub>n|r</sub>의 꺾쇠 기호는 웹 수식 표현 한계로 n̄| 형태로 표시</td></tr>
+          <tr><td>headless Chrome 자동 점검</td><td>슬라이더·입력값 경계(r = 0, g = r, 빈 입력)에서 화면 표시 확인</td><td>콘솔 오류와 NaN·Infinity 표시 여부 확인</td><td>r = g, r = 0인 경우를 별도 분기로 처리</td></tr>
+        </table></div>
+        <div class="scroll"><table>
+          <tr><th>예제</th><th class="r">강의노트 값</th><th class="r">Python 재계산</th><th>비고</th></tr>
+          <tr><td>APR 12% 월복리의 AER (p.6)</td><td class="r">12.683%</td><td class="r">12.6825%</td><td>일치</td></tr>
+          <tr><td>APR 12% 분기복리의 AER (p.6)</td><td class="r">12.551%</td><td class="r">12.5509%</td><td>일치</td></tr>
+          <tr><td>예제 9: e<sup>0.1</sup> − 1 (p.8)</td><td class="r">10.517%</td><td class="r">10.5171%</td><td>일치</td></tr>
+          <tr><td>예제 12: 월 상환액 (p.11)</td><td class="r">$609.06</td><td class="r">$609.058</td><td>일치</td></tr>
+          <tr><td>IRR Peter / Lucy (p.12)</td><td class="r">4.35% / 4.88%</td><td class="r">4.3532% / 4.8809%</td><td>일치</td></tr>
+          <tr><td>예제 1: FV<sub>2</sub>, PV, FV<sub>4</sub></td><td class="r">답 없음</td><td class="r">218.36 / 194.3396 / 245.3493</td><td>본문 풀이에 사용</td></tr>
+          <tr><td>예제 3, 4.2</td><td class="r">답 없음</td><td class="r">772,173.49 / 300</td><td>본문 풀이에 사용</td></tr>
+          <tr><td>예제 5.4, 7, 8, 10</td><td class="r">답 없음</td><td class="r">12.3040% 등</td><td>변환기 표와 같은 공식으로 계산</td></tr>
+          <tr><td>예제 11 (1)–(3)</td><td class="r">답 없음</td><td class="r">23.0951 / 46.7675 / 46.6985</td><td>본문 표에 사용</td></tr>
+          <tr><td>예제 13</td><td class="r">답 없음</td><td class="r">2,922.95 / 2,338.36</td><td>본문 풀이에 사용</td></tr>
+        </table></div>
+        <p class="todo">팀원 1이 직접 확인한 내용(강의노트와의 대조, 손계산 확인, 수정한 부분)을 이 표에 추가한다.</p>
       </section>
 
+      <!-- ===================== References ===================== -->
       <section id="ch01-ref">
-        <h2>1.7 참고자료</h2>
-        <p class="todo">강의노트 페이지 및 외부 자료 출처</p>
+        <h2>1.9 참고자료</h2>
+        <ul>
+          <li>강의노트 1번, <i>Theory of Interest: A short introduction</i> (1_Lec_TheoryOfInterest_v1a.pdf). 1.1절 p.1–2 (Section 1), 1.2절 p.3–4 (Section 2), 1.3절 p.5–9 (Section 3, 4.1–4.2), 1.4절 p.9–11 (Section 4.3), 1.5절 p.11–14 (Section 5).</li>
+          <li>이 장의 내용은 2장(채권 가격결정)의 연금 공식과 수익률 계산으로 이어진다: <a href="#ch02">Chapter 2. Bond Pricing</a></li>
+        </ul>
       </section>
     </article>
     <!-- CHAPTER_CONTENT_END -->
@@ -67,11 +356,326 @@
       'use strict';
       var ui = window.Textbook.ui;
       var $ = function (name) { return root.querySelector('#ch01-' + name); };
-      // 이 장의 인터랙티브 기능을 여기에 작성합니다. (예시: templates/chapter_template.html, chapters/ch04.html)
+      var offs = [];
+      function on(el, ev, fn) { el.addEventListener(ev, fn); offs.push(function () { el.removeEventListener(ev, fn); }); }
 
-      return function cleanup() {
-        // 위에서 추가한 이벤트 리스너, ResizeObserver, setInterval 등을 여기서 정리합니다.
-      };
+      /* ---------- 공통 계산 도우미 ---------- */
+      function comma(v, d) {
+        var s = ui.fmt(v, d);
+        if (s === '–') return s;
+        var p = s.split('.');
+        p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return p.join('.');
+      }
+      function pct(v, d) { var s = ui.fmt(v * 100, d == null ? 3 : d); return s === '–' ? s : s + '%'; }
+      function ann(n, r) { return Math.abs(r) < 1e-12 ? n : (1 - Math.pow(1 + r, -n)) / r; }
+      function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : NaN; }
+
+      /* ---------- 공통 SVG 그래프 ---------- */
+      function niceTicks(a, b, n) {
+        var span = b - a;
+        if (!(span > 0)) return [a];
+        var step = Math.pow(10, Math.floor(Math.log(span / n) / Math.LN10)), e = span / n / step;
+        if (e >= 7.5) step *= 10; else if (e >= 3.5) step *= 5; else if (e >= 1.5) step *= 2;
+        var t = [];
+        for (var v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-9; v += step) t.push(+v.toFixed(10));
+        return t;
+      }
+      function plot(svg, o) {
+        var W = svg.clientWidth, H = svg.clientHeight;
+        if (!W || !H) return;
+        var L = o.left || 58, R = o.right || 18, T = 16, B = 42;
+        var fx = o.logx ? function (x) { return Math.log(x); } : function (x) { return x; };
+        var xa = fx(o.x[0]), xb = fx(o.x[1]), ya = o.y[0], yb = o.y[1];
+        if (!(yb > ya)) yb = ya + 1;
+        var X = function (x) { return L + (fx(x) - xa) / (xb - xa) * (W - L - R); };
+        var Y = function (y) { return T + (1 - (y - ya) / (yb - ya)) * (H - T - B); };
+        var xf = o.xf || function (v) { return String(v); }, yf = o.yf || function (v) { return String(v); };
+        var cid = 'ch01-clip-' + o.key, h = [];
+        function ln(x1, x2, y1, y2, st) { return '<line x1="' + x1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + y2.toFixed(1) + '" style="' + st + '"/>'; }
+        function tx(x, y, s, anchor, color, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="11" text-anchor="' + (anchor || 'middle') + '" style="fill:' + (color || 'var(--sub)') + '"' + (extra || '') + '>' + s + '</text>'; }
+        h.push('<defs><clipPath id=' + cid + '><rect x="' + L + '" y="' + T + '" width="' + Math.max(0, W - L - R) + '" height="' + Math.max(0, H - T - B) + '"/></clipPath></defs>');
+        (o.yt || niceTicks(ya, yb, 5)).forEach(function (v) {
+          h.push(ln(L, W - R, Y(v), Y(v), 'stroke:var(--line);stroke-width:.6'));
+          h.push(tx(L - 6, Y(v) + 4, yf(v), 'end'));
+        });
+        (o.xt || niceTicks(o.x[0], o.x[1], 6)).forEach(function (v) {
+          h.push(ln(X(v), X(v), H - B, H - B + 4, 'stroke:var(--sub)'));
+          h.push(tx(X(v), H - B + 16, xf(v)));
+        });
+        h.push(ln(L, W - R, H - B, H - B, 'stroke:var(--sub)'), ln(L, L, T, H - B, 'stroke:var(--sub)'));
+        h.push('<g clip-path="url(#' + cid + ')">');
+        (o.hl || []).forEach(function (l) {
+          h.push(ln(L, W - R, Y(l.y), Y(l.y), 'stroke:' + l.c + ';stroke-width:' + (l.w || 1.2) + (l.dash ? ';stroke-dasharray:' + l.dash : '')));
+          if (l.label) h.push(tx(W - R - 4, Y(l.y) - 5, l.label, 'end', l.c));
+        });
+        (o.vl || []).forEach(function (l) {
+          h.push(ln(X(l.x), X(l.x), T, H - B, 'stroke:' + l.c + ';stroke-width:' + (l.w || 1) + (l.dash ? ';stroke-dasharray:' + l.dash : '')));
+        });
+        (o.lines || []).forEach(function (s) {
+          var pts = s.pts.filter(function (p) { return isFinite(p[1]); }).map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); });
+          if (pts.length > 1) h.push('<polyline fill="none" points="' + pts.join(' ') + '" style="stroke:' + s.c + ';stroke-width:' + (s.w || 2) + (s.dash ? ';stroke-dasharray:' + s.dash : '') + '"/>');
+          if (s.label && s.pts.length) { var q = s.pts[s.pts.length - 1]; if (isFinite(q[1]) && q[1] <= yb) h.push(tx(X(q[0]) - 4, Y(q[1]) - 5, s.label, 'end', s.c)); }
+        });
+        h.push('</g>');
+        (o.dots || []).forEach(function (d) {
+          if (!isFinite(d.y) || d.y < ya || d.y > yb) return;
+          h.push('<circle cx="' + X(d.x).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="' + (d.r || 4.5) + '" style="fill:' + d.c + ';stroke:var(--bg);stroke-width:1.5"/>');
+          if (d.label) h.push(tx(X(d.x) + (d.dx || 8), Y(d.y) + (d.dy || -8), d.label, d.anchor || 'start', d.c, ' font-weight="700"'));
+        });
+        if (o.xl) h.push(tx(W - R, H - 6, o.xl, 'end'));
+        if (o.yl) h.push(tx(L + 6, T + 10, o.yl, 'start', 'var(--sub)', ' font-weight="600"'));
+        svg.innerHTML = h.join('');
+      }
+      function setupSeg(box, fn) {
+        function onClick(e) {
+          var b = e.target.closest('button[role=radio]');
+          if (!b || !box.contains(b)) return;
+          [].forEach.call(box.querySelectorAll('button[role=radio]'), function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+          fn();
+        }
+        on(box, 'click', onClick);
+      }
+      function segVal(box) { var b = box.querySelector('button[aria-checked=true]'); return b ? b.getAttribute('data-m') : null; }
+      function setSeg(box, v) { [].forEach.call(box.querySelectorAll('button[role=radio]'), function (x) { x.setAttribute('aria-checked', x.getAttribute('data-m') === String(v) ? 'true' : 'false'); }); }
+
+      /* ---------- 1.1 FV / PV ---------- */
+      var fvR = $('fv-r'), fvT = $('fv-t');
+      function drawFV() {
+        var r = +fvR.value / 100, t = +fvT.value, refs = [0.02, 0.05, 0.10];
+        function curve(rr, sign) { var p = []; for (var k = 0; k <= 60; k++) { var s = k / 2; p.push([s, Math.pow(1 + rr, sign * s)]); } return p; }
+        var gray = function (sign) { return refs.map(function (rr) { return { pts: curve(rr, sign), c: 'var(--faint)', w: 1.2, dash: '4 4', label: Math.round(rr * 100) + '%' }; }); };
+        var ymax = Math.max(Math.pow(1 + r, 30), Math.pow(1.1, 30)) * 1.08;
+        plot($('fv-fig1').querySelector('svg'), {
+          key: 'af', x: [0, 30], y: [0, ymax], xl: '시점 t (년)', yl: '적립계수 (1+r)<tspan baseline-shift="super" font-size="8">t</tspan>', yf: function (v) { return ui.fmt(v, ymax < 10 ? 1 : 0); },
+          lines: gray(1).concat([{ pts: curve(r, 1), c: 'var(--cob)', w: 2.5 }]),
+          vl: [{ x: t, c: 'var(--sub)', dash: '2 3' }],
+          dots: [{ x: t, y: Math.pow(1 + r, t), c: 'var(--cob)', label: ui.fmt(Math.pow(1 + r, t), 3), dx: t > 22 ? -8 : 8, anchor: t > 22 ? 'end' : 'start' }]
+        });
+        plot($('fv-fig2').querySelector('svg'), {
+          key: 'df', x: [0, 30], y: [0, 1.08], xl: '시점 t (년)', yl: '할인계수 v<tspan baseline-shift="super" font-size="8">t</tspan>', yf: function (v) { return ui.fmt(v, 1); },
+          lines: gray(-1).concat([{ pts: curve(r, -1), c: 'var(--cob)', w: 2.5 }]),
+          vl: [{ x: t, c: 'var(--sub)', dash: '2 3' }],
+          dots: [{ x: t, y: Math.pow(1 + r, -t), c: 'var(--cob)', label: ui.fmt(Math.pow(1 + r, -t), 3), dx: t > 22 ? -8 : 8, anchor: t > 22 ? 'end' : 'start' }]
+        });
+      }
+      function updFV() {
+        var r = +fvR.value / 100, t = +fvT.value, af = Math.pow(1 + r, t);
+        $('fv-r-out').textContent = ui.fmt(+fvR.value, 1) + '%';
+        $('fv-t-out').textContent = t + '년';
+        $('fv-af').textContent = ui.fmt(af, 4);
+        $('fv-df').textContent = ui.fmt(1 / af, 4);
+        $('fv-fv').textContent = '$' + comma(100 * af, 2);
+        $('fv-pv').textContent = '$' + comma(100 / af, 2);
+        drawFV();
+      }
+      on(fvR, 'input', updFV); on(fvT, 'input', updFV);
+
+      /* ---------- 1.2 Growing annuity ---------- */
+      var gaC = $('ga-c'), gaR = $('ga-r'), gaG = $('ga-g'), gaN = $('ga-n');
+      function gaPV(C, r, g, n) {               // 식 (2). r = g 이면 극한값 nC/(1+r)
+        if (Math.abs(r - g) < 1e-12) return n * C / (1 + r);
+        return C * (1 - Math.pow((1 + g) / (1 + r), n)) / (r - g);
+      }
+      function drawGA() {
+        var C = +gaC.value, r = +gaR.value / 100, g = +gaG.value / 100, n = +gaN.value;
+        var pts = [[0, 0]], s = 0, NMAX = 100;
+        for (var k = 1; k <= NMAX; k++) { s += C * Math.pow(1 + g, k - 1) * Math.pow(1 + r, -k); pts.push([k, s]); }
+        var lim = r > g ? C / (r - g) : Infinity;
+        var ymax = isFinite(lim) ? Math.max(lim, s) * 1.1 : s * 1.05;
+        plot($('ga-fig').querySelector('svg'), {
+          key: 'ga', x: [0, NMAX], y: [0, ymax], xl: '지급 횟수 n', yl: '누적 PV ($)', yf: function (v) { return comma(v, 0); }, left: 64,
+          lines: [{ pts: pts, c: 'var(--cob)', w: 2.5 }],
+          hl: isFinite(lim) ? [{ y: lim, c: 'var(--org)', dash: '6 4', label: 'C/(r−g) = ' + comma(lim, 2) }] : [],
+          vl: [{ x: n, c: 'var(--sub)', dash: '2 3' }],
+          dots: [{ x: n, y: pts[n][1], c: 'var(--cob)', label: comma(pts[n][1], 2), dx: n > 75 ? -8 : 8, dy: 16, anchor: n > 75 ? 'end' : 'start' }]
+        });
+      }
+      function updGA() {
+        var C = +gaC.value, r = +gaR.value / 100, g = +gaG.value / 100, n = +gaN.value;
+        $('ga-c-out').textContent = '$' + ui.fmt(C, 1);
+        $('ga-r-out').textContent = ui.fmt(+gaR.value, 2) + '%';
+        $('ga-g-out').textContent = ui.fmt(+gaG.value, 2) + '%';
+        $('ga-n-out').textContent = n + '회';
+        var pv = gaPV(C, r, g, n);
+        $('ga-pv').textContent = '$' + comma(pv, 2);
+        if (r > g) {
+          var lim = C / (r - g);
+          $('ga-inf').textContent = '$' + comma(lim, 2);
+          $('ga-ratio').textContent = pct(pv / lim, 1);
+        } else {
+          $('ga-inf').textContent = '발산 (r ≤ g)';
+          $('ga-ratio').textContent = '–';
+        }
+        drawGA();
+      }
+      [gaC, gaR, gaG, gaN].forEach(function (el) { on(el, 'input', updGA); });
+
+      /* ---------- 1.3 APR / AER ---------- */
+      var aprI = $('apr-i'), aprM = $('apr-m');
+      var MS = [1, 2, 3, 4, 6, 12, 24, 52, 365];
+      function aer(i, m) { return m === Infinity ? Math.exp(i) - 1 : Math.pow(1 + i / m, m) - 1; }
+      function aprOf(A, m) { return m === Infinity ? Math.log(1 + A) : m * (Math.pow(1 + A, 1 / m) - 1); }
+      function curM() { var v = segVal(aprM); return v === 'inf' ? Infinity : +v; }
+      function drawAPR() {
+        var i = +aprI.value / 100, m = curM(), lim = Math.exp(i) - 1, pad = (lim - i) * 0.25 + 1e-6;
+        var pts = MS.map(function (k) { return [k, aer(i, k)]; });
+        var shown = m === Infinity ? 365 : m;
+        plot($('apr-fig').querySelector('svg'), {
+          key: 'apr', logx: true, x: [1, 365], y: [i - pad, lim + pad], xt: [1, 2, 4, 12, 52, 365], left: 64,
+          xl: '연간 복리 횟수 m (로그 눈금)', yl: 'AER', yf: function (v) { return pct(v, 2); },
+          lines: [{ pts: pts, c: 'var(--cob)', w: 2.2 }],
+          hl: [{ y: lim, c: 'var(--org)', dash: '6 4', label: 'm → ∞: e<tspan baseline-shift="super" font-size="8">i</tspan> − 1 = ' + pct(lim, 3) }],
+          dots: MS.map(function (k) { return { x: k, y: aer(i, k), c: 'var(--cob)', r: 3 }; }).concat([{ x: shown, y: aer(i, m), c: m === Infinity ? 'var(--org)' : 'var(--cob)', r: 6, label: pct(aer(i, m), 3), dx: shown > 100 ? -10 : 10, dy: 18, anchor: shown > 100 ? 'end' : 'start' }])
+        });
+      }
+      function updAPR() {
+        var x = +aprI.value, i = x / 100, m = curM();
+        $('apr-i-out').textContent = ui.fmt(x, 1) + '%';
+        $('apr-per').textContent = m === Infinity ? '연속 (–)' : pct(i / m, 4);
+        $('apr-aer').textContent = pct(aer(i, m), 3);
+        $('apr-lim').textContent = pct(Math.exp(i) - 1, 3);
+        $('apr-x').textContent = ui.fmt(x, 1) + '%';
+        var rows = [[1, '연 1회 (m = 1)'], [2, '반년 (m = 2)'], [4, '분기 (m = 4)'], [12, '월 (m = 12)'], [365, '일 (m = 365)'], [Infinity, '연속 (m = ∞)']];
+        $('apr-tab').innerHTML = rows.map(function (rw) {
+          var sel = rw[0] === m ? ' style="background:var(--pale);font-weight:600"' : '';
+          return '<tr' + sel + '><td>' + rw[1] + '</td><td class="r">' + pct(aer(i, rw[0]), 3) + '</td><td class="r">' + pct(aprOf(i, rw[0]), 3) + '</td></tr>';
+        }).join('');
+        drawAPR();
+      }
+      on(aprI, 'input', updAPR);
+      setupSeg(aprM, updAPR);
+
+      /* ---------- 1.4 Loan ---------- */
+      var lnP = $('ln-p'), lnA = $('ln-apr'), lnY = $('ln-y'), lnM = $('ln-m');
+      function loan() {
+        var P = num(lnP), apr = num(lnA), y = num(lnY), m = +segVal(lnM);
+        if (!(P > 0) || !(apr >= 0) || apr > 100 || !(y > 0) || y > 100) return null;
+        var n = Math.round(y * m);
+        if (n < 1) return null;
+        var r = apr / 100 / m, C = P / ann(n, r);
+        return { P: P, n: n, r: r, C: C, m: m };
+      }
+      function drawLoan(L) {
+        var svg = $('ln-fig').querySelector('svg');
+        if (!L) { svg.innerHTML = ''; return; }
+        var bal = [], cum = [], step = Math.max(1, Math.floor(L.n / 240));
+        for (var k = 0; k <= L.n; k += step) {
+          var B = L.C * ann(L.n - k, L.r);
+          bal.push([k / L.m, B]); cum.push([k / L.m, k * L.C - (L.P - B)]);
+        }
+        if (bal[bal.length - 1][0] !== L.n / L.m) { bal.push([L.n / L.m, 0]); cum.push([L.n / L.m, L.n * L.C - L.P]); }
+        var tot = L.n * L.C - L.P, ymax = Math.max(L.P, tot) * 1.08;
+        plot(svg, {
+          key: 'ln', x: [0, L.n / L.m], y: [0, ymax], xl: '경과 시간 (년)', yl: '금액 ($)', yf: function (v) { return comma(v, 0); }, left: 72,
+          lines: [{ pts: bal, c: 'var(--cob)', w: 2.5 }, { pts: cum, c: 'var(--org)', w: 2.2 }],
+          dots: [{ x: L.n / L.m, y: tot, c: 'var(--org)', label: '총 이자 ' + comma(tot, 0), dx: -8, anchor: 'end' }]
+        });
+      }
+      function updLoan() {
+        var L = loan();
+        $('ln-msg').textContent = L ? '' : '대출액 > 0, APR 0–100%, 기간 > 0 범위의 값을 입력하세요.';
+        $('ln-n').textContent = L ? L.n + '회' : '–';
+        $('ln-r').textContent = L ? pct(L.r, 5) : '–';
+        $('ln-c').textContent = L ? '$' + comma(L.C, 2) : '–';
+        $('ln-tot').textContent = L ? '$' + comma(L.n * L.C, 2) : '–';
+        $('ln-int').textContent = L ? '$' + comma(L.n * L.C - L.P, 2) : '–';
+        drawLoan(L);
+      }
+      function preset(P, apr, y) { lnP.value = P; lnA.value = apr; lnY.value = y; setSeg(lnM, 12); updLoan(); }
+      [lnP, lnA, lnY].forEach(function (el) { on(el, 'input', updLoan); });
+      setupSeg(lnM, updLoan);
+      on($('ln-car'), 'click', function () { preset(38625, 4.27, 6); });
+      on($('ln-home'), 'click', function () { preset(500000, 5, 25); });
+      on($('ln-home2'), 'click', function () { preset(400000, 5, 25); });
+
+      /* ---------- 1.5 IRR ---------- */
+      var cfA = [0, 1, 2, 3, 4].map(function (t) { return $('irr-a' + t); });
+      var cfB = [0, 1, 2, 3, 4].map(function (t) { return $('irr-b' + t); });
+      var PRESETS = { p1: [[-100, 0, 10, 0, 110], [-110, 0, 0, 125, 0]], p2: [[-100, 230, -132, 0, 0], [-100, 0, 0, 0, 0]] };
+      function vals(els) { return els.map(function (el) { var v = num(el); return isFinite(v) ? v : 0; }); }
+      function npv(cf, r) { var s = 0; for (var t = 0; t < cf.length; t++) s += cf[t] * Math.pow(1 + r, -t); return s; }
+      function irrs(cf) {
+        if (!cf.some(function (v) { return v !== 0; })) return null;
+        var out = [], N = 2500, lo = -0.5, hi = 2, prev = npv(cf, lo), prevR = lo;
+        if (prev === 0) out.push(lo);
+        for (var k = 1; k <= N; k++) {
+          var r = lo + (hi - lo) * k / N, f = npv(cf, r);
+          if (f === 0) out.push(r);
+          else if (prev !== 0 && (prev < 0) !== (f < 0)) {
+            var a = prevR, b = r, fa = prev;
+            for (var it = 0; it < 80; it++) { var c = (a + b) / 2, fc = npv(cf, c); if ((fa < 0) === (fc < 0)) { a = c; fa = fc; } else b = c; }
+            out.push((a + b) / 2);
+          }
+          prev = f; prevR = r;
+        }
+        return out;
+      }
+      function irrText(list) {
+        if (list === null) return '–';
+        if (!list.length) return '없음';
+        return list.map(function (r) { return pct(r, 2); }).join(', ');
+      }
+      function drawIRR(A, B, ra, rb) {
+        var all = (ra || []).concat(rb || []).filter(function (r) { return r < 1; });
+        var x0 = -0.05, x1 = ui.clamp((all.length ? Math.max.apply(null, all) : 0.1) * 1.6 + 0.05, 0.15, 1), ptsA = [], ptsB = [], ys = [0];
+        var useA = ra !== null, useB = rb !== null;
+        for (var k = 0; k <= 160; k++) {
+          var r = x0 + (x1 - x0) * k / 160;
+          if (useA) { ptsA.push([r, npv(A, r)]); ys.push(npv(A, r)); }
+          if (useB) { ptsB.push([r, npv(B, r)]); ys.push(npv(B, r)); }
+        }
+        var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys), pad = (ymax - ymin) * 0.08 || 1;
+        var dots = [];
+        (ra || []).forEach(function (r) { if (r >= x0 && r <= x1) dots.push({ x: r, y: 0, c: 'var(--cob)', label: pct(r, 2), dy: -10 }); });
+        (rb || []).forEach(function (r) { if (r >= x0 && r <= x1) dots.push({ x: r, y: 0, c: 'var(--org)', label: pct(r, 2), dy: 18 }); });
+        plot($('irr-fig').querySelector('svg'), {
+          key: 'irr', x: [x0, x1], y: [ymin - pad, ymax + pad], xl: '이자율 r (AER)', yl: 'NPV(r) ($)', xf: function (v) { return pct(v, 0); }, yf: function (v) { return ui.fmt(v, 0); },
+          hl: [{ y: 0, c: 'var(--sub)', w: 1.2 }],
+          lines: (useA ? [{ pts: ptsA, c: 'var(--cob)', w: 2.4 }] : []).concat(useB ? [{ pts: ptsB, c: 'var(--org)', w: 2.4 }] : []),
+          dots: dots
+        });
+      }
+      function updIRR() {
+        var A = vals(cfA), B = vals(cfB), ra = irrs(A), rb = irrs(B);
+        $('irr-ra').textContent = irrText(ra);
+        $('irr-rb').textContent = irrText(rb);
+        drawIRR(A, B, ra, rb);
+      }
+      function loadIRR(key) {
+        var p = PRESETS[key];
+        cfA.forEach(function (el, t) { el.value = p[0][t]; });
+        cfB.forEach(function (el, t) { el.value = p[1][t]; });
+        updIRR();
+      }
+      cfA.concat(cfB).forEach(function (el) { on(el, 'input', updIRR); });
+      on($('irr-p1'), 'click', function () { loadIRR('p1'); });
+      on($('irr-p2'), 'click', function () { loadIRR('p2'); });
+
+      /* ---------- 단계별 예제 ---------- */
+      ['ex1', 'ex2', 'ex4', 'ex5', 'ex12', 'exirr'].forEach(function (k) {
+        offs.push(ui.setupSteps({ steps: $(k).querySelectorAll('.step'), next: $(k + '-next'), reset: $(k + '-reset') }));
+      });
+
+      /* ---------- 퀴즈 ---------- */
+      offs.push(ui.setupQuiz($('quiz-box'), [
+        { q: '다른 조건이 같을 때 이자율 r이 오르면 할인계수 v<sup>t</sup>는?', o: ['커진다', '작아진다', '변하지 않는다', 't에 따라 다르다'], a: 1, x: 'v<sup>t</sup> = (1+r)<sup>−t</sup>는 r과 t 모두에 대해 감소한다. 돈이 빨리 불어나므로 지금 덜 넣어도 된다.' },
+        { q: 'APR 12%를 월복리로 받는 예금과 분기복리로 받는 예금 중 AER이 더 큰 것은?', o: ['월복리', '분기복리', '같다', '알 수 없다'], a: 0, x: '월복리 AER = 1.01<sup>12</sup> − 1 = 12.683%, 분기복리 AER = 1.03<sup>4</sup> − 1 = 12.551%. 같은 APR이면 복리가 잦을수록 AER이 크다.' },
+        { q: 'AER 10%와 동치인 APR i<sup>(m)</sup> 가운데 가장 작은 것은?', o: ['m = 1', 'm = 2', 'm = 12', 'm = 365'], a: 3, x: '같은 AER을 내려면 복리가 잦을수록 APR이 작아도 된다. m = 365이면 i<sup>(365)</sup> ≈ 9.532%.' },
+        { q: '10년 동안 6개월마다 $3를 받고 이율은 APR 5% 분기복리이다. a<sub>n|r</sub>에 넣을 r은?', o: ['2.5%', '1.25%', '2.515625%', '5.0625%'], a: 2, x: '단위 시간은 지급 간격인 6개월이다. 6개월 동안 분기 1.25%가 두 번 복리되므로 r = 1.0125<sup>2</sup> − 1 = 2.515625%, n = 20.' },
+        { q: '첫 배당 $3, 배당 성장률 4%, 할인율 5%일 때 DDM 주가는?', o: ['$60', '$75', '$300', '$3,000'], a: 2, x: '3 / (0.05 − 0.04) = $300. r ≤ g이면 이 공식은 성립하지 않는다(현재가치가 발산).' },
+        { q: '자동차 할부 72개월, APR 4.27% 월복리. P = C·a<sub>n|r</sub>의 n은?', o: ['6', '12', '72', '4.27'], a: 2, x: 'n은 기간(6년)이 아니라 지급 횟수 72회이다. r은 월 실효이율 4.27%/12.' },
+        { q: '반년 간격 현금흐름으로 구한 IRR이 4.35%(반년 실효)이다. APR 관례로 연율화하면?', o: ['4.35%', '8.7%', '8.89%', '17.4%'], a: 1, x: 'i<sup>(2)</sup> = 2 × 4.35% = 8.7%. 8.89%(= 1.0435<sup>2</sup> − 1)는 AER이다.' }
+      ], 'ch01-quiz'));
+
+      /* ---------- 초기 표시 ---------- */
+      loadIRR('p1');
+      updFV(); updGA(); updAPR(); updLoan();
+      offs.push(ui.observeResize([$('fv-fig1'), $('fv-fig2'), $('ga-fig'), $('apr-fig'), $('ln-fig'), $('irr-fig')], function () {
+        drawFV(); drawGA(); drawAPR(); updLoan(); updIRR();
+      }));
+
+      return function cleanup() { offs.forEach(function (f) { f(); }); offs = []; };
     });
   </script>
   <!-- CHAPTER_JS_END -->
