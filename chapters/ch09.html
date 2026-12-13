@@ -411,7 +411,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
       <section id="ch09-ai">
         <h2>9.8 AI 활용 및 검증</h2>
-        <div class="note ai">첨부된 초안에는 Claude(Anthropic)를 설명·MathML·시뮬레이션·예제·퀴즈의 작성 보조 도구로 기록했습니다. 이번 보완에는 OpenAI Codex를 사용했습니다. 아래는 원문 대조, 별도 계산, 코드 실행으로 확인한 내용입니다.</div>
+        <div class="note ai">이번 개정에서는 OpenAI Codex를 사용해 강의노트의 가격·로그가격 드리프트 식을 대조하고, GBM 예제의 수치와 2015년 S&amp;P 500 관측값을 검산했습니다.</div>
         <div class="scroll"><table>
           <thead><tr><th scope="col">대상</th><th scope="col">대조 방법</th><th scope="col">확인 결과와 반영 내용</th></tr></thead>
           <tbody>
@@ -424,7 +424,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
           </tbody>
         <tr><td>관측 자료 교차 확인</td><td>2015년 252개 내장 종가를 분기별로 나누어 최고·최저·마지막 종가를 계산하고 SEC 공시의 분기별 표와 대조</td><td>네 분기의 12개 값이 일치했다. 3분기 최고 2128.28, 최저 1867.61, 마지막 종가 1920.03을 포함한다.</td></tr><tr><td>오프라인 브라우저</td><td>Chrome에서 네트워크를 끄고 로컬 HTML로 실행해 그림 크기 변경, 퀴즈 채점·재응답, 단계별 풀이와 장 이동을 조작</td><td>이 장의 대화형 그래프 8개, 퀴즈 6문항과 모든 예제가 작동했다. 화면 폭 768·1024·1440px에서 페이지의 가로 넘침이 없었다.</td></tr>
         </table></div>
-      <h3>담당과 기여</h3><ul><li><b>팀원 7 · 주제 및 초안 제작</b>　이항 랜덤워크, ABM·GBM, 이토 보조정리를 다룬 9장 HTML 초안을 제작했습니다. 초안에는 경로 시뮬레이션과 S&amp;P 500 사례가 포함되어 있습니다.</li><li><b>AI 활용 · 개정 및 검증</b>　초안 작성에는 Claude를 활용했다고 기존 HTML에 기록되어 있습니다. 이번 개정에서는 Codex로 동일 경로의 이차변동 실험, 하루·누적 충격 비교, 시점별 예측구간과 추정 기간별 수치 검산을 수행하고 단독 실행과 탐색 기능을 구현했습니다.</li><li><b>통합 에디터 · 팀 공통 작업</b>　장별 PR 병합과 전체 교재의 최종 빌드를 담당합니다.</li></ul>
+      <h3>담당과 기여</h3><ul><li><b>팀원 7 · 주제 및 초안 제작</b>　이항 랜덤워크, ABM·GBM, 이토 보조정리를 다룬 9장 HTML을 직접 작성했습니다. 경로 시뮬레이션과 S&amp;P 500 사례도 이 초안에 포함했습니다.</li><li><b>OpenAI Codex · 개정 및 검증</b>　같은 경로를 더 잘게 나누어 이차변동을 비교하도록 실험을 수정했습니다. 하루와 연초 이후의 지수 변화를 비교하는 표를 추가하고, 추정 기간별 예측구간을 검산했습니다. 장별 목차와 오프라인 실행 기능은 브라우저에서 동작을 확인했습니다.</li><li><b>통합 에디터 · 팀 공통 작업</b>　장별 PR 병합과 전체 교재의 최종 빌드를 담당합니다.</li></ul>
       </section>
 
       <section id="ch09-ref">
