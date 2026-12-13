@@ -35,7 +35,6 @@
   function chip(s) {
     return '<span class="chip ' + esc(s) + '">' + esc(LABEL[s] || s) + '</span>';
   }
-  function dotClass(s) { return s === 'done' ? 'done' : (s === 'planned' ? '' : 'sample'); }
 
   // hash → 화면 ID ('home', 'ch04', 'ap-glossary') 또는 null(잘못된 hash)
   function viewOf(h) {
@@ -63,12 +62,13 @@
         return '<a href="#' + s.id + '">' + esc(s.title) + '</a>';
       }).join('') + '</div>';
     };
+    var here = function (id) { return cur === id ? '<span class="dot" aria-hidden="true"></span>' : ''; };  // 현재 보고 있는 장 표시
     var item = function (c) {
       return '<a href="#' + c.id + '" class="' + (cur === c.id ? 'on' : '') + '"' + (cur === c.id ? ' aria-current="page"' : '') + '>' +
         '<span class="n">' + two(c.number) + '</span><span>' + esc(c.title) + '</span>' +
-        '<span class="dot ' + dotClass(c.status) + '" title="' + esc(LABEL[c.status] || c.status) + '"></span></a>' + subs(c);
+        here(c.id) + '</a>' + subs(c);
     };
-    var h = '<a href="#home" class="home-link ' + (cur === 'home' ? 'on' : '') + '"><span class="n">⌂</span><span>처음 화면</span></a>';
+    var h = '<a href="#home" class="home-link ' + (cur === 'home' ? 'on' : '') + '"><span class="n">⌂</span><span>Introduction</span></a>';
     var any = false;
     DATA.parts.forEach(function (p) {
       var l = CH.filter(function (c) { return c.part === p.id && match(c); });
@@ -79,7 +79,7 @@
       any = true;
       h += '<div class="grp"><span>Appendix</span>부록</div>' + a.map(function (x) {
         return '<a href="#' + x.id + '" class="' + (cur === x.id ? 'on' : '') + '"><span class="n">' + 'A' + x.number + '</span><span>' + esc(x.title) + '</span>' +
-          '<span class="dot ' + dotClass(x.status) + '" title="' + esc(LABEL[x.status] || x.status) + '"></span></a>' + subs(x);
+          here(x.id) + '</a>' + subs(x);
       }).join('');
     }
     if (!any) h += '<p class="empty">맞는 항목이 없습니다.</p>';
@@ -94,11 +94,11 @@
   function pager(id) {
     var i = ORDER.indexOf(id), pv = ORDER[i - 1], nx = ORDER[i + 1];
     return '<nav class="pager" aria-label="이전·다음">' +
-      (pv ? '<a href="#' + pv + '"><small>← 이전</small>' + esc(titleOf(pv)) + '</a>' : '<a href="#home"><small>← 처음으로</small>처음 화면</a>') +
+      (pv ? '<a href="#' + pv + '"><small>← 이전</small>' + esc(titleOf(pv)) + '</a>' : '<a href="#home"><small>← 처음으로</small>Introduction</a>') +
       (nx ? '<a class="next" href="#' + nx + '"><small>다음 →</small>' + esc(titleOf(nx)) + '</a>' : '') + '</nav>';
   }
   function crumbs(x) {
-    var path = '<a href="#home">처음 화면</a><i>/</i>' + (x.kind === 'chapter'
+    var path = '<a href="#home">Introduction</a><i>/</i>' + (x.kind === 'chapter'
       ? esc('Part ' + ROMAN[x.part] + ' · ' + partName(PART[x.part])) + '<i>/</i>Chapter ' + x.number
       : '부록<i>/</i>' + esc(x.title));
     var who = (x.kind === 'chapter' ? '<span>담당 ' + esc(ownerLabel(x.owner)) + '</span>' : '') + chip(x.status);
@@ -152,16 +152,54 @@
     current = v;
   }
 
+  /* --------------- 현재 읽는 절 표시 (스크롤 위치 → 목차 하위 절) --------------- */
+  var spyEls = [], spyId = null, spyRaf = 0, spyLock = 0;
+  function setupSpy(v) {
+    var x = byId[v];
+    spyEls = ((x && x.sections) || []).map(function (s) { return document.getElementById(s.id); })
+      .filter(function (el) { return el && main.contains(el); });
+    spyId = null;
+  }
+  function markSpy() {
+    var active = null;
+    [].forEach.call(nav.querySelectorAll('.subs a'), function (a) {
+      var on = spyId !== null && a.getAttribute('href') === '#' + spyId;
+      a.classList.toggle('on', on);
+      if (on) { a.setAttribute('aria-current', 'location'); active = a; } else a.removeAttribute('aria-current');
+    });
+    var side = $('tb-side');                      // 표시된 항목이 목차 영역 밖이면 목차만 스크롤
+    if (active && side.scrollHeight > side.clientHeight) {
+      var r = active.getBoundingClientRect(), sr = side.getBoundingClientRect();
+      if (r.top < sr.top + 8) side.scrollTop -= sr.top + 8 - r.top;
+      else if (r.bottom > sr.bottom - 8) side.scrollTop += r.bottom - sr.bottom + 8;
+    }
+  }
+  function updateSpy() {
+    spyRaf = 0;
+    if (!spyEls.length || Date.now() < spyLock) return;
+    var id = null, off = Math.min(160, window.innerHeight * 0.25);
+    for (var i = 0; i < spyEls.length; i++) {
+      if (spyEls[i].getBoundingClientRect().top - off <= 0) id = spyEls[i].id; else break;
+    }
+    var doc = document.documentElement;          // 맨 아래까지 내리면 마지막 절
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) id = spyEls[spyEls.length - 1].id;
+    if (id !== spyId) { spyId = id; markSpy(); }
+  }
+  window.addEventListener('scroll', function () { if (!spyRaf) spyRaf = requestAnimationFrame(updateSpy); }, { passive: true });
+
   function render() {
     var h = decodeURIComponent((location.hash || '#home').slice(1));
     var v = viewOf(h);
     if (v === null) { location.replace('#home'); return; } // 잘못된 hash 는 홈으로
     var changed = v !== current;
-    if (changed) showView(v);
+    if (changed) { showView(v); setupSpy(v); }
     navHTML(v, search.value);
     var target = h !== v ? document.getElementById(h) : null;
-    if (target && main.contains(target)) target.scrollIntoView();
-    else if (changed) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    if (target && main.contains(target)) {
+      target.scrollIntoView();
+      if (spyEls.indexOf(target) !== -1) { spyId = h; spyLock = Date.now() + 400; markSpy(); return; } // 클릭한 절을 그대로 표시
+    } else if (changed) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    spyId = null; spyLock = 0; updateSpy(); markSpy();
   }
 
   /* ----------------------------- 표시 설정 ----------------------------- */
@@ -201,7 +239,7 @@
   syncSettings();
 
   /* ----------------------------- 이벤트 ----------------------------- */
-  search.addEventListener('input', function () { navHTML(current || 'home', search.value); });
+  search.addEventListener('input', function () { navHTML(current || 'home', search.value); markSpy(); });
   $('tb-tog').addEventListener('click', function () {
     var closed = $('tb-side').classList.toggle('closed');
     $('tb-tog').textContent = closed ? '목차 펼치기' : '목차 접기';
