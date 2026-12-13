@@ -8,6 +8,14 @@
   <!-- CHAPTER_CSS_START -->
   <style>
     /* 필요할 때만 추가. 모든 선택자는 .chapter-ch09 범위로 제한 */
+    .chapter-ch09 .ch09-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.75rem}
+    .chapter-ch09 .ch09-tall{min-height:340px}
+    .chapter-ch09 .ch09-figcap{font-size:.8rem;color:var(--sub);margin:.2rem 0 0}
+    .chapter-ch09 select{font:inherit;font-size:.88rem;padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+    .chapter-ch09 .ch09-radio{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.86rem}
+    .chapter-ch09 .ch09-radio label{display:inline-flex;gap:.3rem;align-items:center;color:var(--ink);justify-content:flex-start}
+    .chapter-ch09 .ch09-kpi-s b{font-size:1.25rem}
+    .chapter-ch09 .ch09-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
   </style>
   <!-- CHAPTER_CSS_END -->
 </head>
@@ -18,44 +26,254 @@
       <header>
         <div class="meta"><span class="badge">제2부 · Chapter 9</span><span class="badge">강의노트: 9번 전체 (p.1–16, GBM 포함)</span></div>
         <h1>Brownian Motion &amp; GBM · 브라운 운동과 기하 브라운 운동</h1>
-        <p class="todo">학습 목표 및 소개: 담당 강의노트에서 보완하고자 하는 학습 내용을 작성합니다.</p>
-        <div class="note"><b>담당 범위 (분담안 기준)</b> · 9_GBM_v3b_simple.pdf<ul><li>Binomial Setup</li><li>Arithmetic Brownian Motion</li><li>Mathematical Properties of ABM</li><li>Introduction to Geometric Brownian Motion</li><li>Stochastic Differential Equation</li><li>확률 과정의 변환 및 Itô’s Lemma 관련 내용</li></ul>
-        아래 절 구성은 예시입니다. 강의노트 주제에 맞게 절을 나누고, 개념·수식·시각화를 한 절 안에 함께 배치해도 됩니다. 작업 방법은 templates/chapter_template.html 과 chapters/ch04.html 을 참고하세요.</div>
+        <p>강의노트 9번은 이항 랜덤워크에서 출발해 브라운 운동(BM), 산술 브라운 운동(ABM), 기하 브라운 운동(GBM), Itô 보조정리까지 한 번에 이어집니다. 극한, 미분 불가능성, “σ²/2가 왜 생기는가” 같은 부분은 식만으로는 감을 잡기 어렵습니다. 이 장은 그 과정을 직접 시뮬레이션으로 보여 주고, 마지막에 S&amp;P 500 실제 데이터에 GBM을 맞춰 봅니다.</p>
+        <div class="note"><b>이 장에서 할 수 있는 것</b>
+          <ul>
+            <li>Δt를 줄이며 이항 랜덤워크의 분포가 N(0, 1)로 수렴하는 과정을 정확한 이항확률로 확인 (9.1)</li>
+            <li>ABM 경로와 성질 1–4(독립증분, 공분산 min(s, t), 연속성, 미분 불가능성)를 시뮬레이션으로 확인 (9.2)</li>
+            <li>GBM의 평균은 e<sup>μt</sup>, 중앙값은 e<sup>νt</sup>로 자란다는 것을 1,000개 경로로 확인하고 μ = ν + σ²/2 정리 (9.3)</li>
+            <li>(ΔW)²의 합이 t로 수렴하는 것을 보고, Itô 보조정리의 2차항이 왜 남는지 이해 (9.4)</li>
+            <li>S&amp;P 500의 2005–2014년 등 실제 데이터로 ν, σ를 추정해 2015년 경로를 예측하고 실제와 비교 (9.5)</li>
+          </ul>
+        </div>
+        <div class="note">강의노트 9번의 절 번호는 8.1–9.4입니다 (예: “강의노트 §8.3”). 이 장의 절 번호 9.1–9.6과 다르니 주의하세요. 기호는 강의노트를 따릅니다. ν는 로그가격(ABM)의 드리프트, μ = ν + σ²/2는 가격(GBM)의 드리프트, W<sub>t</sub>는 표준 브라운 운동, ϵ ∼ N(0, 1)입니다. 실제 데이터 출처는 <a href="#ch06">6장</a>과 같습니다(qrmdata 패키지, Yahoo Finance 원자료).</div>
       </header>
 
       <section id="ch09-s1">
-        <h2>9.1 핵심 개념</h2>
-        <p class="todo">직관적인 설명과 근거 강의노트 페이지</p>
+        <h2>9.1 이항 랜덤워크에서 브라운 운동으로</h2>
+        <p>강의노트 §8.1–8.2(p.1–2)는 높이와 폭이 함께 줄어드는 랜덤워크를 만듭니다. 한 걸음의 폭은 Δt, 높이는 ±√Δt입니다. 높이를 Δt가 아니라 √Δt로 줄이는 것이 핵심입니다. 그래야 n = t/Δt 걸음 뒤의 분산이 nΔt = t로 일정하게 유지되기 때문입니다.</p>
+        <math display="block"><mrow><msub><mi>Z</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mo>&#x0002B;</mo><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mtd><mtd columnalign="left"><mtext>확률&#x000A0;</mtext><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left"><mo>&#x02212;</mo><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mtd><mtd columnalign="left"><mtext>확률&#x000A0;</mtext><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="2em"></mspace><msubsup><mi>W</mi><mi>t</mi><mrow><mi>&#x00394;</mi></mrow></msubsup><mo>&#x0003D;</mo><msub><mi>Z</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>E</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>W</mi><mi>t</mi><mrow><mi>&#x00394;</mi></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="1em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>W</mi><mi>t</mi><mrow><mi>&#x00394;</mi></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><mi>&#x00394;</mi><mi>t</mi><mo>&#x0003D;</mo><mi>t</mi></mrow></math>
+        <math display="block"><mrow><mi>E</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>e</mi><mrow><mi>s</mi><msubsup><mi>W</mi><mi>t</mi><mrow><mi>&#x00394;</mi></mrow></msubsup></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>e</mi><mrow><mi>s</mi><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mrow></msup><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>s</mi><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></msup><mspace width="0.278em"></mspace><mi>&#x027F6;</mi><mspace width="0.278em"></mspace><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mspace width="1em"></mspace><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>t</mi><mo>&#x02192;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>
+        <p>오른쪽 그림은 시뮬레이션이 아니라 <b>정확한 이항분포</b>입니다. W<sub>1</sub><sup>Δ</sup>가 (2k − n)/√n 값을 가질 확률은 C(n, k)/2<sup>n</sup>이고, 이 확률을 막대 폭(2/√n)으로 나눠 밀도로 그렸습니다. n을 키우면 막대가 N(0, 1) 곡선에 붙습니다.</p>
+        <div class="ctrl">
+          <div><label for="ch09-n">걸음 수 n (Δt = 1/n) <b id="ch09-n-out"></b></label><input type="range" id="ch09-n" min="0" max="10" step="1" value="3"></div>
+          <div><label for="ch09-np">경로 수 (1–20개) <b id="ch09-np-out"></b></label><input type="range" id="ch09-np" min="1" max="20" step="1" value="8"></div>
+          <div style="align-self:end"><button type="button" id="ch09-rw-new">새 경로 생성</button></div>
+        </div>
+        <div class="kpi ch09-kpi-s" aria-live="polite">
+          <div><span>Δt</span><b id="ch09-k-dt"></b></div>
+          <div><span>한 걸음 높이 √Δt</span><b id="ch09-k-step"></b></div>
+          <div><span>Var(W<sub>1</sub><sup>Δ</sup>) = nΔt</span><b id="ch09-k-var"></b></div>
+          <div><span>mgf (s = 1): 이항</span><b id="ch09-k-mgf"></b></div>
+          <div><span>극한 e<sup>1/2</sup></span><b>1.64872</b></div>
+        </div>
+        <div class="ch09-row">
+          <div><div class="fig" id="ch09-f-rw"><svg role="img" aria-label="이항 랜덤워크 경로"></svg></div><p class="ch09-figcap">(a) 랜덤워크 경로 W<sub>t</sub><sup>Δ</sup>, 0 ≤ t ≤ 1</p></div>
+          <div><div class="fig" id="ch09-f-pmf"><svg role="img" aria-label="W1의 정확한 이항분포와 표준정규 밀도"></svg></div><p class="ch09-figcap">(b) W<sub>1</sub><sup>Δ</sup>의 정확한 분포(막대)와 N(0, 1) 밀도(곡선)</p></div>
+        </div>
+        <p class="hint">해볼 것: n = 1이면 W₁은 ±1 두 값뿐이지만 분산은 이미 1입니다. n을 키울수록 분산은 그대로인데 분포 모양이 정규분포로 바뀝니다. mgf 값이 1.64872로 다가가는 것도 확인하세요 (강의노트 §8.2의 극한 계산).</p>
       </section>
 
       <section id="ch09-s2">
-        <h2>9.2 수식과 기호</h2>
-        <p class="todo">MathML 수식, 기호표 (강의노트의 정의·가정·표기 유지)</p>
+        <h2>9.2 산술 브라운 운동(ABM)과 네 가지 성질</h2>
+        <p>극한 과정 W<sub>t</sub>(표준 브라운 운동, 위너 과정)는 W<sub>t</sub> ∼ N(0, t)로 너무 제한적이어서, 강의노트 식 (8.6)은 드리프트 ν와 변동성 σ를 붙입니다. 표준정규분포에 위치·척도 모수를 붙이는 것과 같습니다.</p>
+        <math display="block"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>X</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>&#x003BD;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><msub><mi>W</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mspace width="2em"></mspace><msub><mi>X</mi><mi>t</mi></msub><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>&#x003BD;</mi><mi>t</mi><mo>&#x0002C;</mo><mspace width="0.278em"></mspace><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003BD;</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math>
+        <p><b>성질 1</b>(독립증분, 강의노트 식 (8.10))과 <b>성질 2</b>(작은 시간 간격의 증가분, 식 (8.11)):</p>
+        <math display="block"><mrow><msub><mi>W</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>W</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003F5;</mi><msqrt><mrow><mi>h</mi></mrow></msqrt><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em"></mspace><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>s</mi></msub><mo>&#x0002C;</mo><msub><mi>W</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003BD;</mi><mi>h</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mi>&#x003F5;</mi><msqrt><mrow><mi>h</mi></mrow></msqrt><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>&#x003F5;</mi><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>
+        <div class="scroll"><table>
+          <tr><th>기호</th><th>뜻 (강의노트 §8)</th><th>기호</th><th>뜻</th></tr>
+          <tr><td>W<sub>t</sub></td><td>표준 브라운 운동 (W<sub>0</sub> = 0)</td><td>X<sub>t</sub></td><td>ABM. 9.3에서는 로그가격 ln S<sub>t</sub></td></tr>
+          <tr><td>ν</td><td>드리프트 (연 단위 평균 증가량)</td><td>σ</td><td>변동성(확산) 모수</td></tr>
+          <tr><td>h, Δt</td><td>작은 시간 간격</td><td>ϵ</td><td>N(0, 1) 확률변수</td></tr>
+        </table></div>
+        <h3>ABM 경로: 평균선과 95% 구간</h3>
+        <p>아래 경로는 강의노트 식 (8.12)의 재귀식 X<sub>t+h</sub> = X<sub>t</sub> + νh + σϵ√h로 만들었습니다(h = T/400). 시작값 X<sub>0</sub>을 주가처럼 양수로 두고 ν를 음수로 하거나 σ를 키워 보세요. 강의노트 p.6의 지적처럼 ABM은 음수가 될 수 있어서 주가 모형으로 부적합합니다.</p>
+        <div class="ctrl">
+          <div><label for="ch09-a-x0">X₀ (0–100) <b id="ch09-a-x0-out"></b></label><input type="range" id="ch09-a-x0" min="0" max="100" step="5" value="50"></div>
+          <div><label for="ch09-a-nu">ν (−30~30, 연) <b id="ch09-a-nu-out"></b></label><input type="range" id="ch09-a-nu" min="-30" max="30" step="1" value="-10"></div>
+          <div><label for="ch09-a-sg">σ (1–60, 연) <b id="ch09-a-sg-out"></b></label><input type="range" id="ch09-a-sg" min="1" max="60" step="1" value="25"></div>
+          <div><label for="ch09-a-T">기간 T (1–10년) <b id="ch09-a-T-out"></b></label><input type="range" id="ch09-a-T" min="1" max="10" step="1" value="5"></div>
+        </div>
+        <div class="ch09-btns"><button type="button" id="ch09-a-new">새 경로 생성</button></div>
+        <div class="kpi ch09-kpi-s" aria-live="polite">
+          <div><span>E(X<sub>T</sub>) = X₀ + νT</span><b id="ch09-a-k1"></b></div>
+          <div><span>SD(X<sub>T</sub>) = σ√T</span><b id="ch09-a-k2"></b></div>
+          <div><span>P(X<sub>T</sub> &lt; 0) 이론</span><b id="ch09-a-k3"></b></div>
+          <div><span>T 시점 음수 비율 (경로 500개)</span><b id="ch09-a-k4"></b></div>
+        </div>
+        <div class="fig ch09-tall" id="ch09-f-abm"><svg role="img" aria-label="산술 브라운 운동 경로와 평균선, 95% 구간"></svg></div>
+        <div class="leg"><span><i style="border-color:var(--cob);opacity:.6"></i>ABM 경로 (30개 표시)</span><span><i style="border-color:var(--org)"></i>E(X<sub>t</sub>) = X₀ + νt</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>X₀ + νt ± 1.96σ√t</span><span><i style="border-color:var(--ink)"></i>0</span></div>
+
+        <h3>성질 1: 공분산 Cov(W<sub>s</sub>, W<sub>t</sub>) = min(s, t)</h3>
+        <p>독립증분에서 Cov(W<sub>s</sub>, W<sub>t</sub>) = Var(W<sub>s</sub>) = s (s &lt; t)가 나옵니다 (강의노트 p.4, “DIY”). 아래는 9.1의 ±√Δt 랜덤워크(Δt = 0.01, 100걸음) 4,000개로 표본공분산을 계산한 결과입니다. 정규분포를 직접 쓰지 않았는데도 min(s, t)에 가깝게 나옵니다.</p>
+        <div class="ctrl">
+          <div><label for="ch09-cv-s">s (0.05–1) <b id="ch09-cv-s-out"></b></label><input type="range" id="ch09-cv-s" min="5" max="100" step="5" value="30"></div>
+          <div><label for="ch09-cv-t">t (0.05–1) <b id="ch09-cv-t-out"></b></label><input type="range" id="ch09-cv-t" min="5" max="100" step="5" value="80"></div>
+          <div style="align-self:end"><button type="button" id="ch09-cv-new">다시 시뮬레이션</button></div>
+        </div>
+        <div class="kpi ch09-kpi-s" aria-live="polite"><div><span>표본 Cov(W<sub>s</sub>, W<sub>t</sub>)</span><b id="ch09-cv-k1"></b></div><div><span>이론 min(s, t)</span><b id="ch09-cv-k2"></b></div><div><span>표본 Corr(W<sub>t</sub> − W<sub>s</sub>, W<sub>s</sub>)</span><b id="ch09-cv-k3"></b></div></div>
+
+        <h3>성질 3·4: 연속이지만 어디서도 미분할 수 없다</h3>
+        <p>성질 4(강의노트 식 (8.13))는 (W<sub>t+Δt</sub> − W<sub>t</sub>)/Δt = ϵ/√Δt가 Δt → 0에서 발산한다는 것입니다. 그림으로 보면 <b>아무리 확대해도 매끄러워지지 않습니다</b>. 미분 가능한 곡선은 확대하면 직선처럼 보이지만, 브라운 운동은 확대해도 같은 정도로 거칩니다(자기유사성). 같은 경로의 t = 0.5 근처를 확대해 보세요.</p>
+        <div class="ctrl">
+          <div><label for="ch09-z">확대 배율 (1–1024배) <b id="ch09-z-out"></b></label><input type="range" id="ch09-z" min="0" max="10" step="1" value="0"></div>
+          <div class="hint" style="align-self:end">경로는 2¹⁶ = 65,536걸음으로 만들었습니다. 가로축을 z배 확대하면 세로축은 √z배 확대해야 같은 모양으로 보입니다.</div>
+        </div>
+        <div class="ch09-row">
+          <div><div class="fig" id="ch09-f-zoom"><svg role="img" aria-label="확대한 브라운 운동 경로"></svg></div><p class="ch09-figcap">브라운 운동 경로 (확대 구간 표시)</p></div>
+          <div><div class="fig" id="ch09-f-smooth"><svg role="img" aria-label="같은 배율로 확대한 매끄러운 함수"></svg></div><p class="ch09-figcap">비교: 미분 가능한 함수 sin(2πt)를 같은 배율로 확대</p></div>
+        </div>
+        <div class="scroll"><table><tr><th>Δt</th><th class="r">0.1</th><th class="r">0.01</th><th class="r">0.001</th><th class="r">0.0001</th></tr>
+          <tr><td>E|W<sub>t+Δt</sub> − W<sub>t</sub>| / Δt = √(2/π) / √Δt</td><td class="r">2.52</td><td class="r">7.98</td><td class="r">25.23</td><td class="r">79.79</td></tr></table></div>
+        <p class="hint">변화율의 평균 크기가 1/√Δt 속도로 커지므로 극한(미분계수)이 존재하지 않습니다. 그래서 dW<sub>t</sub>/dt라는 표현은 쓰지 않고 dW<sub>t</sub>만 씁니다.</p>
       </section>
 
       <section id="ch09-s3">
-        <h2>9.3 인터랙티브 시각화</h2>
-        <p class="todo">입력 UI(단위·범위 표시)와 SVG/Canvas 그래프 (축·범례·단위 포함)</p>
+        <h2>9.3 GBM: 평균은 e<sup>μt</sup>, 중앙값은 e<sup>νt</sup></h2>
+        <p>주가가 음수가 되지 않도록 강의노트 §9.1은 로그가격을 ABM으로 두고 S<sub>t</sub> = e<sup>X<sub>t</sub></sup>로 정의합니다. 이것이 GBM이고, 6장의 로그정규 모형을 연속시간으로 옮긴 것입니다.</p>
+        <math display="block"><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>S</mi><mn>0</mn></msub><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BD;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><msub><mi>W</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>S</mi><mn>0</mn></msub><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003BD;</mi><mi>t</mi><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>d</mi><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003BD;</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msub><mi>S</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><msub><mi>S</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math>
+        <p><b>왜 dS<sub>t</sub> = νS<sub>t</sub>dt + σS<sub>t</sub>dW<sub>t</sub>(보통 미분)는 틀렸을까?</b> 그 식이 맞다면 양변의 기댓값에서 dE(S<sub>t</sub>) = νE(S<sub>t</sub>)dt이므로 E(S<sub>t</sub>) = S<sub>0</sub>e<sup>νt</sup>가 됩니다. 그런데 바로 위에서 로그정규 평균으로 직접 계산한 E(S<sub>t</sub>)는 S<sub>0</sub>e<sup>(ν+σ²/2)t</sup>입니다. 두 결과가 다르므로 보통 미분은 틀린 것이고, 빠진 σ²/2를 채워 주는 것이 Itô 보조정리(9.4)입니다.</p>
+        <div class="scroll"><table>
+          <tr><th></th><th>Approach I (로그가격에서 출발)</th><th>Approach II (가격에서 출발, 더 널리 쓰임)</th></tr>
+          <tr><td>출발점</td><td>dX<sub>t</sub> = ν dt + σ dW<sub>t</sub></td><td>dS<sub>t</sub> = μS<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub></td></tr>
+          <tr><td>변환 결과</td><td>dS<sub>t</sub> = (ν + σ²/2)S<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub></td><td>dX<sub>t</sub> = (μ − σ²/2) dt + σ dW<sub>t</sub></td></tr>
+          <tr><td>해</td><td>S<sub>t</sub> = S<sub>0</sub>exp(νt + σW<sub>t</sub>)</td><td>S<sub>t</sub> = S<sub>0</sub>exp((μ − σ²/2)t + σW<sub>t</sub>)</td></tr>
+          <tr><td>드리프트의 의미</td><td>ν = 연 기대 <b>로그</b>수익률</td><td>μ = 연 기대 (단순, 연속복리) 수익률</td></tr>
+          <tr><td>관계</td><td colspan="2">μ = ν + σ²/2 ⇔ ν = μ − σ²/2 (강의노트 §9.3–9.4, <a href="#ch06-s4">6장 6.4</a>와 같은 식)</td></tr>
+        </table></div>
+        <div class="ctrl">
+          <div><span class="hint">드리프트로 입력할 값</span>
+            <div class="ch09-radio" role="radiogroup" aria-label="드리프트 입력 방식">
+              <label><input type="radio" name="ch09-ap" id="ch09-ap1" value="1" checked> Approach I: ν 입력</label>
+              <label><input type="radio" name="ch09-ap" id="ch09-ap2" value="2"> Approach II: μ 입력</label>
+            </div></div>
+          <div><label for="ch09-g-dr" id="ch09-g-dr-lab">드리프트 (−20~30%, 연) <b id="ch09-g-dr-out"></b></label><input type="range" id="ch09-g-dr" min="-20" max="30" step="1" value="8"></div>
+          <div><label for="ch09-g-sg">σ (5–80%, 연) <b id="ch09-g-sg-out"></b></label><input type="range" id="ch09-g-sg" min="5" max="80" step="1" value="40"></div>
+          <div><label for="ch09-g-T">기간 T (1–10년) <b id="ch09-g-T-out"></b></label><input type="range" id="ch09-g-T" min="1" max="10" step="1" value="5"></div>
+        </div>
+        <div class="ch09-btns"><button type="button" id="ch09-g-new">새 경로 1,000개 생성</button></div>
+        <div class="kpi ch09-kpi-s" aria-live="polite">
+          <div><span>ν (로그 드리프트)</span><b id="ch09-g-nu"></b></div>
+          <div><span>μ = ν + σ²/2</span><b id="ch09-g-mu"></b></div>
+          <div><span>E(S<sub>T</sub>) 이론 / 시뮬</span><b id="ch09-g-m"></b></div>
+          <div><span>중앙값 이론 / 시뮬</span><b id="ch09-g-md"></b></div>
+          <div><span>E(ln S<sub>T</sub>) 이론 / 시뮬</span><b id="ch09-g-l"></b></div>
+          <div><span>S<sub>T</sub> &lt; S<sub>0</sub>인 경로 비율</span><b id="ch09-g-dn"></b></div>
+        </div>
+        <div class="fig ch09-tall" id="ch09-f-gbm"><svg role="img" aria-label="GBM 경로와 이론 평균, 중앙값, 시뮬레이션 평균"></svg></div>
+        <div class="leg"><span><i style="border-color:var(--sub);opacity:.6"></i>GBM 경로 (1,000개 중 25개)</span><span><i style="border-color:var(--org)"></i>이론 평균 S₀e<sup>μt</sup></span><span><i style="border-color:var(--org);border-top-style:dotted;border-top-width:4px"></i>시뮬레이션 평균</span><span><i style="border-color:var(--grn);border-top-style:dashed"></i>이론 중앙값 S₀e<sup>νt</sup></span><span><i style="border-color:var(--grn);border-top-style:dotted;border-top-width:4px"></i>시뮬레이션 중앙값</span></div>
+        <p class="hint">해볼 것: (1) Approach I에서 ν = 0, σ = 60%로 두면 경로 대부분은 아래로 가는데(중앙값 = 100), 평균은 e<sup>0.18t</sup>로 올라갑니다. 소수의 큰 상승 경로가 평균을 끌어올리기 때문입니다. (2) Approach II에서 μ = 8%, σ = 40%로 두면 ν = 0으로 같은 상황입니다. 같은 과정을 두 방식으로 쓴 것뿐임을 확인하세요. 경로는 강의노트 식 (9.6) S<sub>t+h</sub> = S<sub>t</sub>exp(νh + σϵ√h), h = T/250으로 만들었습니다.</p>
       </section>
 
       <section id="ch09-s4">
-        <h2>9.4 계산 예제</h2>
-        <p class="todo">문제, 가정, 단계별 풀이, 결과 해석</p>
+        <h2>9.4 Itô 보조정리: (ΔW)² 항이 사라지지 않는 이유</h2>
+        <p>강의노트 §9.2(p.10–11)의 증명에서 핵심은 (a∆t + b∆W<sub>t</sub>)²를 전개할 때 b²ϵ²∆t 항이 남는다는 점입니다. 보통 미적분에서 (Δx)²은 Δt²의 크기라 버리지만, ΔW = ϵ√Δt이므로 (ΔW)² = ϵ²Δt는 Δt와 같은 크기입니다. 게다가 평균은 Δt, 분산은 2(Δt)²이어서 작은 구간을 많이 더하면 <b>무작위성이 사라지고 정확히 t</b>가 됩니다.</p>
+        <math display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><msub><mi>W</mi><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mi>&#x027F6;</mi><mspace width="0.278em"></mspace><mi>t</mi><mo>&#x0002C;</mo><mspace width="2em"></mspace><mi>E</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><msub><mi>W</mi><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0003D;</mo><mi>t</mi><mo>&#x0002C;</mo><mspace width="2em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><msub><mi>W</mi><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0003D;</mo><mn>2</mn><mi>t</mi><mi>&#x00394;</mi><mi>t</mi><mo>&#x02192;</mo><mn>0</mn></mrow></math>
+        <div class="ctrl">
+          <div><label for="ch09-q">구간 수 n (10–100,000) <b id="ch09-q-out"></b></label><input type="range" id="ch09-q" min="1" max="5" step="0.25" value="2"></div>
+          <div style="align-self:end"><button type="button" id="ch09-q-new">새 경로</button></div>
+        </div>
+        <div class="kpi ch09-kpi-s" aria-live="polite">
+          <div><span>Σ(ΔW)² (t = 1)</span><b id="ch09-q-k1"></b></div>
+          <div><span>이론 표준편차 √(2/n)</span><b id="ch09-q-k2"></b></div>
+          <div><span>Σ|ΔW| (경로 길이)</span><b id="ch09-q-k3"></b></div>
+          <div><span>Σ(ΔW)³</span><b id="ch09-q-k4"></b></div>
+        </div>
+        <div class="fig" id="ch09-f-qv"><svg role="img" aria-label="(ΔW)제곱의 누적합과 직선 y = t"></svg></div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>누적 Σ(ΔW<sub>k</sub>)²</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>y = t</span><span><i style="border-color:var(--sub);opacity:.6"></i>W<sub>t</sub> 경로 (참고)</span></div>
+        <p class="hint">n을 키우면 파란 선이 주황 직선 y = t에 붙습니다. 반면 Σ|ΔW|(경로의 총 길이)는 약 √(2n/π)로 끝없이 커지고, Σ(ΔW)³은 0으로 갑니다. 그래서 Itô 보조정리에는 2차항까지만 남고 “(dW<sub>t</sub>)² = dt”로 바꿔 쓸 수 있습니다.</p>
+        <p>이 결과를 2변수 테일러 전개에 넣은 것이 Itô 보조정리입니다. Itô 과정 dX<sub>t</sub> = a(X<sub>t</sub>, t)dt + b(X<sub>t</sub>, t)dW<sub>t</sub>의 함수 f(X<sub>t</sub>, t)에 대해 (강의노트 식 (9.8)):</p>
+        <math display="block"><mrow><mi>d</mi><mi>f</mi><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>f</mi></mrow><mrow><mo>&#x02202;</mo><mi>X</mi></mrow></mfrac><mi>a</mi><mo>&#x0002B;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>f</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mfrac><mrow><msup><mo>&#x02202;</mo><mn>2</mn></msup><mi>f</mi></mrow><mrow><mo>&#x02202;</mo><msup><mi>X</mi><mn>2</mn></msup></mrow></mfrac><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>f</mi></mrow><mrow><mo>&#x02202;</mo><mi>X</mi></mrow></mfrac><mi>b</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math>
+        <div class="scroll"><table>
+          <tr><th>적용</th><th>원래 과정 (a, b)</th><th>f</th><th>∂f/∂X, ∂²f/∂X²</th><th>결과</th></tr>
+          <tr><td>강의노트 Example 9.1</td><td>ABM: a = ν, b = σ</td><td>e<sup>X</sup></td><td>e<sup>X</sup>, e<sup>X</sup></td><td>dS = (ν + σ²/2)S dt + σS dW</td></tr>
+          <tr><td>강의노트 Example 9.2</td><td>GBM: a = μS, b = σS</td><td>ln S</td><td>1/S, −1/S²</td><td>d ln S = (μ − σ²/2) dt + σ dW</td></tr>
+          <tr><td>9.6 예제 4</td><td>W: a = 0, b = 1</td><td>W²</td><td>2W, 2</td><td>d(W²) = dt + 2W dW</td></tr>
+        </table></div>
+        <p class="hint">강의노트의 주의사항: 좌변 df는 고쳐 쓰면 안 됩니다. 예를 들어 d ln X<sub>t</sub> = dX<sub>t</sub>/X<sub>t</sub>, d(X<sub>t</sub>²) = 2X<sub>t</sub>dX<sub>t</sub>는 보통 미적분 규칙이라 틀립니다. 위 표의 세 줄 모두 ½f″b² 항이 보통 미분과의 차이입니다.</p>
+      </section>
+
+      <section id="ch09-s5">
+        <h2>9.5 실제 데이터: S&amp;P 500에 GBM 맞추기</h2>
+        <p>GBM 모수는 실제 데이터에서 이렇게 추정합니다. 일별 로그수익률 r = ln(S<sub>t+Δt</sub>/S<sub>t</sub>)은 모형에서 N(νΔt, σ²Δt)이므로(Δt = 1/252), <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = (일별 평균) × 252, <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = (일별 표준편차) × √252입니다. 2014년 말까지의 데이터로 추정한 GBM이 2015년 S&amp;P 500을 얼마나 잘 설명했는지 확인해 봅니다.</p>
+        <div class="ctrl">
+          <div><label for="ch09-r-win">추정 기간 (모두 2014-12-31에 끝남)</label><select id="ch09-r-win"></select></div>
+          <div><span class="hint">표시할 모의 경로</span>
+            <div class="ch09-radio"><label><input type="checkbox" id="ch09-r-sim" checked> GBM 모의 경로 20개</label></div></div>
+          <div style="align-self:end"><button type="button" id="ch09-r-new">모의 경로 다시 생성</button></div>
+        </div>
+        <div class="kpi ch09-kpi-s" aria-live="polite">
+          <div><span><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> (연)</span><b id="ch09-r-nu"></b></div>
+          <div><span><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> (연)</span><b id="ch09-r-sg"></b></div>
+          <div><span><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BC;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> + <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>²/2</span><b id="ch09-r-mu"></b></div>
+          <div><span>2015년 말 90% 예측구간</span><b id="ch09-r-ci"></b></div>
+          <div><span>실제 2015년 말 / 분위수</span><b id="ch09-r-act"></b></div>
+          <div><span>2015년 중 90% 구간 밖 거래일</span><b id="ch09-r-out"></b></div>
+        </div>
+        <div class="fig ch09-tall" id="ch09-f-real"><svg role="img" aria-label="2015년 S&amp;P 500 실제 경로와 GBM 예측 구간"></svg></div>
+        <div class="leg"><span><i style="border-color:var(--cob);border-top-width:6px;opacity:.15"></i>GBM 5–95% 구간</span><span><i style="border-color:var(--cob);border-top-width:6px;opacity:.3"></i>25–75% 구간</span><span><i style="border-color:var(--grn);border-top-style:dashed"></i>중앙값 S₀e<sup><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>t</sup></span><span><i style="border-color:var(--org);border-top-style:dashed"></i>평균 S₀e<sup><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BC;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>t</sup></span><span><i style="border-color:var(--sub);opacity:.6"></i>GBM 모의 경로</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>실제 S&amp;P 500 (2015)</span></div>
+        <p class="hint">S₀ = 2058.90 (2014-12-31 종가). 실제 2015년은 2043.94로 거의 제자리였고, 모든 추정 기간에서 90% 구간 안에 들어갑니다. 다만 8월 하순 급락처럼 짧은 기간에 크게 움직이는 일은 GBM의 정규 증분이 잘 설명하지 못합니다. <a href="#ch06-s2">6장 6.2</a>에서 본 두꺼운 꼬리와 변동성 군집이 GBM의 한계입니다. 추정 기간에 따라 <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>가 5.3%–12.3%로 크게 달라지는 점도 보세요. 평균 수익률은 추정오차가 큽니다.</p>
+      </section>
+
+      <section id="ch09-s6">
+        <h2>9.6 계산 예제</h2>
+        <h3>예제 1. μ와 ν 바꿔 읽기 (강의노트 Example 9.3)</h3>
+        <p><b>문제.</b> S<sub>0</sub> = $40, σ = 20%인 GBM에서 (가) 연 기대수익률이 16%일 때, (나) 연 기대 로그수익률이 16%일 때 각각 SDE, E(ln S<sub>t</sub>), 1년 뒤 평균과 중앙값을 구하세요.</p>
+        <div class="ch09-btns"><button type="button" class="pri" id="ch09-nx1">다음 단계 보기</button><button type="button" id="ch09-rs1">처음부터</button></div>
+        <div class="step ch09-ex1"><h3>1단계 · (가) μ = 0.16이 주어진 경우</h3>
+          <p>dS<sub>t</sub>/S<sub>t</sub> = 0.16 dt + 0.2 dW<sub>t</sub>. ν = μ − σ²/2 = 0.16 − 0.02 = 0.14이므로 E(ln S<sub>t</sub>) = ln 40 + 0.14t = 3.6889 + 0.14t.</p>
+          <p>1년 뒤 평균 = 40e<sup>0.16</sup> = <b class="num">46.94</b>, 중앙값 = 40e<sup>0.14</sup> = <b class="num">46.01</b></p></div>
+        <div class="step ch09-ex1"><h3>2단계 · (나) ν = 0.16이 주어진 경우</h3>
+          <p>μ = ν + σ²/2 = 0.16 + 0.02 = 0.18이므로 dS<sub>t</sub>/S<sub>t</sub> = 0.18 dt + 0.2 dW<sub>t</sub>, E(ln S<sub>t</sub>) = ln 40 + 0.16t.</p>
+          <p>1년 뒤 평균 = 40e<sup>0.18</sup> = <b class="num">47.89</b>, 중앙값 = 40e<sup>0.16</sup> = <b class="num">46.94</b></p></div>
+        <div class="step ch09-ex1"><h3>3단계 · 해석</h3><p>같은 “16%”라도 무엇의 기대값인지에 따라 SDE의 드리프트가 2%p(= σ²/2) 달라집니다. (가)의 평균과 (나)의 중앙값이 46.94로 같은 것도 이 때문입니다. 9.3 그래프에서 σ = 20%로 두고 Approach I/II를 바꿔 확인해 보세요.</p></div>
+
+        <h3>예제 2. S&amp;P 500 10년 추정치로 2015년 예측 (실제 데이터)</h3>
+        <p><b>문제.</b> 2005–2014년 S&amp;P 500 일별 로그수익률로 추정하면 <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = 5.306%, <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = 20.456%입니다. S<sub>0</sub> = 2058.90(2014-12-31)일 때 1년 뒤의 <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BC;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>, E(ln S<sub>1</sub>), E(S<sub>1</sub>), 중앙값, 95% 구간, P(S<sub>1</sub> &lt; S<sub>0</sub>)를 구하고 실제값 2043.94와 비교하세요.</p>
+        <div class="ch09-btns"><button type="button" class="pri" id="ch09-nx2">다음 단계 보기</button><button type="button" id="ch09-rs2">처음부터</button></div>
+        <div class="step ch09-ex2"><h3>1단계 · 드리프트</h3><p><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BC;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> = 0.05306 + 0.20456²/2 = 0.05306 + 0.02092 = <b class="num">0.07398</b>. SDE: dS<sub>t</sub> = 0.07398 S<sub>t</sub>dt + 0.20456 S<sub>t</sub>dW<sub>t</sub></p></div>
+        <div class="step ch09-ex2"><h3>2단계 · 기대값</h3><p>E(ln S<sub>1</sub>) = ln 2058.90 + 0.05306 = 7.62993 + 0.05306 = <b class="num">7.68299</b></p>
+          <p>E(S<sub>1</sub>) = 2058.90 × e<sup>0.07398</sup> = <b class="num">2217.00</b>, 중앙값 = 2058.90 × e<sup>0.05306</sup> = <b class="num">2171.10</b></p></div>
+        <div class="step ch09-ex2"><h3>3단계 · 95% 구간과 하락 확률</h3><p>ln S<sub>1</sub> ∼ N(7.68299, 0.20456²)이므로 95% 구간 = 2058.90 × exp(0.05306 ± 1.96 × 0.20456) = [<b class="num">1453.98</b>, <b class="num">3241.91</b>]</p>
+          <p>P(S<sub>1</sub> &lt; S<sub>0</sub>) = Φ(−<math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>/<math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>) = Φ(−0.2594) = <b class="num">39.77%</b></p></div>
+        <div class="step ch09-ex2"><h3>4단계 · 실제와 비교</h3><p>실제 연간 로그수익률은 ln(2043.94/2058.90) = −0.729%였습니다. 표준화하면 (−0.00729 − 0.05306)/0.20456 = −0.295, 즉 예측분포의 <b class="num">38.4%</b> 분위수입니다. 지수가 떨어졌지만 모형이 약 40% 확률로 예상한 범위의 결과입니다. 9.5의 그래프에서 “2005–2014 (10년)”을 고르면 같은 숫자가 나옵니다.</p></div>
+
+        <h3>예제 3. GBM에서 ABM으로 (강의노트 Example 9.2의 “DIY” 풀이)</h3>
+        <p><b>문제.</b> dS<sub>t</sub> = μS<sub>t</sub>dt + σS<sub>t</sub>dW<sub>t</sub>일 때 X<sub>t</sub> = ln S<sub>t</sub>의 SDE를 Itô 보조정리로 구하세요.</p>
+        <div class="ch09-btns"><button type="button" class="pri" id="ch09-nx3">다음 단계 보기</button><button type="button" id="ch09-rs3">처음부터</button></div>
+        <div class="step ch09-ex3"><h3>1단계 · a, b와 f 정하기</h3><p>a(S, t) = μS, b(S, t) = σS, f(S, t) = ln S.</p></div>
+        <div class="step ch09-ex3"><h3>2단계 · 편미분</h3><p>∂f/∂S = 1/S, ∂²f/∂S² = −1/S², ∂f/∂t = 0.</p></div>
+        <div class="step ch09-ex3"><h3>3단계 · 식 (9.8)에 대입</h3>
+          <math display="block"><mrow><mi>d</mi><mi>ln</mi><mspace width="0.17em"></mspace><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>S</mi></mrow></mfrac><mi>&#x003BC;</mi><mi>S</mi><mo>&#x0002B;</mo><mn>0</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>S</mi></mrow></mfrac><mi>&#x003C3;</mi><mi>S</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003BC;</mi><mo>&#x02212;</mo><mfrac><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math>
+          <p>드리프트 μ − σ²/2 = ν, 확산계수 σ인 ABM입니다. 보통 미분(d ln S = dS/S)을 썼다면 μ dt + σ dW가 되어 −σ²/2가 빠졌을 것입니다.</p></div>
+
+        <h3>예제 4. W<sub>t</sub>²의 SDE와 기대값</h3>
+        <p><b>문제.</b> 강의노트 §9.1 끝의 예처럼 X<sub>t</sub>의 다른 함수, 여기서는 f = W<sub>t</sub>²의 SDE를 구하고 E(W<sub>t</sub>²)를 확인하세요.</p>
+        <div class="ch09-btns"><button type="button" class="pri" id="ch09-nx4">다음 단계 보기</button><button type="button" id="ch09-rs4">처음부터</button></div>
+        <div class="step ch09-ex4"><h3>1단계 · Itô 보조정리 적용</h3><p>W<sub>t</sub>는 a = 0, b = 1인 Itô 과정. f = W², ∂f/∂W = 2W, ∂²f/∂W² = 2, ∂f/∂t = 0이므로</p>
+          <math display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>W</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002B;</mo><mn>0</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x000B7;</mo><mn>2</mn><mo>&#x000B7;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mn>2</mn><msub><mi>W</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>d</mi><mi>t</mi><mo>&#x0002B;</mo><mn>2</mn><msub><mi>W</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub></mrow></math></div>
+        <div class="step ch09-ex4"><h3>2단계 · 기대값 확인</h3><p>dW<sub>t</sub> 항의 기대값은 0이므로 dE(W<sub>t</sub>²) = dt, 즉 E(W<sub>t</sub>²) = t. 이는 Var(W<sub>t</sub>) = t(강의노트 식 (8.5))와 정확히 일치합니다. 보통 미분 d(W²) = 2W dW를 썼다면 E(W<sub>t</sub>²) = 0이 되어 모순입니다. 이 dt 항이 9.4 그림의 직선 y = t입니다.</p></div>
       </section>
 
       <section id="ch09-quiz">
-        <h2>9.5 확인 퀴즈</h2>
-        <p class="todo">선택형 또는 입력형 문제, 즉시 채점, 정답 및 해설</p>
+        <h2>9.7 확인 퀴즈</h2>
+        <div id="ch09-quiz-box"></div>
       </section>
 
       <section id="ch09-ai">
-        <h2>9.6 AI 활용 및 검증</h2>
-        <p class="todo">실제 사용한 AI 도구, 활용 내용, 검증 방법, 수정 사항</p>
+        <h2>9.8 AI 활용 및 검증</h2>
+        <div class="note ai">이 장의 초안(설명, 수식 MathML, 시뮬레이션·그래프 JavaScript, 예제, 퀴즈)은 <b>Claude(Anthropic)</b>로 만들었습니다. 아래 검증은 실제로 수행한 것만 적었습니다. “팀원 확인”이 비어 있는 줄은 담당 팀원이 직접 확인한 뒤 채웁니다.</div>
+        <div class="scroll"><table>
+          <tr><th>항목</th><th>AI가 한 일</th><th>검증 방법</th><th>결과 / 수정</th></tr>
+          <tr><td>수식·기호</td><td>강의노트 9번 식 (8.1)–(9.19)를 MathML로 변환</td><td>강의노트 p.1–16과 대조</td><td>일치. 강의노트 §9.3 첫 문장의 “ν for the drift of the actual price”는 문맥상 μ의 오타로 보이며, 이 장은 강의노트 식 (9.17)–(9.19)에 따라 가격 드리프트를 μ로 표기함 (교수님 확인 필요)</td></tr>
+          <tr><td>정확한 이항분포 (9.1)</td><td>C(n,k)/2ⁿ를 로그감마로 계산하는 JS 코드</td><td>Python(scipy.stats.binom)과 n = 1024에서 비교, mgf 값 비교</td><td>일치. mgf (s = 1): n = 8에서 1.63218, n = 1024에서 1.64859 (극한 1.64872)</td></tr>
+          <tr><td>시뮬레이션 (9.2–9.4)</td><td>난수(mulberry32 + Box–Muller), ABM·GBM 재귀식 (8.12), (9.6)</td><td>시뮬레이션 평균·중앙값·공분산이 이론값과 맞는지 브라우저에서 확인</td><td>기본 설정에서 E(S<sub>T</sub>), 중앙값, E(ln S<sub>T</sub>), Cov(W<sub>s</sub>, W<sub>t</sub>)가 표본오차 범위 안에서 이론값과 일치</td></tr>
+          <tr><td>실제 데이터 (9.5)</td><td>qrmdata S&amp;P 500에서 추정 기간별 <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>, <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>와 2015년 일별 종가 추출</td><td>Python(pandas)으로 재계산</td><td><math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003BD;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>: 7.422% / 7.507% / 5.306% / 12.284%, <math display="inline"><mrow><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math>: 15.435% / 19.362% / 20.456% / 16.028% (65·20·10·5년). 2015년 252거래일, 2014년 말 2058.90, 2015년 말 2043.94</td></tr>
+          <tr><td>예제 1–4</td><td>문제와 풀이 초안</td><td>Python으로 수치 재계산, 강의노트 Example 9.2–9.3과 대조</td><td>일치 (46.94, 46.01, 47.89 / 2217.00, 2171.10, [1453.98, 3241.91], 39.77%, 38.4%)</td></tr>
+          <tr><td>브라우저 동작</td><td>-</td><td>헤드리스 Chrome으로 콘솔 오류, 슬라이더 최소·최대값 확인</td><td>오류·NaN 없음. 팀원 확인: (직접 조작 후 기록)</td></tr>
+          <tr><td>퀴즈 정답</td><td>문항과 해설 작성</td><td>강의노트 해당 쪽과 대조</td><td>팀원 확인: (기록)</td></tr>
+        </table></div>
       </section>
 
       <section id="ch09-ref">
-        <h2>9.7 참고자료</h2>
-        <p class="todo">강의노트 페이지 및 외부 자료 출처</p>
+        <h2>9.9 참고자료</h2>
+        <ul>
+          <li>강의노트 9번 <i>Brownian motion</i> (GBM_v3b): §8.1–8.2 이항 설정과 ABM(p.1–3), §8.3 성질 1–4(p.4–6), §9.1 GBM과 4단계 유도(p.7–9), §9.2 Itô 보조정리와 Example 9.1–9.2(p.10–12), §9.3–9.4 μ와 ν, Example 9.3(p.12–16)</li>
+          <li>강의노트 6번 <i>Properties of financial data</i>: 로그정규 모형과 ν, μ (이 교재 <a href="#ch06">6장</a>)</li>
+          <li>M. Hofert, K. Hornik, A. J. McNeil, R 패키지 <code>qrmdata</code> (CRAN): S&amp;P 500(^GSPC) 일별 종가, 원자료 Yahoo Finance(2016-01-03 수집)</li>
+          <li>관련 장: <a href="#ch08">8장 BOPM</a>(이항모형의 연속시간 극한과 BSM 공식)</li>
+        </ul>
       </section>
     </article>
     <!-- CHAPTER_CONTENT_END -->
@@ -67,10 +285,299 @@
       'use strict';
       var ui = window.Textbook.ui;
       var $ = function (name) { return root.querySelector('#ch09-' + name); };
-      // 이 장의 인터랙티브 기능을 여기에 작성합니다. (예시: templates/chapter_template.html, chapters/ch04.html)
+      var DATA = {"est":[{"label":"1950–2014 (65년)","nu":0.07422,"sigma":0.15435,"n":16354},{"label":"1995–2014 (20년)","nu":0.07507,"sigma":0.19362,"n":5036},{"label":"2005–2014 (10년)","nu":0.05306,"sigma":0.20456,"n":2517},{"label":"2010–2014 (5년)","nu":0.12284,"sigma":0.16028,"n":1258}],"S0":2058.9,"S0date":"2014-12-31","path":[2058.2,2020.58,2002.61,2025.9,2062.14,2044.81,2028.26,2023.03,2011.27,1992.67,2019.42,2022.55,2032.12,2063.15,2051.82,2057.09,2029.55,2002.16,2021.25,1994.99,2020.85,2050.03,2041.51,2062.52,2055.47,2046.74,2068.59,2068.53,2088.48,2096.99,2100.34,2099.68,2097.45,2110.3,2109.66,2115.48,2113.86,2110.74,2104.5,2117.39,2107.78,2098.53,2101.04,2071.26,2079.43,2044.16,2040.24,2065.95,2053.4,2081.19,2074.28,2099.5,2089.27,2108.1,2104.42,2091.5,2061.05,2056.15,2061.02,2086.24,2067.89,2059.69,2066.96,2080.62,2076.33,2081.9,2091.18,2102.06,2092.43,2095.84,2106.63,2104.99,2081.18,2100.4,2097.29,2107.96,2112.93,2117.69,2108.92,2114.76,2106.85,2085.51,2108.29,2114.49,2089.46,2080.15,2088.0,2116.1,2105.33,2099.12,2098.48,2121.1,2122.73,2129.2,2127.83,2125.85,2130.82,2126.06,2104.2,2123.48,2120.79,2107.39,2111.73,2109.6,2114.07,2095.84,2092.83,2079.28,2080.15,2105.2,2108.86,2094.11,2084.43,2096.29,2100.44,2121.24,2109.99,2122.85,2124.2,2108.58,2102.31,2101.49,2057.64,2063.11,2077.42,2076.78,2068.76,2081.34,2046.68,2051.31,2076.62,2099.6,2108.95,2107.4,2124.29,2126.64,2128.28,2119.21,2114.15,2102.15,2079.65,2067.64,2093.25,2108.57,2108.63,2103.84,2098.04,2093.32,2099.84,2083.56,2077.57,2104.18,2084.07,2086.05,2083.39,2091.54,2102.44,2096.92,2079.61,2035.73,1970.89,1893.21,1867.61,1940.51,1987.66,1988.87,1972.18,1913.85,1948.86,1951.13,1921.22,1969.41,1942.04,1952.29,1961.05,1953.03,1978.09,1995.31,1990.2,1958.03,1966.97,1942.74,1938.76,1932.24,1931.34,1881.77,1884.09,1920.03,1923.82,1951.36,1987.05,1979.92,1995.83,2013.43,2014.89,2017.46,2003.69,1994.24,2023.86,2033.11,2033.66,2030.77,2018.94,2052.51,2075.15,2071.18,2065.89,2090.35,2089.41,2079.36,2104.05,2109.79,2102.31,2099.93,2099.2,2078.58,2081.72,2075.0,2045.97,2023.04,2053.19,2050.44,2083.58,2081.24,2089.17,2086.59,2089.14,2088.87,2090.11,2080.41,2102.63,2079.51,2049.62,2091.69,2077.07,2063.59,2047.62,2052.23,2012.37,2021.94,2043.41,2073.07,2041.89,2005.55,2021.15,2038.97,2064.29,2060.99,2056.5,2078.36,2063.36,2043.94],"pathdates":["2015-01-02","2015-12-31"],"pathmonths":[0,20,39,61,82,102,124,146,167,188,210,230]};
+
+      /* ---------- 도우미 ---------- */
+      function svgOf(id) { var s = $(id).querySelector('svg'); return { s: s, W: s.clientWidth, H: s.clientHeight }; }
+      function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="11" text-anchor="' + (a || 'middle') + '" style="fill:var(--sub)"' + (extra || '') + '>' + t + '</text>'; }
+      function ticks(lo, hi, n) {
+        var span = hi - lo; if (!(span > 0)) return [lo];
+        var step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+        if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+        var out = [], v = Math.ceil(lo / step) * step;
+        for (; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+        return out;
+      }
+      function dec(tk) { var st = tk.length > 1 ? Math.abs(tk[1] - tk[0]) : 1; return st >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(st) - 1e-9)); }
+      function gridY(s, g, L, R, Y, tk, fmt) { tk.forEach(function (v) { s.push('<line x1="' + L + '" x2="' + (g.W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" style="stroke:var(--line)"/>' + T(L - 6, Y(v) + 4, fmt(v), 'end')); }); }
+      function poly(pts, col, w, extra) { return '<polyline fill="none" style="stroke:var(' + col + ')" stroke-width="' + (w || 2) + '" stroke-linejoin="round"' + (extra || '') + ' points="' + pts.join(' ') + '"/>'; }
+      function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      function gaussGen(u) { var spare = null; return function () { if (spare !== null) { var s = spare; spare = null; return s; } var a = u() || 1e-12, b = u(), r = Math.sqrt(-2 * Math.log(a)); spare = r * Math.sin(2 * Math.PI * b); return r * Math.cos(2 * Math.PI * b); }; }
+      function normPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+      function normCdf(x) { var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2); var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x >= 0 ? 1 - p : p; }
+      function lgamma(z) { var c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z); z -= 1; var x = 0.99999999999980993; for (var i = 0; i < 8; i++) x += c[i] / (z + i + 1); var t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); }
+      function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+      function pct(v, d) { return ui.fmt(v * 100, d == null ? 2 : d) + '%'; }
+      var seeds = { rw: 11, abm: 21, cv: 31, zoom: 41, gbm: 51, qv: 61, real: 71 };
+
+      /* ---------- 9.1 랜덤워크 ---------- */
+      function updRW() {
+        var n = Math.pow(2, +$('n').value), np = +$('np').value, dt = 1 / n;
+        $('n-out').textContent = 'n = ' + n; $('np-out').textContent = np + '개';
+        $('k-dt').textContent = n >= 64 ? dt.toExponential(2).replace('e-', '×10⁻').replace('×10⁻3', '×10⁻³').replace('×10⁻2', '×10⁻²') : ui.fmt(dt, 4);
+        $('k-step').textContent = ui.fmt(Math.sqrt(dt), 4);
+        $('k-var').textContent = ui.fmt(n * dt, 2);
+        $('k-mgf').textContent = ui.fmt(Math.exp(n * Math.log((Math.exp(Math.sqrt(dt)) + Math.exp(-Math.sqrt(dt))) / 2)), 5);
+        var g = svgOf('f-rw');
+        if (g.W && g.H) {
+          var L = 36, R = 10, Tp = 10, B = 26, pw = g.W - L - R, ph = g.H - Tp - B, lim = 3;
+          var X = function (t) { return L + t * pw; }, Y = function (v) { return Tp + (lim - v) / (2 * lim) * ph; };
+          var s = [];
+          gridY(s, g, L, R, Y, [-3, -2, -1, 0, 1, 2, 3], function (v) { return ui.fmt(v, 0); });
+          [0, 0.25, 0.5, 0.75, 1].forEach(function (t) { s.push(T(X(t), g.H - B + 15, ui.fmt(t, 2))); });
+          var u = rng(seeds.rw * 977 + n);
+          for (var p = 0; p < np; p++) {
+            var w = 0, pts = [X(0).toFixed(1) + ',' + Y(0).toFixed(1)], sq = Math.sqrt(dt);
+            for (var k = 1; k <= n; k++) { w += u() < 0.5 ? sq : -sq; pts.push(X(k * dt).toFixed(1) + ',' + Y(Math.max(-lim, Math.min(lim, w))).toFixed(1)); }
+            s.push(poly(pts, '--cob', 1.3, ' opacity="0.65"'));
+          }
+          s.push(T(g.W - R, g.H - 3, 't', 'end'));
+          g.s.innerHTML = s.join('');
+        }
+        var h = svgOf('f-pmf');
+        if (h.W && h.H) {
+          var L2 = 40, R2 = 10, Tp2 = 10, B2 = 26, pw2 = h.W - L2 - R2, ph2 = h.H - Tp2 - B2, xl = -3.5, xh = 3.5;
+          var bw = 2 / Math.sqrt(n), lc = lgamma(n + 1) - n * Math.LN2, bars = [], ymax = 0.45;
+          for (var k2 = 0; k2 <= n; k2++) {
+            var xv = (2 * k2 - n) / Math.sqrt(n), pr = Math.exp(lc - lgamma(k2 + 1) - lgamma(n - k2 + 1));
+            if (xv < xl - bw || xv > xh + bw) continue;
+            bars.push([xv, pr / bw]); ymax = Math.max(ymax, pr / bw * 1.05);
+          }
+          var X2 = function (v) { return L2 + (v - xl) / (xh - xl) * pw2; }, Y2 = function (v) { return Tp2 + (ymax - v) / ymax * ph2; };
+          var s2 = [];
+          gridY(s2, h, L2, R2, Y2, ticks(0, ymax, 4), function (v) { return ui.fmt(v, 1); });
+          [-3, -2, -1, 0, 1, 2, 3].forEach(function (v) { s2.push(T(X2(v), h.H - B2 + 15, ui.fmt(v, 0))); });
+          bars.forEach(function (b) { var x0 = Math.max(L2, X2(b[0] - bw / 2)), x1 = Math.min(h.W - R2, X2(b[0] + bw / 2)); if (x1 > x0) s2.push('<rect x="' + x0 + '" y="' + Y2(b[1]) + '" width="' + Math.max(0.5, x1 - x0 - (n < 128 ? 1 : 0)) + '" height="' + (Y2(0) - Y2(b[1])) + '" style="fill:var(--cob)" opacity="0.45"/>'); });
+          var pts2 = [];
+          for (var i = 0; i <= 200; i++) { var z = xl + (xh - xl) * i / 200; pts2.push(X2(z).toFixed(1) + ',' + Y2(normPdf(z)).toFixed(1)); }
+          s2.push(poly(pts2, '--org', 2));
+          s2.push(T(h.W - R2, h.H - 3, 'W₁ 값', 'end'));
+          h.s.innerHTML = s2.join('');
+        }
+      }
+
+      /* ---------- 9.2 ABM ---------- */
+      function updABM() {
+        var x0 = +$('a-x0').value, nu = +$('a-nu').value, sg = +$('a-sg').value, TT = +$('a-T').value;
+        $('a-x0-out').textContent = x0; $('a-nu-out').textContent = ui.signed(nu, 0); $('a-sg-out').textContent = sg; $('a-T-out').textContent = TT + '년';
+        var mT = x0 + nu * TT, sT = sg * Math.sqrt(TT);
+        $('a-k1').textContent = ui.fmt(mT, 1); $('a-k2').textContent = ui.fmt(sT, 1); $('a-k3').textContent = pct(normCdf(-mT / sT), 1);
+        var N = 400, h = TT / N, u = rng(seeds.abm * 131 + 7), gs = gaussGen(u), paths = [], neg = 0;
+        for (var p = 0; p < 500; p++) {
+          var x = x0, keep = p < 30, arr = keep ? [x] : null;
+          for (var k = 1; k <= N; k++) { x += nu * h + sg * Math.sqrt(h) * gs(); if (keep) arr.push(x); }
+          if (x < 0) neg++;
+          if (keep) paths.push(arr);
+        }
+        $('a-k4').textContent = pct(neg / 500, 1);
+        var g = svgOf('f-abm'); if (!g.W || !g.H) return;
+        var lo = Math.min(0, x0 + Math.min(0, nu * TT) - 2.6 * sT), hi = Math.max(x0 + Math.max(0, nu * TT) + 2.6 * sT, 1);
+        var L = 46, R = 12, Tp = 12, B = 28, pw = g.W - L - R, ph = g.H - Tp - B;
+        var X = function (t) { return L + t / TT * pw; }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * ph; };
+        var s = ['<defs><clipPath id="ch09-clip-abm"><rect x="' + L + '" y="' + Tp + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>'], tk = ticks(lo, hi, 5), d = dec(tk);
+        gridY(s, g, L, R, Y, tk, function (v) { return ui.fmt(v, d); });
+        ticks(0, TT, Math.min(10, TT)).forEach(function (t) { s.push(T(X(t), g.H - B + 15, ui.fmt(t, 0))); });
+        s.push('<g clip-path="url(#ch09-clip-abm)">');
+        paths.forEach(function (arr) { s.push(poly(arr.map(function (v, k) { return X(k * h).toFixed(1) + ',' + Y(v).toFixed(1); }), '--cob', 1, ' opacity="0.45"')); });
+        s.push('</g>');
+        var mean = [], up = [], dn = [];
+        for (var i = 0; i <= 100; i++) { var t = TT * i / 100; mean.push(X(t).toFixed(1) + ',' + Y(x0 + nu * t).toFixed(1)); up.push(X(t).toFixed(1) + ',' + Y(x0 + nu * t + 1.96 * sg * Math.sqrt(t)).toFixed(1)); dn.push(X(t).toFixed(1) + ',' + Y(x0 + nu * t - 1.96 * sg * Math.sqrt(t)).toFixed(1)); }
+        s.push(poly(mean, '--org', 2.5) + poly(up, '--org', 1.8, ' stroke-dasharray="6 4"') + poly(dn, '--org', 1.8, ' stroke-dasharray="6 4"'));
+        s.push('<line x1="' + L + '" x2="' + (g.W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" style="stroke:var(--ink)" stroke-width="1.2"/>');
+        s.push(T(g.W - R, g.H - 3, 't (년)', 'end'));
+        g.s.innerHTML = s.join('');
+      }
+      function updCov() {
+        var s = +$('cv-s').value / 100, t = +$('cv-t').value / 100;
+        $('cv-s-out').textContent = ui.fmt(s, 2); $('cv-t-out').textContent = ui.fmt(t, 2);
+        var M = 4000, n = 100, dt = 0.01, sq = Math.sqrt(dt), is = Math.round(s / dt), it = Math.round(t / dt), u = rng(seeds.cv * 7 + 3);
+        var a = [], b = [];
+        for (var m = 0; m < M; m++) { var w = 0, ws = 0, wt = 0; for (var k = 1; k <= n; k++) { w += u() < 0.5 ? sq : -sq; if (k === is) ws = w; if (k === it) wt = w; } a.push(ws); b.push(wt); }
+        var ma = 0, mb = 0, i; for (i = 0; i < M; i++) { ma += a[i]; mb += b[i]; } ma /= M; mb /= M;
+        var c = 0; for (i = 0; i < M; i++) c += (a[i] - ma) * (b[i] - mb); c /= (M - 1);
+        var lo = Math.min(is, it), hi2 = Math.max(is, it), early = lo === is ? a : b, late = lo === is ? b : a;
+        var inc = late.map(function (v, k) { return v - early[k]; }), mi = 0, me = 0; for (i = 0; i < M; i++) { mi += inc[i]; me += early[i]; } mi /= M; me /= M;
+        var sxy = 0, sxx = 0, syy = 0; for (i = 0; i < M; i++) { var dx = inc[i] - mi, dy = early[i] - me; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+        $('cv-k1').textContent = ui.fmt(c, 3); $('cv-k2').textContent = ui.fmt(Math.min(s, t), 3);
+        $('cv-k3').textContent = hi2 === lo ? '– (s = t)' : ui.fmt(sxy / Math.sqrt(sxx * syy), 3);
+      }
+      var ZP = null;
+      function zoomPath() {
+        var N = 65536, u = rng(seeds.zoom * 13 + 5), gs = gaussGen(u), w = new Float64Array(N + 1), sq = Math.sqrt(1 / N);
+        for (var k = 1; k <= N; k++) w[k] = w[k - 1] + sq * gs();
+        ZP = w;
+      }
+      function updZoom() {
+        if (!ZP) zoomPath();
+        var z = Math.pow(2, +$('z').value), N = ZP.length - 1, half = 0.5 / z, a = 0.5 - half, b = 0.5 + half;
+        $('z-out').textContent = z + '배';
+        [['f-zoom', function (t) { return ZP[Math.round(t * N)]; }, true], ['f-smooth', function (t) { return Math.sin(2 * Math.PI * t); }, false]].forEach(function (cfg) {
+          var g = svgOf(cfg[0]); if (!g.W || !g.H) return;
+          var f = cfg[1], L = 46, R = 10, Tp = 10, B = 26, pw = g.W - L - R, ph = g.H - Tp - B, M = Math.min(1200, Math.round(pw * 2)), xs = [], ys = [];
+          var i0 = Math.round(a * N), i1 = Math.round(b * N);
+          if (cfg[2] && i1 - i0 <= M) { for (var i = i0; i <= i1; i++) { xs.push(i / N); ys.push(ZP[i]); } }
+          else for (var j = 0; j <= M; j++) { var t = a + (b - a) * j / M; xs.push(t); ys.push(f(t)); }
+          var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), pad = (hi - lo) * 0.08 || 0.01; lo -= pad; hi += pad;
+          var X = function (t) { return L + (t - a) / (b - a) * pw; }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * ph; };
+          var s = [], tk = ticks(lo, hi, 4), d = dec(tk);
+          gridY(s, g, L, R, Y, tk, function (v) { return ui.fmt(v, d); });
+          var tx = ticks(a, b, 4), dx = dec(tx);
+          tx.forEach(function (t) { s.push(T(X(t), g.H - B + 15, ui.fmt(t, Math.max(dx, 1)))); });
+          s.push(poly(xs.map(function (t, k) { return X(t).toFixed(1) + ',' + Y(ys[k]).toFixed(1); }), cfg[2] ? '--cob' : '--grn', 1.4));
+          s.push(T(g.W - R - 4, Tp + 12, '구간 [' + ui.fmt(a, 4) + ', ' + ui.fmt(b, 4) + ']', 'end'));
+          g.s.innerHTML = s.join('');
+        });
+      }
+
+      /* ---------- 9.3 GBM ---------- */
+      function updGBM() {
+        var ap = $('ap2').checked ? 2 : 1, dr = +$('g-dr').value / 100, sg = +$('g-sg').value / 100, TT = +$('g-T').value, S0 = 100;
+        var nu = ap === 1 ? dr : dr - sg * sg / 2, mu = nu + sg * sg / 2;
+        $('g-dr-lab').firstChild.nodeValue = (ap === 1 ? 'ν: 로그 드리프트' : 'μ: 가격 드리프트') + ' (−20~30%, 연) ';
+        $('g-dr-out').textContent = pct(dr, 0); $('g-sg-out').textContent = pct(sg, 0); $('g-T-out').textContent = TT + '년';
+        var N = 250, h = TT / N, M = 1000, u = rng(seeds.gbm * 101 + 9), gs = gaussGen(u), sq = Math.sqrt(h);
+        var sum = new Float64Array(N + 1), show = [], all = [], logs = 0, below = 0;
+        var snap = []; for (var c = 0; c <= 25; c++) snap.push([]);
+        for (var p = 0; p < M; p++) {
+          var S = S0, keep = p < 25, arr = keep ? [S] : null;
+          sum[0] += S; snap[0].push(S);
+          for (var k = 1; k <= N; k++) {
+            S = S * Math.exp(nu * h + sg * sq * gs());
+            sum[k] += S; if (keep) arr.push(S);
+            if (k % 10 === 0) snap[k / 10].push(S);
+          }
+          all.push(S); logs += Math.log(S); if (S < S0) below++;
+          if (keep) show.push(arr);
+        }
+        var mT = S0 * Math.exp(mu * TT), mdT = S0 * Math.exp(nu * TT);
+        $('g-nu').textContent = pct(nu, 2); $('g-mu').textContent = pct(mu, 2);
+        $('g-m').textContent = ui.fmt(mT, 1) + ' / ' + ui.fmt(sum[N] / M, 1);
+        $('g-md').textContent = ui.fmt(mdT, 1) + ' / ' + ui.fmt(median(all), 1);
+        $('g-l').textContent = ui.fmt(Math.log(S0) + nu * TT, 3) + ' / ' + ui.fmt(logs / M, 3);
+        $('g-dn').textContent = pct(below / M, 1) + ' (이론 ' + pct(normCdf(-nu * Math.sqrt(TT) / sg), 1) + ')';
+        var g = svgOf('f-gbm'); if (!g.W || !g.H) return;
+        var hi = Math.max(mT, S0 * Math.exp(nu * TT + 1.96 * sg * Math.sqrt(TT)), S0 * 1.2) * 1.05, lo = 0;
+        var L = 50, R = 12, Tp = 12, B = 28, pw = g.W - L - R, ph = g.H - Tp - B;
+        var X = function (t) { return L + t / TT * pw; }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * ph; };
+        var s = ['<defs><clipPath id="ch09-clip-gbm"><rect x="' + L + '" y="' + Tp + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>'], tk = ticks(lo, hi, 5);
+        gridY(s, g, L, R, Y, tk, function (v) { return ui.fmt(v, 0); });
+        ticks(0, TT, Math.min(10, TT)).forEach(function (t) { s.push(T(X(t), g.H - B + 15, ui.fmt(t, 0))); });
+        s.push('<g clip-path="url(#ch09-clip-gbm)">');
+        show.forEach(function (arr) { s.push(poly(arr.map(function (v, k) { return X(k * h).toFixed(1) + ',' + Y(v).toFixed(1); }), '--sub', 1, ' opacity="0.45"')); });
+        s.push('</g>');
+        var mth = [], mdth = [];
+        for (var i = 0; i <= 100; i++) { var t = TT * i / 100; mth.push(X(t).toFixed(1) + ',' + Y(S0 * Math.exp(mu * t)).toFixed(1)); mdth.push(X(t).toFixed(1) + ',' + Y(S0 * Math.exp(nu * t)).toFixed(1)); }
+        s.push(poly(mth, '--org', 2.5) + poly(mdth, '--grn', 2.5, ' stroke-dasharray="7 5"'));
+        for (var j = 0; j <= 25; j++) {
+          var tt = j * 10 * h, sm = sum[j * 10] / M, smd = median(snap[j]);
+          s.push('<circle cx="' + X(tt).toFixed(1) + '" cy="' + Y(sm).toFixed(1) + '" r="3.5" style="fill:var(--org);stroke:var(--bg)" stroke-width="1"/>');
+          s.push('<circle cx="' + X(tt).toFixed(1) + '" cy="' + Y(smd).toFixed(1) + '" r="3.5" style="fill:var(--grn);stroke:var(--bg)" stroke-width="1"/>');
+        }
+        s.push(T(g.W - R, g.H - 3, 't (년), S₀ = 100', 'end'));
+        g.s.innerHTML = s.join('');
+      }
+
+      /* ---------- 9.4 2차 변동 ---------- */
+      function updQV() {
+        var n = Math.round(Math.pow(10, +$('q').value)), dt = 1 / n, u = rng(seeds.qv * 17 + 1), gs = gaussGen(u), sq = Math.sqrt(dt);
+        $('q-out').textContent = 'n = ' + n.toLocaleString('en-US');
+        var qv = 0, ab = 0, cu = 0, w = 0, stride = Math.max(1, Math.floor(n / 800)), pq = [[0, 0]], pw0 = [[0, 0]];
+        for (var k = 1; k <= n; k++) { var d = sq * gs(); qv += d * d; ab += Math.abs(d); cu += d * d * d; w += d; if (k % stride === 0 || k === n) { pq.push([k * dt, qv]); pw0.push([k * dt, w]); } }
+        $('q-k1').textContent = ui.fmt(qv, 4); $('q-k2').textContent = ui.fmt(Math.sqrt(2 / n), 4); $('q-k3').textContent = ui.fmt(ab, 1); $('q-k4').textContent = ui.fmt(cu, 4);
+        var g = svgOf('f-qv'); if (!g.W || !g.H) return;
+        var wmin = Math.min.apply(null, pw0.map(function (p) { return p[1]; })), wmax = Math.max.apply(null, pw0.map(function (p) { return p[1]; }));
+        var lo = Math.min(0, wmin) - 0.05, hi = Math.max(1.3, qv * 1.05, wmax + 0.05);
+        var L = 46, R = 12, Tp = 12, B = 28, pw = g.W - L - R, ph = g.H - Tp - B;
+        var X = function (t) { return L + t * pw; }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * ph; };
+        var s = [], tk = ticks(lo, hi, 5);
+        gridY(s, g, L, R, Y, tk, function (v) { return ui.fmt(v, dec(tk)); });
+        [0, 0.25, 0.5, 0.75, 1].forEach(function (t) { s.push(T(X(t), g.H - B + 15, ui.fmt(t, 2))); });
+        s.push(poly(pw0.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }), '--sub', 1, ' opacity="0.55"'));
+        s.push('<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '" style="stroke:var(--org)" stroke-width="2" stroke-dasharray="7 5"/>');
+        s.push(poly(pq.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }), '--cob', 2.2));
+        s.push(T(g.W - R, g.H - 3, 't', 'end'));
+        g.s.innerHTML = s.join('');
+      }
+
+      /* ---------- 9.5 실제 데이터 ---------- */
+      var R9 = DATA;
+      $('r-win').innerHTML = R9.est.map(function (e, k) { return '<option value="' + k + '"' + (k === 2 ? ' selected' : '') + '>' + ui.esc(e.label) + '</option>'; }).join('');
+      function updReal() {
+        var e = R9.est[+$('r-win').value], nu = e.nu, sg = e.sigma, mu = nu + sg * sg / 2, S0 = R9.S0, path = R9.path, N = path.length, dt = 1 / 252;
+        var z95 = 1.6448536, z75 = 0.6744898;
+        var Tn = N * dt, lo90 = S0 * Math.exp(nu * Tn - z95 * sg * Math.sqrt(Tn)), hi90 = S0 * Math.exp(nu * Tn + z95 * sg * Math.sqrt(Tn));
+        var act = path[N - 1], zA = (Math.log(act / S0) - nu * Tn) / (sg * Math.sqrt(Tn));
+        var outside = 0;
+        path.forEach(function (v, k) { var t = (k + 1) * dt, zz = (Math.log(v / S0) - nu * t) / (sg * Math.sqrt(t)); if (Math.abs(zz) > z95) outside++; });
+        $('r-nu').textContent = pct(nu, 3); $('r-sg').textContent = pct(sg, 3); $('r-mu').textContent = pct(mu, 3);
+        $('r-ci').textContent = ui.fmt(lo90, 0) + ' – ' + ui.fmt(hi90, 0);
+        $('r-act').textContent = ui.fmt(act, 2) + ' / ' + pct(normCdf(zA), 1);
+        $('r-out').textContent = outside + ' / ' + N + '일';
+        var g = svgOf('f-real'); if (!g.W || !g.H) return;
+        var L = 54, R = 12, Tp = 12, B = 30, pw = g.W - L - R, ph = g.H - Tp - B;
+        var sims = [];
+        if ($('r-sim').checked) {
+          var u = rng(seeds.real * 53 + 11), gs = gaussGen(u);
+          for (var p = 0; p < 20; p++) { var S = S0, arr = [S0]; for (var k = 0; k < N; k++) { S *= Math.exp(nu * dt + sg * Math.sqrt(dt) * gs()); arr.push(S); } sims.push(arr); }
+        }
+        var vmax = S0 * Math.exp(nu * Tn + 2.326 * sg * Math.sqrt(Tn)), vmin = S0 * Math.exp(nu * Tn - 2.326 * sg * Math.sqrt(Tn));
+        path.forEach(function (v) { if (v > vmax) vmax = v; if (v < vmin) vmin = v; });
+        var hi = vmax * 1.02, lo = vmin * 0.98;
+        var X = function (k) { return L + k / N * pw; }, Y = function (v) { return Tp + (hi - v) / (hi - lo) * ph; };
+        var s = ['<defs><clipPath id="ch09-clip-real"><rect x="' + L + '" y="' + Tp + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>'];
+        gridY(s, g, L, R, Y, ticks(lo, hi, 5), function (v) { return ui.fmt(v, 0); });
+        var mon = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+        R9.pathmonths.forEach(function (idx, m) { var x = X(idx + 1); s.push('<line x1="' + x + '" x2="' + x + '" y1="' + Tp + '" y2="' + (Tp + ph) + '" style="stroke:var(--line)"/>'); if (g.W > 560 || m % 2 === 0) s.push(T(x + 2, g.H - B + 15, mon[m], 'start')); });
+        function band(zz, op) {
+          var up = [], dn = [];
+          for (var k = 0; k <= N; k++) { var t = k * dt; up.push(X(k).toFixed(1) + ',' + Y(S0 * Math.exp(nu * t + zz * sg * Math.sqrt(t))).toFixed(1)); dn.push(X(k).toFixed(1) + ',' + Y(S0 * Math.exp(nu * t - zz * sg * Math.sqrt(t))).toFixed(1)); }
+          return '<polygon points="' + up.concat(dn.reverse()).join(' ') + '" style="fill:var(--cob)" opacity="' + op + '"/>';
+        }
+        s.push(band(z95, 0.12) + band(z75, 0.16));
+        s.push('<g clip-path="url(#ch09-clip-real)">');
+        sims.forEach(function (a) { s.push(poly(a.map(function (v, k) { return X(k).toFixed(1) + ',' + Y(v).toFixed(1); }), '--sub', 1, ' opacity="0.45"')); });
+        s.push('</g>');
+        var md = [], mn = [];
+        for (var k2 = 0; k2 <= N; k2 += 2) { md.push(X(k2).toFixed(1) + ',' + Y(S0 * Math.exp(nu * k2 * dt)).toFixed(1)); mn.push(X(k2).toFixed(1) + ',' + Y(S0 * Math.exp(mu * k2 * dt)).toFixed(1)); }
+        s.push(poly(md, '--grn', 2, ' stroke-dasharray="7 5"') + poly(mn, '--org', 2, ' stroke-dasharray="3 4"'));
+        var ap2 = [X(0).toFixed(1) + ',' + Y(S0).toFixed(1)].concat(path.map(function (v, k) { return X(k + 1).toFixed(1) + ',' + Y(v).toFixed(1); }));
+        s.push(poly(ap2, '--ink', 2.4));
+        s.push('<circle cx="' + X(N) + '" cy="' + Y(act) + '" r="4.5" style="fill:var(--ink)"/>' + T(X(N) - 8, Y(act) - 10, '실제 ' + ui.fmt(act, 0), 'end', ' font-weight="600" style="fill:var(--ink)"'));
+        s.push(T(L - 6, 10, '지수', 'end'));
+        g.s.innerHTML = s.join('');
+      }
+
+      /* ---------- 퀴즈 ---------- */
+      var QZ = [
+        { q: '9.1의 랜덤워크에서 한 걸음 높이를 √Δt 대신 Δt로 하면, Δt → 0일 때 W<sub>1</sub><sup>Δ</sup>의 분산은?', o: ['1로 유지된다', 'nΔt² = Δt → 0이 되어 경로가 0에 붙는다', '무한대로 커진다'], a: 1, x: '분산은 n × (Δt)² = Δt로 0에 수렴합니다. 높이를 √Δt로 줄여야 분산 nΔt = t가 유지됩니다 (강의노트 식 (8.3)).' },
+        { q: 'Cov(W<sub>0.3</sub>, W<sub>0.8</sub>)의 값은?', o: ['0', '0.3', '0.8'], a: 1, x: 'Cov(W<sub>s</sub>, W<sub>t</sub>) = min(s, t) = 0.3. W<sub>0.8</sub> = W<sub>0.3</sub> + (W<sub>0.8</sub> − W<sub>0.3</sub>)이고 뒤의 증분이 W<sub>0.3</sub>과 독립이기 때문입니다.' },
+        { q: '연 기대수익률(GBM 드리프트) μ = 10%, σ = 30%인 주식의 연 기대 로그수익률 ν는?', o: ['10%', '5.5%', '14.5%'], a: 1, x: 'ν = μ − σ²/2 = 0.10 − 0.045 = 0.055. 강의노트 Example 9.3과 같은 계산입니다.' },
+        { q: 'Approach I에서 ν = 0, σ = 50%인 GBM의 1년 뒤 주가에 대해 옳은 것은?', o: ['평균과 중앙값 모두 S<sub>0</sub>이다', '중앙값은 S<sub>0</sub>, 평균은 S<sub>0</sub>e<sup>0.125</sup>로 S<sub>0</sub>보다 크다', '평균은 S<sub>0</sub>, 중앙값은 S<sub>0</sub>보다 크다'], a: 1, x: '중앙값은 S<sub>0</sub>e<sup>νt</sup> = S<sub>0</sub>, 평균은 S<sub>0</sub>e<sup>(ν+σ²/2)t</sup> = S<sub>0</sub>e<sup>0.125</sup>입니다. 9.3 그래프에서 확인할 수 있습니다.' },
+        { q: 'Itô 보조정리에서 보통 미분에 없는 ½(∂²f/∂X²)b² dt 항이 생기는 이유는?', o: ['(ΔW)²이 Δt와 같은 크기여서 버릴 수 없기 때문', 'Δt²이 Δt보다 크기 때문', 'W<sub>t</sub>의 평균이 0이 아니기 때문'], a: 0, x: 'ΔW = ϵ√Δt이므로 (ΔW)² = ϵ²Δt는 1차 크기이고, 합하면 t로 수렴합니다 (9.4 그림). 그래서 (dW)² = dt로 남습니다.' }
+      ];
+
+      /* ---------- 연결 ---------- */
+      var offs = [];
+      function on(el, ev, fn) { el.addEventListener(ev, fn); offs.push(function () { el.removeEventListener(ev, fn); }); }
+      on($('n'), 'input', updRW); on($('np'), 'input', updRW); on($('rw-new'), 'click', function () { seeds.rw++; updRW(); });
+      ['a-x0', 'a-nu', 'a-sg', 'a-T'].forEach(function (id) { on($(id), 'input', updABM); });
+      on($('a-new'), 'click', function () { seeds.abm++; updABM(); });
+      on($('cv-s'), 'input', updCov); on($('cv-t'), 'input', updCov); on($('cv-new'), 'click', function () { seeds.cv++; updCov(); });
+      on($('z'), 'input', updZoom);
+      ['g-dr', 'g-sg', 'g-T'].forEach(function (id) { on($(id), 'input', updGBM); });
+      on($('ap1'), 'change', updGBM); on($('ap2'), 'change', updGBM);
+      on($('g-new'), 'click', function () { seeds.gbm++; updGBM(); });
+      on($('q'), 'input', updQV); on($('q-new'), 'click', function () { seeds.qv++; updQV(); });
+      on($('r-win'), 'change', updReal); on($('r-sim'), 'change', updReal); on($('r-new'), 'click', function () { seeds.real++; updReal(); });
+      var stopResize = ui.observeResize([$('f-rw'), $('f-pmf'), $('f-abm'), $('f-zoom'), $('f-smooth'), $('f-gbm'), $('f-qv'), $('f-real')], function () { updRW(); updABM(); updZoom(); updGBM(); updQV(); updReal(); });
+      var stops = [1, 2, 3, 4].map(function (k) { return ui.setupSteps({ steps: root.querySelectorAll('.ch09-ex' + k), next: $('nx' + k), reset: $('rs' + k) }); });
+      var stopQuiz = ui.setupQuiz($('quiz-box'), QZ, 'ch09-quiz');
+
+      updRW(); updABM(); updCov(); updZoom(); updGBM(); updQV(); updReal();
 
       return function cleanup() {
-        // 위에서 추가한 이벤트 리스너, ResizeObserver, setInterval 등을 여기서 정리합니다.
+        offs.forEach(function (f) { f(); });
+        stopResize(); stops.forEach(function (f) { f(); }); stopQuiz();
       };
     });
   </script>
