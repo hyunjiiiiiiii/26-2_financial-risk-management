@@ -141,15 +141,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       display: grid; grid-template-columns: minmax(0,1.5fr) minmax(240px,1fr);
       align-items: center; gap: clamp(18px,3vw,42px); margin-bottom: 1.2rem;
     }
-    .chapter-ch06 .field-overline { color:var(--sub,#53676b); letter-spacing:.10em; font:600 .77rem/1.6 Consolas,monospace; margin:0 0 .75rem; }
-    .chapter-ch06 .field-hero h1 { color:var(--ink,#193537); font-size:clamp(1.85rem,3vw,3.2rem); line-height:1.2; letter-spacing:-.06em; margin:.3rem 0 .75rem; word-break:keep-all; }
-    .chapter-ch06 .field-en { font:italic 1.06rem/1.4 Georgia,serif; color:var(--sub,#53676b); }
+    .chapter-ch06 .field-hero h1 { word-break:keep-all; }
     .chapter-ch06 .field-question { margin:1rem 0 0; font-weight:600; font-size:1.02rem; line-height:1.65; }
     .chapter-ch06 .field-chart { color:#125a50; margin:0; padding:1rem 1.15rem .65rem; border:1px solid #cadbd4; background:#eef6f0; border-radius:6px; }
     .chapter-ch06 .field-chart figcaption { font-size:.82rem; font-weight:700; color:var(--ink,#193537); }
     .chapter-ch06 .field-chart svg { display:block; width:100%; height:auto; }
     .chapter-ch06 .field-chart a { display:block; margin:.25rem 0 0; font-size:.78rem; font-weight:600; text-align:right; color:#125a50; }
-    .chapter-ch06 header .preview-details { border-top:1px solid var(--line,#cbd9d8); padding-top:.65rem; }
     .chapter-ch06 .in-chapter-toc { margin:.8rem 0 0; font-size:.92rem; }
     .chapter-ch06 .in-chapter-toc summary { cursor:pointer; font-weight:bold; }
     .chapter-ch06 .in-chapter-toc ol { columns:2; padding-inline-start:0; list-style:none; }
@@ -164,13 +161,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <body data-book="ch06">
   <a class="book-skip" href="#ch06-s1">본문으로 이동</a><div class="book-bar"><div class="book-bar-inner"><a class="book-brand" href="#ch06-top"><i class="book-mark" aria-hidden="true"></i>금융 강의노트 보조 교재</a><nav aria-label="담당 챕터"><a href="ch06.html" aria-current="page">6장 금융 데이터</a><a href="ch09.html">9장 브라운 운동</a></nav></div></div>
   <main id="preview-main">
-    <nav class="book-rail" aria-label="이 장의 목차"><h2>이 장의 목차</h2><a class="rail-home" href="#ch06-top">금융 데이터의 특성</a><ol><li><a href="#ch06-s1"><span class="rail-num">6.1</span> 두 수익률의 차이</a></li><li><a href="#ch06-s2"><span class="rail-num">6.2</span> 금융 데이터의 8가지 특성</a></li><li><a href="#ch06-s3"><span class="rail-num">6.3</span> 로그정규분포</a></li><li><a href="#ch06-s4"><span class="rail-num">6.4</span> 기대수익률과 드리프트</a></li><li><a href="#ch06-s5"><span class="rail-num">6.5</span> 계산 예제</a></li><li><a href="#ch06-quiz"><span class="rail-num">6.6</span> 확인 퀴즈</a></li><li><a href="#ch06-ai"><span class="rail-num">6.7</span> AI 활용과 기여 기록</a></li><li><a href="#ch06-ref"><span class="rail-num">6.8</span> 참고자료</a></li></ol><a class="rail-cross" href="ch09.html">9장 브라운 운동과 GBM ↗</a></nav>
+    <nav class="book-rail" aria-label="이 장의 목차"><h2>이 장의 목차</h2><a class="rail-home" href="#ch06-top">금융 데이터의 특성</a><ol><li><a href="#ch06-s1"><span class="rail-num">6.1</span> 두 수익률의 차이</a></li><li><a href="#ch06-s2"><span class="rail-num">6.2</span> 금융 데이터의 8가지 특성</a></li><li><a href="#ch06-s3"><span class="rail-num">6.3</span> 로그정규분포</a></li><li><a href="#ch06-s4"><span class="rail-num">6.4</span> 기대수익률과 드리프트</a></li><li><a href="#ch06-s5"><span class="rail-num">6.5</span> 계산 예제</a></li><li><a href="#ch06-quiz"><span class="rail-num">6.6</span> 확인 퀴즈</a></li><li><a href="#ch06-ref"><span class="rail-num">6.7</span> 참고자료</a></li></ol><a class="rail-cross" href="ch09.html">9장 브라운 운동과 GBM ↗</a></nav>
     <!-- CHAPTER_CONTENT_START -->
     <article class="chapter chapter-ch06" data-chapter="ch06">
       <header>
-        <div class="field-hero" id="ch06-top"><div><div class="field-overline">제2부 &nbsp;/&nbsp; CHAPTER 06 &nbsp;·&nbsp; 강의노트 pp. 1–7</div><h1>금융 데이터의 특성</h1><div class="field-en" lang="en">Properties of Financial Data</div><p class="field-question">블랙먼데이 전후의 수익률을 더하면 실제 손실률을 구할 수 있을까?</p></div><figure class="field-chart"><figcaption>블랙먼데이 전후의 S&amp;P 500 종가 <small>(pt)</small></figcaption><svg viewBox="0 0 286 124" role="img" aria-label="1987년 10월 12일 309.39에서 19일 224.84로 하락. 거래일 기준." xmlns="http://www.w3.org/2000/svg"><line x1="37" x2="276" y1="93.00" y2="93.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="97.00" fill="#475e5c" font-size="11" text-anchor="end">220</text><line x1="37" x2="276" y1="53.00" y2="53.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="57.00" fill="#475e5c" font-size="11" text-anchor="end">270</text><line x1="37" x2="276" y1="13.00" y2="13.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="17.00" fill="#475e5c" font-size="11" text-anchor="end">320</text><polyline points="37.00,21.49 84.80,17.38 132.60,24.82 180.40,30.54 228.20,42.84 276.00,89.13" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linejoin="round"/><circle cx="37.00" cy="21.49" r="3" fill="currentColor"/><circle cx="84.80" cy="17.38" r="3" fill="currentColor"/><circle cx="132.60" cy="24.82" r="3" fill="currentColor"/><circle cx="180.40" cy="30.54" r="3" fill="currentColor"/><circle cx="228.20" cy="42.84" r="3" fill="currentColor"/><circle cx="276.00" cy="89.13" r="3" fill="currentColor"/><g fill="#475e5c" font-size="11"><text x="37" y="118">10.12</text><text x="276" y="118" text-anchor="end">10.19</text></g></svg><a href="#ch06-s5">6.5에서 5거래일 수익률 계산하기 →</a></figure></div>
+        <div class="field-hero" id="ch06-top"><div><div class="meta"><span class="badge">제2부 · Chapter 6</span></div><h1>Properties of Financial Data&nbsp;· 금융 데이터의 특성</h1><p class="field-question">블랙먼데이 전후의 수익률을 더하면 실제 손실률을 구할 수 있을까?</p></div><figure class="field-chart"><figcaption>블랙먼데이 전후의 S&amp;P 500 종가 <small>(pt)</small></figcaption><svg viewBox="0 0 286 124" role="img" aria-label="1987년 10월 12일 309.39에서 19일 224.84로 하락. 거래일 기준." xmlns="http://www.w3.org/2000/svg"><line x1="37" x2="276" y1="93.00" y2="93.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="97.00" fill="#475e5c" font-size="11" text-anchor="end">220</text><line x1="37" x2="276" y1="53.00" y2="53.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="57.00" fill="#475e5c" font-size="11" text-anchor="end">270</text><line x1="37" x2="276" y1="13.00" y2="13.00" stroke="#becfc8" stroke-dasharray="3 4"/><text x="30" y="17.00" fill="#475e5c" font-size="11" text-anchor="end">320</text><polyline points="37.00,21.49 84.80,17.38 132.60,24.82 180.40,30.54 228.20,42.84 276.00,89.13" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linejoin="round"/><circle cx="37.00" cy="21.49" r="3" fill="currentColor"/><circle cx="84.80" cy="17.38" r="3" fill="currentColor"/><circle cx="132.60" cy="24.82" r="3" fill="currentColor"/><circle cx="180.40" cy="30.54" r="3" fill="currentColor"/><circle cx="228.20" cy="42.84" r="3" fill="currentColor"/><circle cx="276.00" cy="89.13" r="3" fill="currentColor"/><g fill="#475e5c" font-size="11"><text x="37" y="118">10.12</text><text x="276" y="118" text-anchor="end">10.19</text></g></svg><a href="#ch06-s5">6.5에서 5거래일 수익률 계산하기 →</a></figure></div>
         <p>먼저 블랙먼데이 전후의 종가로 누적수익률을 계산해 보세요. 이어서 같은 일별 수익률의 순서만 섞으면, 극단적인 값의 개수와 변동성 군집 중 무엇이 달라지는지 확인할 수 있습니다. 마지막에는 관측한 수익률을 로그정규 모형의 가정과 비교합니다.</p>
-        <details class="preview-details"><summary>학습 목표와 자료 읽는 법</summary><div class="note"><b>이 장에서 할 수 있는 것</b>
+        <div class="note"><b>학습 목표</b>
           <ul>
             <li>단순수익률 R<sub>t</sub>와 로그수익률 r<sub>t</sub>가 언제 비슷하고 언제 크게 다른지 슬라이더로 확인 (6.1)</li>
             <li>S&amp;P 500·NASDAQ-100·DAX의 실제 일별 수익률로 정형화된 사실 8가지를 하나씩 확인하고, 같은 평균·분산의 정규분포 모의 데이터와 비교 (6.2)</li>
@@ -179,7 +176,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
           </ul>
         </div>
         <div class="note"><b>실습에 쓰인 표본</b> · <code>qrmdata</code>의 S&amp;P 500(1950–2015), NASDAQ-100(1985–2015), DAX(1990–2015), VIX(1990–2015)를 사용합니다. 이 연도는 패키지에 수록된 기간입니다. 미국 두 주가지수는 배당을 제외한 가격지수이고, DAX는 배당 재투자를 반영합니다. 일별 로그수익률은 1bp(0.01%p) 단위로 반올림해 파일 안에 저장했습니다. <a href="#ch06-ref">원자료와 지수 설명</a></div>
-      </details><details class="in-chapter-toc"><summary>이 장의 목차</summary><ol><li><a href="#ch06-s1"><span class="rail-num">6.1</span> 두 수익률의 차이</a></li><li><a href="#ch06-s2"><span class="rail-num">6.2</span> 금융 데이터의 8가지 특성</a></li><li><a href="#ch06-s3"><span class="rail-num">6.3</span> 로그정규분포</a></li><li><a href="#ch06-s4"><span class="rail-num">6.4</span> 기대수익률과 드리프트</a></li><li><a href="#ch06-s5"><span class="rail-num">6.5</span> 계산 예제</a></li><li><a href="#ch06-quiz"><span class="rail-num">6.6</span> 확인 퀴즈</a></li><li><a href="#ch06-ai"><span class="rail-num">6.7</span> AI 활용과 기여 기록</a></li><li><a href="#ch06-ref"><span class="rail-num">6.8</span> 참고자료</a></li></ol></details>
       </header>
 
       <section id="ch06-s1">
@@ -375,23 +371,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
         <div id="ch06-quiz-box"></div>
       </section>
 
-      <section id="ch06-ai">
-        <h2>6.7 AI 활용 및 검증</h2>
-        <p>이번 개정에서는 OpenAI Codex를 사용해 강의노트의 수식과 기호를 대조하고, HTML에 저장된 지수 데이터로 예제와 그래프의 통계량을 다시 계산했습니다.</p>
-        <div class="scroll"><table>
-          <tr><th>검증 대상</th><th>독립 계산 또는 대조</th><th>확인한 결과</th></tr>
-          <tr><td>수식·조건</td><td>강의노트 p.1–2의 누적수익률, p.5의 식 (1)–(3), p.6–7의 μ 정의와 비교</td><td>가격배수를 곱한 결과를 로그합으로 복원했다. μ − ν = σ²/2는 정규 로그수익률에서의 로그 성장률 차이로 명시했다.</td></tr>
-          <tr><td>세 지수의 분포</td><td>HTML에 저장된 1bp 단위 수익률을 Python·NumPy로 복원하고, SciPy로 1·5·21·63일 비중첩 합의 초과첨도를 재계산</td><td>S&amp;P 500은 27.28, 4.95, 3.78, 2.88. NASDAQ-100은 5일 5.93에서 21일 6.05로 증가한다. 집계 효과가 단조롭다고 한 설명을 수정했다.</td></tr>
-          <tr><td>시계열과 VIX</td><td>전체 S&amp;P 500에서 표본평균·표준편차 기준 4σ 초과 횟수를 세고, VIX 짝자료로 피어슨 상관과 최소제곱 기울기를 계산</td><td>16,606일 중 95일(정규 기준 약 1.05일). 6,552쌍의 상관 −0.7132, 기울기 −3.9404. 시차 1의 |r| ACF는 S&amp;P 500 전체에서 0.2444다.</td></tr>
-          <tr><td>예제 1·2</td><td>예제 표의 종가 여섯 개에서 일별 수익률을 다시 계산했다. 2015년 예측은 ν = 0.07422, σ = 0.15435와 표준정규 분위수를 대입했다.</td><td>누적 단순수익률 −27.3280%, 로그합 −31.9214%. 예측 중앙값 2217.53, 평균 2244.10, 90% 구간 [1720.32, 2858.44], 하락 확률 31.53%.</td></tr>
-          <tr><td>연간 표본과 모형</td><td>내장된 65개 연간 r에서 산술평균, 표본표준편차, exp(r) − 1의 평균을 각각 재계산</td><td>평균 로그수익률 7.0856%, 평균 단순수익률 8.7099%, ln(1 + R̄) = 8.3513%. 모형 성장률 8.4341%와 비교했다.</td></tr>
-        <tr><td>오프라인 브라우저</td><td>Chrome에서 네트워크를 끄고 로컬 HTML로 실행해 그림 크기 변경, 퀴즈 채점·재응답, 단계별 풀이와 장 이동을 조작</td><td>이 장의 대화형 그래프 8개, 퀴즈 6문항과 모든 예제가 작동했다. 화면 폭 768·1024·1440px에서 페이지의 가로 넘침이 없었다.</td></tr>
-        </table></div>
-      <h3>담당과 기여</h3><ul><li><b>팀원 7 · 주제 및 초안 제작</b>　수익률의 누적, 금융 시계열의 특성, 로그정규 모형을 다룬 6장 HTML을 직접 작성했습니다. 지수 대시보드와 블랙먼데이 계산 예제도 이 초안에 포함했습니다.</li><li><b>OpenAI Codex · 개정 및 검증</b>　수익률의 순서를 섞어 비교하는 실험을 추가하고, 표본이 적을 때의 통계 표시를 수정했습니다. 누적수익률과 로그정규 예제를 검산하고, 장별 목차와 오프라인 실행 기능을 구현해 브라우저에서 확인했습니다.</li><li><b>통합 에디터 · 팀 공통 작업</b>　장별 PR 병합과 전체 교재의 최종 빌드를 담당합니다.</li></ul>
-      </section>
 
       <section id="ch06-ref">
-        <h2>6.8 참고자료</h2>
+        <h2>6.7 참고자료</h2>
         <ul>
           <li>강의노트 6번 <i>Properties of financial data</i> (Prof. J.H.T. Kim): p.1–2 수익률 정의, p.2–4 정형화된 사실, p.5–6 로그정규 모형·Example 3, p.6–7 3.1절 ν와 μ</li>
           <li>R. Cont (2001), Empirical properties of asset returns: stylized facts and statistical issues, <i>Quantitative Finance</i> 1(2), 223–236 (강의노트 참고문헌)</li>
@@ -400,9 +382,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
           <li>VIX의 연율 표시와 30일 만기 해석은 <a href="https://www.cboe.com/tradable_products/vix/faqs">Cboe VIX FAQ</a>, DAX의 배당 처리 방식은 <a href="https://stoxx.com/index/DAX/">STOXX DAX 지수 설명</a>을 참조.</li>
           <li>2014년·2015년 말 S&amp;P 500 종가는 공시의 분기별 지수표에서도 확인할 수 있습니다. <a href="https://www.sec.gov/Archives/edgar/data/312070/000110465918056628/a18-27019_46424b2.htm">SEC 공시 · Historical Performance of the S&amp;P 500 Index</a></li>
           <li>관련 장: <a href="#ch01">1장 이자론</a>(연속복리), <a href="#ch09">9장 브라운 운동과 GBM</a>(로그정규 모형의 연속시간 버전)</li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch06">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch06">부록 2. 핵심 수식 정리</a></li>
         </ul>
       </section>
-    <nav class="chapter-foot" aria-label="장 마침"><a href="#ch06-top">↑ 장 처음으로</a><a href="#ch09">9장 브라운 운동과 GBM →</a></nav>
     </article>
     <!-- CHAPTER_CONTENT_END -->
   </main>

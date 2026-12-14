@@ -11,15 +11,194 @@
     <!-- APPENDIX_CONTENT_START -->
     <article class="appendix appendix-ap-ai" data-appendix="ap-ai">
       <header>
-        <div class="meta"><span class="badge">부록</span></div>
+        <div class="meta"><span class="badge">부록 3</span></div>
         <h1>AI 활용 및 결과 검증</h1>
       </header>
-      <p>사용한 AI 도구, 활용 목적, 결과 검증 및 수정 과정을 모읍니다. 각 Chapter의 "AI 활용 및 검증" 절을 취합하며, 실제로 수행한 내용만 기록합니다.</p>
-      <section id="ap-ai-records">
-        <h2>장별 기록</h2>
-        <div class="scroll"><table><tr><th>범위</th><th>사용한 AI 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>수정 내용</th></tr>
-          <tr><td>1–10장</td><td colspan="4"><span class="todo">각 장 작성 후 취합</span></td></tr>
+<p>장별 AI 활용 내역과 검증 방법을 모았다.</p>
+      <section id="ap-ai-summary">
+        <h2>장별 요약</h2>
+        <div class="scroll"><table class="keep2"><tr><th>장</th><th>담당</th><th>사용 도구</th><th>AI에 맡긴 작업</th><th>주요 검증 방법</th></tr>
+          <tr><td><a href="#ap-ai-ch01">1장</a></td><td><span data-member="팀원 1">팀원 1</span></td><td>Claude Code (Claude Opus 5.5)</td><td>절 구성, 설명, MathML 수식, 인터랙티브 코드, 예제 풀이, 퀴즈 초안</td><td>Python 재계산, 강의노트 기호 대조, 헤드리스 Chrome 경계값 점검</td></tr>
+          <tr><td><a href="#ap-ai-ch02">2장</a></td><td><span data-member="팀원 1">팀원 1</span></td><td>Claude Code (Claude Opus 5.5)</td><td>절 구성, 채권 종류 비교표, MathML 수식, 계산기·그래프 코드, 예제 풀이, 퀴즈 초안</td><td>Python 재계산, 담당 범위 대조, 헤드리스 Chrome 경계값 점검</td></tr>
+          <tr><td><a href="#ap-ai-ch03">3장</a></td><td><span data-member="팀원 2">팀원 2</span></td><td>Claude (Claude Opus 5.5)</td><td>장 초안(설명, MathML, 시각화·퀴즈 코드), 미국 국채 데이터 수집과 부트스트래핑 코드</td><td>Python 재계산, 강의노트 식·기호 대조, 61개 곡선 대조, 헤드리스 브라우저 점검</td></tr>
+          <tr><td><a href="#ap-ai-ch04">4장</a></td><td><span data-member="팀원 3">팀원 3</span></td><td>Claude Code (Claude Fable 5, Claude Opus 서브에이전트)</td><td>절 구성 설계, 사례 조사, 계산 엔진·본문·인터랙션 구현</td><td>Python 기준 수치 재계산, 출처 원문 대조, 구현에 참여하지 않은 에이전트의 독립 검토 2회</td></tr>
+          <tr><td><a href="#ap-ai-ch05">5장</a></td><td><span data-member="팀원 4">팀원 4</span></td><td>ChatGPT, Claude (Anthropic)</td><td>설명 초안, 계산 로직, HTML/CSS/JavaScript, MathML 변환, 검증 코드</td><td>팀원 4의 Python·SciPy 재계산, Fed 원자료 대조, 퀴즈 손계산, 브라우저 동작 확인</td></tr>
+          <tr><td><a href="#ap-ai-ch06">6장</a></td><td><span data-member="팀원 7">팀원 7</span></td><td>OpenAI Codex</td><td>수식·기호 대조, 통계량 재계산, 실험 추가와 표시 수정</td><td>Python·NumPy·SciPy 독립 계산, 오프라인 브라우저 조작</td></tr>
+          <tr><td><a href="#ap-ai-ch07">7장</a></td><td><span data-member="팀원 5">팀원 5</span></td><td>ChatGPT / Codex</td><td>설명, MathML·SVG, JavaScript 계산기, 퀴즈 작성</td><td>Python(Decimal) 재계산, Chrome·Edge·Firefox 조작, 팀원 5의 노테이션·구현 검토</td></tr>
+          <tr><td><a href="#ap-ai-ch08">8장</a></td><td><span data-member="팀원 6">팀원 6</span></td><td>Claude (Anthropic)</td><td>절 구성, 위젯 HTML/JS 초안, MathML 수식, MSFT 주가 수집</td><td>강의노트 8번 대조, Python 재계산, 헤지 시뮬레이션 비교, 헤드리스 브라우저 점검</td></tr>
+          <tr><td><a href="#ap-ai-ch09">9장</a></td><td><span data-member="팀원 7">팀원 7</span></td><td>OpenAI Codex</td><td>드리프트 식 대조, GBM 예제 검산, 실험 수정</td><td>Python·Node.js 독립 계산, SEC 공시 대조, 오프라인 브라우저 조작</td></tr>
+          <tr><td><a href="#ap-ai-ch10">10장</a></td><td><span data-member="팀원 5">팀원 5</span></td><td>ChatGPT Codex</td><td>구성, 설명, MathML·SVG, JavaScript, 퀴즈 작성</td><td>Python/NumPy/SciPy 독립 계산·최적화 비교, 브라우저 검사, 팀원 5의 노테이션·구현 검토</td></tr>
         </table></div>
+      </section>
+      <section id="ap-ai-ch01">
+        <h2>1장 Theory of Interest</h2>
+<div class="scroll"><table>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
+          <tr><td>Claude Code (Claude Opus 5.5)</td><td>강의노트 1번 PDF에서 추출한 텍스트를 바탕으로 절 구성, 설명, MathML 수식, 인터랙티브 코드, 예제 풀이, 퀴즈 초안 작성</td><td>모든 예제 수치를 Python으로 따로 계산하여 본문 값과 대조 (아래 표)</td><td>강의노트에 답이 적힌 값은 모두 일치. 예제 12의 $609.06은 강의노트 풀이와 같고, 광고 금액 $610와의 차이는 반올림 때문임을 본문에 밝힘</td></tr>
+          <tr><td>Claude Code</td><td>강의노트 기호(v, a<sub>n|r</sub>, i<sup>(m)</sup>, AER, i<sup>(∞)</sup>) 유지 여부 점검</td><td>강의노트 p.1–14 텍스트와 본문 기호를 대조</td><td>강의노트 표기를 그대로 사용. a<sub>n|r</sub>의 꺾쇠 기호는 웹 수식 표현 한계로 n̄| 형태로 표시</td></tr>
+          <tr><td>headless Chrome 자동 점검</td><td>슬라이더·입력값 경계(r = 0, g = r, 빈 입력)에서 화면 표시 확인</td><td>콘솔 오류와 NaN·Infinity 표시 여부 확인</td><td>r = g, r = 0인 경우를 별도 분기로 처리</td></tr>
+        </table></div>
+        <div class="scroll"><table>
+          <tr><th>예제</th><th class="r">강의노트 값</th><th class="r">Python 재계산</th><th>비고</th></tr>
+          <tr><td>APR 12% 월복리의 AER (p.6)</td><td class="r">12.683%</td><td class="r">12.6825%</td><td>일치</td></tr>
+          <tr><td>APR 12% 분기복리의 AER (p.6)</td><td class="r">12.551%</td><td class="r">12.5509%</td><td>일치</td></tr>
+          <tr><td>예제 9: e<sup>0.1</sup> − 1 (p.8)</td><td class="r">10.517%</td><td class="r">10.5171%</td><td>일치</td></tr>
+          <tr><td>예제 12: 월 상환액 (p.11)</td><td class="r">$609.06</td><td class="r">$609.058</td><td>일치</td></tr>
+          <tr><td>IRR Peter / Lucy (p.12)</td><td class="r">4.35% / 4.88%</td><td class="r">4.3532% / 4.8809%</td><td>일치</td></tr>
+          <tr><td>예제 1: FV<sub>2</sub>, PV, FV<sub>4</sub></td><td class="r">답 없음</td><td class="r">218.36 / 194.3396 / 245.3493</td><td>본문 풀이에 사용</td></tr>
+          <tr><td>예제 3, 4.2</td><td class="r">답 없음</td><td class="r">772,173.49 / 300</td><td>본문 풀이에 사용</td></tr>
+          <tr><td>예제 5.4, 7, 8, 10</td><td class="r">답 없음</td><td class="r">12.3040% 등</td><td>변환기 표와 같은 공식으로 계산</td></tr>
+          <tr><td>예제 11 (1)–(3)</td><td class="r">답 없음</td><td class="r">23.0951 / 46.7675 / 46.6985</td><td>본문 표에 사용</td></tr>
+          <tr><td>예제 13</td><td class="r">답 없음</td><td class="r">2,922.95 / 2,338.36</td><td>본문 풀이에 사용</td></tr>
+        </table></div>
+        <p class="todo">팀원 1이 직접 확인한 내용(강의노트와의 대조, 손계산 확인, 수정한 부분)을 이 표에 추가한다.</p>
+      </section>
+      <section id="ap-ai-ch02">
+        <h2>2장 Bond Pricing</h2>
+<div class="scroll"><table>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
+          <tr><td>Claude Code (Claude Opus 5.5)</td><td>강의노트 2번 p.1–20에서 추출한 텍스트를 바탕으로 절 구성, 채권 종류 비교표, MathML 수식, 계산기·그래프 코드, 예제 풀이, 퀴즈 초안 작성</td><td>예제 수치를 Python으로 따로 계산하여 본문 값과 대조 (아래 표)</td><td>강의노트에 답이 적힌 값은 모두 일치</td></tr>
+          <tr><td>Claude Code</td><td>담당 범위 확인 (p.21 이후 현물·선도이자율은 3장 담당)</td><td>분담안과 강의노트 목차 대조</td><td>현물이자율 내용은 넣지 않고 3장 링크로 연결</td></tr>
+          <tr><td>headless Chrome 자동 점검</td><td>슬라이더·입력값 경계(쿠폰 0%, 가격 0 또는 빈 입력)에서 화면 표시 확인</td><td>콘솔 오류와 NaN·Infinity 표시 여부 확인</td><td>잘못된 가격 입력 시 안내 문구를 표시하도록 처리</td></tr>
+        </table></div>
+        <div class="scroll"><table>
+          <tr><th>예제</th><th class="r">강의노트 값</th><th class="r">Python 재계산</th><th>비고</th></tr>
+          <tr><td>p.9 증서: 반년 쿠폰, 만기 지급액</td><td class="r">$21.25 / $1,021.25</td><td class="r">21.25 / 1,021.25</td><td>일치</td></tr>
+          <tr><td>예제 1 (p.14): r, YTM</td><td class="r">인쇄본에 답 없음</td><td class="r">r = 4.0000%, YTM 8%</td><td>P(4%) = 1,197.928로 문제의 가격과 일치</td></tr>
+          <tr><td>예제 2 (p.16): 30년 무이표채</td><td class="r">$169.733</td><td class="r">169.7331</td><td>일치</td></tr>
+          <tr><td>2.4절 금리 충격 (c = r = 6%, n = 10, ±1%p)</td><td class="r">–</td><td class="r">+77.217 / −70.236</td><td>본문 수치 확인에 사용</td></tr>
+          <tr><td>P − F = F(c − r)a<sub>n|r</sub> (c = 8%, r = 6%, n = 10)</td><td class="r">–</td><td class="r">양변 모두 1,147.2017</td><td>항등식 수치 확인</td></tr>
+        </table></div>
+        <p class="todo">팀원 1이 직접 확인한 내용(강의노트와의 대조, 손계산 확인, 수정한 부분)을 이 표에 추가한다.</p>
+      </section>
+      <section id="ap-ai-ch03">
+        <h2>3장 Term Structure of Interest Rates</h2>
+<div class="scroll"><table>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과</th><th>담당자 확인</th></tr>
+          <tr><td>Claude (Anthropic, Claude Opus 5.5)</td><td>강의노트를 바탕으로 장 초안(설명, MathML, 시각화·퀴즈 코드) 작성</td><td>build.py 검사와 자동 테스트, 헤드리스 브라우저로 콘솔 오류와 경계값(0%, 최대값) 확인</td><td>통과, 오류 없음</td><td>확인 완료</td></tr>
+          <tr><td>Claude + Python</td><td>수치 재계산</td><td>본문 수치와 실험실 계산값을 Python으로 다시 계산</td><td>일치 (예: f<sub>1,2</sub> = 12.04%, 실험실 P = 89.2530, YTM 11.5012%)</td><td>확인 완료</td></tr>
+          <tr><td>Claude</td><td>강의노트와 식·기호 대조</td><td>강의노트 식과 본문 식 비교</td><td>오기로 보이는 표기 4곳은 문맥에 맞게 씀 (P = c′v, z<sub>6</sub>, j &lt; k, (1 + s<sub>2</sub>)<sup>2</sup>)</td><td>확인 완료</td></tr>
+          <tr><td>Claude + Python</td><td>미국 국채 데이터 수집과 부트스트래핑 코드</td><td>일부 달을 다시 받아 대조, 61개 곡선 모두 Python 결과와 비교, par 채권 가격 100 재현</td><td>일치</td><td>확인 완료</td></tr>
+        </table></div>
+      </section>
+      <section id="ap-ai-ch04">
+        <h2>4장 Duration &amp; Convexity</h2>
+<p>작업 기간: 2026년 12월 9일–13일.</p>
+
+        <h3>사용한 AI 도구와 역할</h3>
+        <div class="scroll"><table>
+          <tr><th>도구</th><th>맡긴 일</th></tr>
+          <tr><td>Claude Code 본 세션 (Claude Fable 5)</td><td>강의노트 34쪽 검토와 절 구성 설계, 서브에이전트 작업 지시서 작성, 사례 출처 대조, 조각 통합, 이 절 작성</td></tr>
+          <tr><td>Claude Code 서브에이전트 (Claude Opus)</td><td>강의노트 수치의 Python 재계산, 사례 수치와 출처 조사, HTML·MathML·JavaScript 구현, 구현하지 않은 별도 에이전트의 독립 검토</td></tr>
+        </table></div>
+        
+
+        <h3>단계별 작업과 검증</h3>
+        <details><summary>표 펼치기: 단계별 작업과 검증 · 10단계</summary><div class="scroll"><table>
+          <tr><th>단계</th><th>AI에 맡긴 작업</th><th>검증 방법</th><th>결과와 수정</th></tr>
+          <tr><td>기준 수치</td><td>강의노트의 표와 예제 수치 전체를 Python 표준 라이브러리로 재계산</td><td>가능한 항목은 두 경로로 계산해 비교(닫힌 식과 직접 합, 해석적 미분과 유한차분). 교차 검증 57건</td><td>노트에 인쇄된 240개 값 중 232개 일치, 8개 불일치</td></tr>
+          <tr><td>사례 조사</td><td>사례 7개의 수치를 출처 URL과 원문 인용과 함께 정리, 미국채 월말 수익률 경로 수집</td><td>본 세션이 출처 파일(PDF, HTML, CSV)을 내려받아 인용 문장과 수치를 문자열로 대조. 월말 수익률 140개 값은 미 재무부 데이터와 전수 대조</td><td>수익률 140개 불일치 0건. 한국 생보사 사례는 1차 출처를 열지 못해 일본 닛산생명으로 교체. Fed 정책금리 변경 일자는 대조에서 하루씩 어긋나 제외. SVB 10-K의 HTM 상각원가 91,327·공정가치 76,169·미실현손실 15,160, 주주지분 16,004(백만 달러)는 SEC XBRL 공시 데이터(10-K 접수번호 0000719739-23-000021)와 일치</td></tr>
+          <tr><td>계산 엔진</td><td>가격, DV01, D*, D, convexity, Fisher-Weil, partial, effective duration 함수</td><td>엔진 코드만 잘라 JavaScriptCore로 실행해 Python 기준 수치 336개 항목과 대조(상대 허용오차 10<sup>−9</sup>), 추가 교차 검증 22건</td><td>336개 전부 일치, 교차 검증 22건 통과</td></tr>
+          <tr><td>본문과 인터랙션</td><td>입문 교육, 미션 1~7, 종합 운용, 정리, 참고자료의 설명·수식·그래프·예제·퀴즈</td><td>헤드리스 Chrome으로 화면에 찍힌 값을 뽑아, 엔진 코드를 쓰지 않은 Python 계산과 비교. 모든 슬라이더의 최소·최대와 빈칸·0 입력에서 NaN, Infinity 표시 여부 확인. 장을 떠났다 돌아올 때 이벤트 해제 확인</td><td>화면 값 대조: 미션 3a~4 65개, 미션 5~7 86개, 종합 운용 425개, 정리 25개 모두 불일치 0건. 작업 중 발견해 고친 것은 아래 목록</td></tr>
+          <tr><td>독립 검토 1차</td><td>구현에 참여하지 않은 에이전트가 학습 목표~미션 4를 강의노트 p.1–22와 대조</td><td>MathML 수식 29개를 노트와 대조, 화면 값 약 140개를 Python으로 재계산, 퀴즈 12문항의 보기를 모두 눌러 채점 확인</td><td>틀린 수식·수치·정답 0건, 중요 3건, 사소 10건. 13건 모두 수정(아래 목록)</td></tr>
+          <tr><td>독립 검토 2차</td><td>구현에 참여하지 않은 에이전트가 미션 5~7을 강의노트 p.23–34와 대조</td><td>p.23–34 쪽 이미지를 직접 렌더링해 MathML 수식 17개를 대조, 화면 수치를 엔진을 쓰지 않은 Python으로 재계산해 헤드리스 Chrome 값과 대조, 퀴즈 8문항·빈 표 4개·추정 위젯의 정답 확인, 쪽수 표기 약 30곳을 PDF와 대조</td><td>틀린 수식·수치·정답 0건, 중요 2건, 사소 11건. 13건 모두 수정(아래 목록). 수정 뒤 통합본 전체를 다시 점검해 정리 절의 기호 표기(D와 D*), 이항 이자율 모형 용어, 대시보드의 effective duration 기호를 맞춤</td></tr>
+          <tr><td>빌드</td><td>—</td><td><code>python3 build.py --check</code>, <code>python3 build.py</code></td><td>통과</td></tr>
+<tr><td>말투·분량 정리와 디자인</td><td>본문 문장 정리, 긴 증명과 보충 설명의 접기, 트레이딩 데스크 디자인(CSS)과 데스크 성적표</td><td>수정 전 파일과 스크립트로 대조: 수식 77개, 화면 수치 키 256개, 퀴즈 정답 28개 동일, 본문에서 사라진 숫자 0개. 정리 전후 문장을 직접 비교</td><td>모두 통과. 말투 정리 중 SVB 해석 문장이 원인을 단정하는 쪽으로 바뀐 것을 발견해 되돌림</td></tr>
+<tr><td>브라우저 동작 확인</td><td>—</td><td>헤드리스 Chrome으로 개별 미리보기와 통합본을 밝은·어두운 테마에서 열어 콘솔 오류, 빈 값, NaN·Infinity, 위젯·퀴즈·접힘 동작, 장 이동 후 초기화 확인</td><td>콘솔 오류 0건, 모든 위젯 정상</td></tr>
+<tr><td>최신 main 기준 시험</td><td>—</td><td>팀 저장소의 최신 main에 이 장을 올린 사본으로 빌드와 테스트 31개 실행</td><td>1건 실패(JS 문자열의 id 속성 중복)를 고친 뒤 31개 모두 통과</td></tr>
+        </table></div></details>
+
+        <h3>AI가 틀렸던 것과 고친 과정</h3>
+        <details><summary>표 펼치기: 틀렸던 내용과 수정 · 17건</summary><div class="scroll"><table>
+          <tr><th>틀렸던 내용</th><th>발견한 방법</th><th>수정</th></tr>
+          <tr><td>미션 3b 채권 고르기: 고객이 "금리가 크게 내린다"고 말하는데 정답은 듀레이션(작은 충격) 기준이었음</td><td>독립 검토에서 실제 가격으로 재계산. 하락폭이 약 222bp를 넘으면 쿠폰 1% 100년물이 50년물보다 더 오름</td><td>대사를 "조금 내릴 것 같다"로 바꾸고, 큰 하락에서 순위가 바뀌는 경계와 이유(convexity)를 해설에 추가</td></tr>
+          <tr><td>SVB 사례: 헤지 제거를 HTM 듀레이션이 4.1년에서 6.2년으로 늘어난 원인처럼 서술, 확인한 출처에 없는 "MBS의 만기 연장" 서술, 미션 3b로의 잘못된 연결</td><td>독립 검토에서 출처 인용과 대조. 헤지는 AFS 쪽에 걸려 있었음</td><td>원인을 단정하지 않고, 확인된 사실과 해석을 나눠 다시 씀. 미션 7로 연결</td></tr>
+          <tr><td>Example 5.8에서 PDF에 있던 손글씨 메모(0.409)를 강의노트 내용처럼 인용</td><td>독립 검토에서 p.22를 확인</td><td>인용 삭제. 파일 전체에서 같은 유형을 검색했고 추가 사례 없음</td></tr>
+          <tr><td>Example 5.3: 강의노트 p.12의 P̃가 정의되지 않았다고 판단해 "노트와 다르다"는 안내를 붙임</td><td>p.12를 고해상도로 다시 확인. 노트는 표 안에서 P̃ = P(y + Δy)로 정의하고 있음</td><td>잘못 붙인 안내를 지우고 노트의 P̃ 표기로 통일. 기준 수치 보고서의 같은 판단도 오독으로 기록</td></tr>
+          <tr><td>미션 6a: D<sub>Q</sub>가 D<sub>FW</sub>보다 작은 이유를 "연 복리 할인이 약해서"라고 설명</td><td>Python으로 확인하니 그 효과는 반대 방향</td><td>주된 이유인 (1 + s<sub>t</sub>)<sup>−1</sup> 인자로 고쳐 씀</td></tr>
+          <tr><td>미션 6a: "평평한 곡선이면 D<sub>FW</sub> = D*"</td><td>복리 관례가 달라 성립하지 않음을 계산으로 확인</td><td>"이산 복리의 평평한 곡선에서는 D<sub>Q</sub> = D*"로 수정</td></tr>
+          <tr><td>정리 절 초안의 단위 오류("½C × 0.0001이 % 변화")</td><td>구현 에이전트의 자체 검토</td><td>"Δy = 0.01이면 convexity 항은 ½C × 0.0001"로 수정</td></tr>
+          <tr><td>사례 문장에 확인한 출처에 없는 서술이 섞임(Orange County의 역레포·파산 신청, SVB HTM의 "만기 10년 이상", 오스트리아 "신용등급이 높아", 흥국생명 "관행대로")</td><td>사례 검토 파일과 대조</td><td>삭제하거나 확인된 사실로만 다시 씀</td></tr>
+          <tr><td>표시 문제: 쿠폰이 "7.000000000000001%"로 표시, 검산 결과가 "7.9999999년"으로 표시, 사례 계산기에 음수를 넣어도 경고 없이 계산</td><td>헤드리스 Chrome 검사와 독립 검토</td><td>반올림 표시, 7자리 차이의 이유 설명 추가, 입력 범위 검사 추가</td></tr>
+          <tr><td>쪽수 표기 2곳(Example 5.7의 쪽, "p.8 각주 4")</td><td>독립 검토에서 PDF와 대조</td><td>수정</td></tr>
+          <tr><td>미션 5: dD*/dy = (D*)<sup>2</sup> − C를 노트 p.25 item 3("Convexity measures the rate of 'change in duration'")을 "정확히" 쓴 식이라고 소개함. 이 식은 오히려 C가 D*의 변화율이 아님을 보임(Ex 5.9에서 C = 164.11, −dD*/dy = 50.41)</td><td>독립 검토 2차에서 미분과 중앙차분으로 재계산</td><td>노트 문장이 정확히 성립하는 형태 −d(D*·P)/dy = C·P를 먼저 보이고, D* 자체의 변화율은 "강의노트에 없는 보충 내용"으로 구분해 Ex 5.9 수치와 함께 적음</td></tr>
+          <tr><td>미션 7 흥국생명: 쿠폰을 2047년까지 고정한 가정의 D 12.41년을 금리 민감도의 상한처럼 쓰고, 보도된 −27.5% ÷ 260bp = 10.6과 비교해 "시나리오 B 쪽에 가깝다"고 서술. 쿠폰이 미국채 5년 금리에 연동되어 재설정되는 구조를 반영하지 않음</td><td>독립 검토 2차에서 보도된 재설정 조건과 대조</td><td>시나리오 B와 비교 문장을 삭제. 재설정 주기와 다음 콜 일정은 1차 출처로 확인되지 않아 대체 수치도 만들지 않음. 예정대로 상환될 때의 D만 계산하고, 보도된 가격 변화를 금리 effective duration으로 읽을 수 없는 이유(금리 위험과 신용·유동성 위험의 구분)로 다시 씀</td></tr>
+          <tr><td>일부만 맞는 서술 4곳: Ex 5.9 "±0.1%에서 두 근사 모두 셋째 자리까지 맞음"(D*만 쓴 근사는 0.011 차이), 곡선을 뒤집으면 "YTM 기반 값의 오차 방향이 바뀜"(1차 행은 그대로 음수), taper tantrum에서 barbell이 덜 잃은 이유를 30년 금리로만 설명(2년 금리 몫이 빠짐), Ex 5.11의 손익 차이를 "D*가 다섯 배"로만 설명(충격 크기도 다름)</td><td>독립 검토 2차의 Python 재계산</td><td>문장을 고치고, 근거 수치(2년·30년 몫, 1차 기여 등)를 엔진 계산값으로 표시</td></tr>
+          <tr><td>근거 없는 일반화와 범위 단정: "실무에서 Δy를 10bp 안팎으로 잡는다", callable 가격 계산이 "8장 범위"</td><td>독립 검토 2차</td><td>앞 문장은 "Δy를 너무 작게 잡으면 안 된다"로 줄임. 뒤 문장은 노트 p.33 각주 9·10을 근거로 "강의노트가 뒤에서 다룬다고 한 이항 이자율 모형이 필요하므로 이 장에서는 계산하지 않는다"로 고침</td></tr>
+          <tr><td>쪽수 표기 3곳(partial duration 정의와 "when the CF's are fixed"를 p.29로 적음)</td><td>독립 검토 2차에서 PDF와 대조</td><td>p.30으로 수정</td></tr>
+        <tr><td>말투 정리 중 SVB 해석 문장이 "생길 수 있습니다"에서 "생깁니다"로 바뀌어 원인을 단정하는 문장이 됨</td><td>정리 전후 문장 비교</td><td>"생길 수 있습니다"로 되돌림</td></tr>
+<tr><td>JS 문자열 안의 id 속성이 두 번 들어 있어 최신 main의 테스트 31개 중 1건(id 중복 검사)이 실패</td><td>최신 main에 이 장을 올려 시험</td><td>같은 문자열을 한 번만 만들도록 수정, 31개 통과</td></tr></table></div></details>
+      </section>
+      <section id="ap-ai-ch05">
+        <h2>5장 Theory of Immunization</h2>
+<p>ChatGPT로 설명 초안, 계산 로직, HTML/CSS/JavaScript 및 검증 코드를 작성했다. 이후 Claude(Anthropic)로 강의노트 예제 풀이 추가, 학습 경로(필수·선택 심화) 재구성, 수식의 MathML 변환과 기호 설명, Part II 화면 단순화, 독립 검증 스크립트 작성을 수행했다. AI가 만든 수치와 계산은 아래 표의 방법으로 팀원 4가 직접 다시 계산하고 대조했다.</p>
+<div class="scroll"><table><thead><tr><th>검증 대상</th><th>검증 방법</th><th>직접 확인한 결과</th></tr></thead><tbody><tr><td>강의노트 Table 2 (Portfolio A·B·C, 금리 7개 × 시점 0 가치·5년 후 가치·실현수익률 = 63개 값)</td><td>Python으로 V<sub>0</sub>(ŷ)=F(1+ŷ)<sup>−m</sup>, V<sub>5</sub>(ŷ)=F(1+ŷ)<sup>5−m</sup>을 따로 계산해 강의노트 PDF의 값과 대조</td><td>63개 모두 일치 (최대 절대 오차 $0.466, 반올림 범위 내)</td></tr><tr><td>강의노트 Table 3 (Portfolio D, 5년 시점 21개 + 4년 시점 6개)</td><td>50:50 PV 배분으로 같은 방식 재계산</td><td>27개 모두 일치</td></tr><tr><td>Example 5.3 (PV·Duration Matching)</td><td>자산 PV = 10<sup>6</sup>(1.06)<sup>−5</sup>, D = 0.5·3 + 0.5·7 계산</td><td>PV $747,258.17, D = 5</td></tr><tr><td>Example 5.4 (E·F의 S(ŷ), 금리 5개 × 2 = 10개 값)</td><td>10% 기준 A(ŷ), L(ŷ)를 직접 할인해 S(ŷ) 계산</td><td>10개 모두 일치. 강의노트 8% 행 L(ŷ)의 인쇄 오류("2118 8" → 21,187.79) 확인</td></tr><tr><td>Example 5.5 (M²)</td><td>PV 비중으로 가중분산 계산</td><td>M²<sub>L</sub> = 2, M²<sub>E</sub> = 0, M²<sub>F</sub> = 12</td></tr><tr><td>Example 5.6 (영구채 재조정)</td><td>영구채 Duration (1+y)/y를 공식과 현금흐름 수치 합으로 각각 계산, 1년 후 Duration과 재조정 비중 계산</td><td>D<sub>perp</sub> = 21, 최초 비중 50%, 1년 후 자산 D = 12, 재조정 ZCB 비중 9/17 = 52.94%</td></tr><tr><td>Example 5.7 (Dedication 최소비용)</td><td>SciPy linprog(HiGHS)로 선형계획 풀이, 이표채를 포함한 대체해의 비용과 현금흐름 확인</td><td>최소비용 $530,000, 두 해 모두 1·2·3년 지급액과 정확히 일치</td></tr><tr><td>S″(y) = A(M²<sub>A</sub>−M²<sub>L</sub>)/(1+y)² (5.4.2)</td><td>Case 2 Portfolio F에서 2차 미분을 직접 계산한 값과 우변 비교</td><td>양변 665.057114로 일치</td></tr><tr><td>LAB 07 최적화 (극점 열거 알고리즘)</td><td>SciPy linprog로 같은 문제를 3가지 채권 메뉴·여유값 조합에서 풀이</td><td>3·7·10년 ZCB, b=0.5: 2.5 / 전체 12종, b=0.5: 2.5 / b=2: 4.0으로 일치</td></tr><tr><td>LAB 06 재조정</td><td>금리 6% 유지 시 1년 후 Duration Gap, 재조정 전후 자금 보존(목표 + 거래비용 = 총자산) 확인</td><td>Gap = 0, 자금 보존 성립</td></tr><tr><td>Fed SVENY 금리 (6개 관측일 × 10개 만기)</td><td>Federal Reserve 웹 표(feds200628)의 해당 날짜 행과 대조</td><td>6개 관측일 모두(2019-03-19 · 2021-02-17 · 2022-12-23 · 2023-01-19 · 2025-08-05 · 2026-12-04) SVENY01–10 60개 값 일치</td></tr><tr><td>퀴즈 10문항 정답</td><td>10문항 모두 손계산으로 다시 풀어 정답·해설과 대조 (Q1: 100(1.04/1.06)² = 96.262, Q5: M² = 2, Q6: 9/17 = 52.94% 등)</td><td>10문항 모두 일치</td></tr><tr><td>HTML 동작</td><td>Chromium에서 페이지를 열어 모든 LAB 버튼, Part II 시나리오 3개, 목차·학습 경로 링크, 퀴즈 채점을 실행하고 1024·1280·1440px 너비에서 화면 확인</td><td>JS 오류 없음, 퀴즈 10/10·9/10 채점 정상, 링크 이동 정상, 가로 넘침 없음</td></tr></tbody></table></div>
+      </section>
+      <section id="ap-ai-ch06">
+        <h2>6장 Properties of Financial Data</h2>
+<p>OpenAI Codex로 강의노트의 수식과 기호를 대조하고, 장에 내장한 지수 데이터로 예제와 그래프의 통계량을 다시 계산했다. Codex는 수익률의 순서를 섞어 비교하는 실험을 추가하고, 표본이 적을 때의 통계 표시를 수정했으며, 누적수익률과 로그정규 예제를 검산했다.</p>
+        <div class="scroll"><table>
+          <tr><th>검증 대상</th><th>독립 계산 또는 대조</th><th>확인한 결과</th></tr>
+          <tr><td>수식·조건</td><td>강의노트 p.1–2의 누적수익률, p.5의 식 (1)–(3), p.6–7의 μ 정의와 비교</td><td>가격배수를 곱한 결과를 로그합으로 복원했다. μ − ν = σ²/2는 정규 로그수익률에서의 로그 성장률 차이로 명시했다.</td></tr>
+          <tr><td>세 지수의 분포</td><td>HTML에 저장된 1bp 단위 수익률을 Python·NumPy로 복원하고, SciPy로 1·5·21·63일 비중첩 합의 초과첨도를 재계산</td><td>S&amp;P 500은 27.28, 4.95, 3.78, 2.88. NASDAQ-100은 5일 5.93에서 21일 6.05로 증가한다. 집계 효과가 단조롭다고 한 설명을 수정했다.</td></tr>
+          <tr><td>시계열과 VIX</td><td>전체 S&amp;P 500에서 표본평균·표준편차 기준 4σ 초과 횟수를 세고, VIX 짝자료로 피어슨 상관과 최소제곱 기울기를 계산</td><td>16,606일 중 95일(정규 기준 약 1.05일). 6,552쌍의 상관 −0.7132, 기울기 −3.9404. 시차 1의 |r| ACF는 S&amp;P 500 전체에서 0.2444다.</td></tr>
+          <tr><td>예제 1·2</td><td>예제 표의 종가 여섯 개에서 일별 수익률을 다시 계산했다. 2015년 예측은 ν = 0.07422, σ = 0.15435와 표준정규 분위수를 대입했다.</td><td>누적 단순수익률 −27.3280%, 로그합 −31.9214%. 예측 중앙값 2217.53, 평균 2244.10, 90% 구간 [1720.32, 2858.44], 하락 확률 31.53%.</td></tr>
+          <tr><td>연간 표본과 모형</td><td>내장된 65개 연간 r에서 산술평균, 표본표준편차, exp(r) − 1의 평균을 각각 재계산</td><td>평균 로그수익률 7.0856%, 평균 단순수익률 8.7099%, ln(1 + R̄) = 8.3513%. 모형 성장률 8.4341%와 비교했다.</td></tr>
+        <tr><td>오프라인 브라우저</td><td>Chrome에서 네트워크를 끄고 로컬 HTML로 실행해 그림 크기 변경, 퀴즈 채점·재응답, 단계별 풀이와 장 이동을 조작</td><td>이 장의 대화형 그래프 8개, 퀴즈 6문항과 모든 예제가 작동했다. 화면 폭 768·1024·1440px에서 페이지의 가로 넘침이 없었다.</td></tr>
+        </table></div>
+      </section>
+      <section id="ap-ai-ch07">
+        <h2>7장 Options &amp; Futures Basics</h2>
+<p>사용 도구: ChatGPT / Codex (설명·MathML·SVG·JavaScript·퀴즈 작성, Python 재계산, 브라우저 검사). 팀원 5가 노테이션과 실제 구현을 직접 검토했다(2026-12-13).</p>
+<div class="scroll"><table><tr><th>검증 항목</th><th>방법</th><th>결과와 수정</th></tr>
+<tr><td>원문 대조</td><td>강의노트 7번 p.1–21의 정의·가정·기호·페이지 대조. p.5·8·19·20은 PDF 화면으로도 확인</td><td>선도가격의 첨자와 옵션가치 함수의 인수를 생략 없이 원문대로 표기. 풋콜패리티를 원문 식의 좌변·우변 포트폴리오로 구분</td></tr>
+<tr><td>수치 재계산</td><td>Python(Decimal)으로 프리미엄 미래가치·손익·분기점, 패리티, 합성 포지션, 콜 스프레드 Greeks를 독립 계산</td><td>모두 일치. 93.81 × 1.02 = 95.69 (원문 표시 $95.68은 반올림 차이로 본문에 명시), 패리티 일치 풋 약 $74.20, 6개 포지션의 지급액·손익 144개 조건 일치</td></tr>
+<tr><td>입력과 채점</td><td>사용자 정의 문제(Chrome·Edge 각 28조건, Firefox 12조건), 잘못된 입력, 채점 허용오차 경계</td><td>소수 셋째 자리 이하 입력은 자동 반올림하지 않고 안내 후 계산을 멈추도록 수정. 짧은 기간이 0.00년으로 표시되면서 이자가 계산되던 불일치 해결</td></tr>
+<tr><td>경계값</td><td>패리티 슬라이더의 $0.01 단위, 풋 손익분기점 0, 반 센트 반올림</td><td>콜 19.60은 범위 밖, 19.61은 범위 안으로 판정되도록 정렬. "$0.00로 음수"라는 모순 안내 제거</td></tr>
+<tr><td>화면과 실행 환경</td><td>Chrome·Edge·Firefox, 1024·1440px, 밝은·어두운 테마, 큰 글씨, 오프라인 실행, 장 20회 재진입</td><td>콘솔 오류·외부 요청 없음, 이벤트 누적 없음. 확대 화면에서 기호표 겹침과 SVG 아래첨자 잘림 수정</td></tr>
+<tr><td>설명 보완</td><td>원문과 본문 설명 비교</td><td>매수·매도와 상승·하락 노출 구분, 연속복리와 반기복리 분리, 유럽형 풋의 할인 상한을 원문 공통 상한과 구분, 유럽형 풋의 만기·Theta 예외 명시</td></tr>
+<tr><td>검사하지 않은 범위</td><td>—</td><td>실제 학습자 평가, Safari, 다른 기기. 화면 확대는 CSS zoom으로 모사</td></tr>
+</table></div>
+      </section>
+      <section id="ap-ai-ch08">
+        <h2>8장 Binomial Option Pricing Model</h2>
+<div class="scroll"><table>
+          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
+          <tr><td>Claude (Anthropic)</td><td>절 구성 기획, 위젯 HTML/JS 초안, MathML 수식 작성</td><td>강의노트 8번(2026-11-25 판)의 식·기호·가정과 한 줄씩 대조</td><td>개정판 기준으로 식 번호를 맞춤(q: 식 18, BSM: 식 33). 예제 4는 본문(하락 시 ÷1.15)과 그림(−15%)의 설정이 달라, 그림의 노드 값과 답($4.52)에 맞춰 d = 0.85로 통일</td></tr>
+          <tr><td>Python (numpy, scipy)</td><td>본문의 모든 계산 예제 재계산</td><td>위젯 계산 엔진과 별도로 Python으로 다시 계산해 소수 넷째 자리까지 비교 (예제 1, 2, 4, 룩백, BSM, CRR 수렴, 위험중립 평균·중앙값)</td><td>모두 일치. 강의노트 그림의 노드 값(13.02, 9.25, 6.50, 1.97, 1.25)과도 일치</td></tr>
+          <tr><td>Python (numpy)</td><td>동적 델타 헤징 시뮬레이션 설계</td><td>경로 2,000개로 따로 시뮬레이션해 추적오차 표준편차가 리밸런싱 빈도의 제곱근에 반비례하는지 확인</td><td>월 3.97, 주 1.98, 일 0.91로 위젯 값(3.86, 1.89, 0.87)과 같은 수준. 이항 세계에서는 추적오차가 정확히 0</td></tr>
+          <tr><td>Claude (브라우저) + Python</td><td>Microsoft 일별 주가 수집과 정리</td><td>Yahoo Finance 표에서 260거래일 수정종가를 추출하고, 중복일·주말·4일 넘는 공백·배당 행 혼입 여부를 확인. σ̂, BSM 가격, 실제 경로 추적오차를 Python으로 다시 계산</td><td>배당 행 4개를 가격 행과 분리. 위젯 값과 일치(σ̂ 0.3213, C₀ $38.49, 매일 헤지 TE −7.42)</td></tr>
+          <tr><td>Claude (헤드리스 브라우저)</td><td>위젯 동작 점검</td><td>모든 버튼·프리셋·선택지를 조작하고 경계값을 입력해 콘솔 오류와 NaN 표시 여부 확인</td><td>콘솔 오류 없음, NaN·Infinity 표시 없음</td></tr>
+        </table></div>
+      </section>
+      <section id="ap-ai-ch09">
+        <h2>9장 Brownian Motion &amp; GBM</h2>
+<p>OpenAI Codex로 강의노트의 가격·로그가격 드리프트 식을 대조하고, GBM 예제의 수치와 2015년 S&amp;P 500 관측값을 검산했다. Codex는 같은 경로를 더 잘게 나누어 이차변동을 비교하도록 실험을 수정하고, 하루와 연초 이후의 지수 변화를 비교하는 표를 추가했다.</p>
+        <div class="scroll"><table>
+          <tr><th>대상</th><th>대조 방법</th><th>확인 결과와 반영 내용</th></tr>
+          
+            <tr><td>가격과 로그가격</td><td>원문 p.7, 12–16의 식 (9.1), (9.16)–(9.19) 및 Example 9.3과 대조</td><td>ν는 로그가격 드리프트, μ = ν + σ²/2는 가격 드리프트입니다. 원문 p.15의 짧은 기간 근사 μh와 유한기간의 기대 단순수익률 e<sup>μh</sup> − 1을 구분했습니다.</td></tr>
+            <tr><td>이항 랜덤워크</td><td>Python의 cosh(1/√n)<sup>n</sup>과 화면 계산 코드를 별도로 실행해 비교</td><td>s = 1에서 n = 8이면 1.63218, n = 1024이면 1.64859입니다. 극한은 e<sup>1/2</sup> ≈ 1.64872입니다.</td></tr>
+            <tr><td>Itô 보조정리</td><td>원문 p.10–12의 식 (9.8)–(9.16)을 f(X) = e<sup>X</sup>, f(S) = ln S에 적용하고 균등 분할의 분산 계산</td><td>제곱증분합의 분산은 2t²/n입니다. 분할을 두 배씩 늘리는 실험에서 같은 경로를 사용하도록 수정했습니다.</td></tr>
+            <tr><td>예제 1·2</td><td>Python 지수·로그와 표준정규분포 누적·역누적함수로 본문 수치 독립 계산</td><td>예제 1의 (가) 평균 46.94, 중앙값 46.01입니다. 10년 추정 예제의 평균 2217.00, 중앙값 2171.10, 중앙 95% 구간 [1453.98, 3241.91], 하락 확률 39.77%를 확인했습니다.</td></tr>
+            <tr><td>S&amp;P 500 관측 및 해석</td><td>CRAN 자료 설명, 첨부 HTML의 시작 지수와 252개 종가, 네 추정 기간의 모수를 점검하고 별도 계산</td><td>2014년 마지막 종가는 2058.90, 2015년 마지막 종가는 2043.94였습니다. 10년 추정치로 8월 24일의 하루 z는 −3.14, 연초부터는 −0.72입니다. 점별 예측구간과 하루 충격을 각각 표시했습니다.</td></tr>
+            <tr><td>실습 동작</td><td>JavaScript 계산을 Node.js에서 실행해 추정 기간 4개 × 예측구간 2개 × 관측일 3개 조합과 슬라이더 경계값을 점검</td><td>24개 조합에서 수치와 그래프 좌표를 정상 생성했습니다. s = t일 때 증가분의 상관을 계산할 수 없다는 표시도 확인했습니다.</td></tr>
+          
+        <tr><td>관측 자료 교차 확인</td><td>2015년 252개 내장 종가를 분기별로 나누어 최고·최저·마지막 종가를 계산하고 SEC 공시의 분기별 표와 대조</td><td>네 분기의 12개 값이 일치했다. 3분기 최고 2128.28, 최저 1867.61, 마지막 종가 1920.03을 포함한다.</td></tr><tr><td>오프라인 브라우저</td><td>Chrome에서 네트워크를 끄고 로컬 HTML로 실행해 그림 크기 변경, 퀴즈 채점·재응답, 단계별 풀이와 장 이동을 조작</td><td>이 장의 대화형 그래프 8개, 퀴즈 6문항과 모든 예제가 작동했다. 화면 폭 768·1024·1440px에서 페이지의 가로 넘침이 없었다.</td></tr>
+        </table></div>
+      </section>
+      <section id="ap-ai-ch10">
+        <h2>10장 Portfolio Selection</h2>
+<p>사용 도구: ChatGPT Codex (구성·설명·MathML·SVG·JavaScript·퀴즈 작성), Python/NumPy/SciPy (독립 수치 검증). 팀원 5가 노테이션과 실제 구현을 직접 검토했다(2026-12-13).</p>
+<div class="scroll"><table><tr><th>검증 항목</th><th>방법</th><th>결과와 수정</th></tr>
+<tr><td>원문 대조</td><td>Lec10_CAPM.pdf Section 1–5 (p.1–11)의 정의·식·기호·함수 인수 대조</td><td>p.2 각주의 w = 0/1 설명이 p.1 본문 정의와 반대여서 본문 정의를 따름. p.7–8 일부 분산식의 전치 생략은 복제하지 않고 p.6의 분산 정의를 사용. 벡터·행렬의 굵기와 스칼라 구분</td></tr>
+<tr><td>수치 재계산</td><td>공분산행렬의 양의 정부호, 3자산 MV·T, 목표 수익률별 해석해를 NumPy로 재계산하고 SciPy 제약 최적화와 비교 (목표 121개, 무작위 비중 10,000개, 사용자 정의 10,000조건)</td><td>모두 일치</td></tr>
+<tr><td>효율 판정</td><td>슬라이더로 가능한 비중 501,501개의 판정을 정수 연산으로 구한 최소분산 조건과 비교</td><td>최적점에 가까운 비중을 효율적이라고 분류하던 오류 수정. 최소분산 조합 609개 일치</td></tr>
+<tr><td>입력과 표시</td><td>사용자 정의 문제, 상관계수 −0.999 등 경계 입력, 작은 분산</td><td>문제에는 −1.00으로 보이지만 원값으로 채점되던 불일치를 0.01 단위 입력 검사로 수정. 작은 분산은 과학 표기로 표시. 기대수익률 ±1.005%가 ±1.00%로 표시되던 반올림 수정</td></tr>
+<tr><td>그래프</td><td>음수 비중, 접점·최소위험점, 가까운 점의 이름</td><td>음수 비중의 σ에 절댓값 적용, MV 아래쪽을 비효율적 부분으로 구분, 같은 좌표의 이름을 합쳐 겹침 제거</td></tr>
+<tr><td>화면과 실행 환경</td><td>Chrome·Edge·Firefox, 1024·1440px, 밝은·어두운 테마, 오프라인 실행, 장 20회 재진입</td><td>콘솔 오류·외부 요청 없음, 이벤트·관찰자 누적 없음</td></tr>
+<tr><td>검사하지 않은 범위</td><td>—</td><td>실제 학습자 평가, Safari, 다른 기기. Portfolio Visualizer는 입력 화면까지만 확인</td></tr>
+</table></div>
       </section>
     </article>
     <!-- APPENDIX_CONTENT_END -->

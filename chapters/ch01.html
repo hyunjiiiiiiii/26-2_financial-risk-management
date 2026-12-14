@@ -24,8 +24,8 @@
     <!-- CHAPTER_CONTENT_START -->
     <article class="chapter chapter-ch01" data-chapter="ch01">
       <header>
-        <div class="meta"><span class="badge">제1부 · Chapter 1</span><span class="badge">강의노트: 1번 전체 (p.1–14)</span></div>
-        <h1>Theory of Interest · 이자론</h1>
+        <div class="meta"><span class="badge">제1부 · Chapter 1</span></div>
+        <h1>Theory of Interest&nbsp;· 이자론</h1>
         <p>강의노트 1번은 화폐의 시간가치, 연금, 비연간 이자율, 내부수익률을 짧게 정리하고 대부분의 예제를 연습문제로 남겨 둔다. 이 장은 학생이 자주 혼동하는 네 가지, 즉 할인계수의 방향, 연금 공식의 사용 절차, APR과 AER의 변환, IRR의 계산을 그래프와 계산기로 보충하고 강의노트 예제의 풀이를 단계별로 제시한다.</p>
         <div class="note"><b>학습 목표</b>
           <ul>
@@ -279,71 +279,21 @@
         </div>
       </section>
 
-      <!-- ===================== 1.6 Summary ===================== -->
-      <section id="ch01-sum">
-        <h2>1.6 핵심 수식과 기호</h2>
-        <div class="scroll"><table>
-          <tr><th>기호</th><th>뜻</th><th>강의노트</th></tr>
-          <tr><td><math><mi>r</mi></math></td><td>단위 시간(기본은 1년)에 대한 실효이율. 연이율 100r%</td><td>p.1</td></tr>
-          <tr><td><math><mi>P</mi></math>, <math><mi>F</mi></math></td><td>원금(현재 금액), 미래 금액</td><td>p.1–2</td></tr>
-          <tr><td><math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>t</mi></msup></math></td><td>적립계수 (accumulation factor)</td><td>p.1–2</td></tr>
-          <tr><td><math><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>, <math><msup><mi>v</mi><mi>t</mi></msup></math></td><td>할인계수 (discount factor)</td><td>p.2</td></tr>
-          <tr><td><math><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math></td><td>1기 말부터 $1씩 n회 지급하는 연금의 현재가치 = (1 − v<sup>n</sup>)/r</td><td>p.3</td></tr>
-          <tr><td><math><mi>n</mi></math>, <math><mi>C</mi></math></td><td>지급 횟수, 회당 지급액</td><td>p.3, p.10</td></tr>
-          <tr><td><math><mi>g</mi></math></td><td>성장연금의 매기 성장률. DDM은 r &gt; g 필요</td><td>p.4</td></tr>
-          <tr><td><math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup></math></td><td>연 m회 복리 APR (명목 연이율). 주기당 실효이율은 i<sup>(m)</sup>/m</td><td>p.6–7</td></tr>
-          <tr><td>AER</td><td>연 실효이율 = (1 + i<sup>(m)</sup>/m)<sup>m</sup> − 1</td><td>p.6–7</td></tr>
-          <tr><td><math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msup></math></td><td>연속복리 APR, 이력(force of interest) = ln(1 + AER)</td><td>p.8–9</td></tr>
-          <tr><td><math><msub><mi>CF</mi><mi>t</mi></msub></math>, IRR</td><td>시점 t의 순현금흐름, Σ v<sup>t</sup>CF<sub>t</sub> = 0의 해</td><td>p.12–13</td></tr>
-        </table></div>
-        <div class="scroll"><table>
-          <tr><th>공식</th><th>쓰는 상황</th></tr>
-          <tr><td>FV = P(1+r)<sup>t</sup>, PV = Fv<sup>t</sup></td><td>현금흐름 하나를 다른 시점으로 옮길 때</td></tr>
-          <tr><td>a<sub>n|r</sub> = (1 − v<sup>n</sup>)/r</td><td>같은 금액이 같은 간격으로 n회 지급될 때</td></tr>
-          <tr><td>PV = [1 − ((1+g)/(1+r))<sup>n</sup>]/(r − g), 극한 1/(r − g)</td><td>지급액이 일정 비율로 커질 때, 배당할인모형</td></tr>
-          <tr><td>AER = (1 + i<sup>(m)</sup>/m)<sup>m</sup> − 1 = e<sup>i<sup>(∞)</sup></sup> − 1</td><td>복리 주기가 다른 이율을 비교할 때</td></tr>
-          <tr><td>P = C·a<sub>n|r</sub></td><td>대출, 할부, 주택담보대출 상환액</td></tr>
-          <tr><td>Σ v<sup>t</sup>CF<sub>t</sub> = 0</td><td>투자안의 수익률(IRR) 비교</td></tr>
-        </table></div>
-      </section>
-
       <!-- ===================== Quiz ===================== -->
       <section id="ch01-quiz">
-        <h2>1.7 확인 퀴즈</h2>
+        <h2>1.6 확인 퀴즈</h2>
         <div id="ch01-quiz-box"></div>
       </section>
 
       <!-- ===================== AI ===================== -->
-      <section id="ch01-ai">
-        <h2>1.8 AI 활용 및 검증</h2>
-        <div class="scroll"><table>
-          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
-          <tr><td>Claude Code (Claude Opus 5.5)</td><td>강의노트 1번 PDF에서 추출한 텍스트를 바탕으로 절 구성, 설명, MathML 수식, 인터랙티브 코드, 예제 풀이, 퀴즈 초안 작성</td><td>모든 예제 수치를 Python으로 따로 계산하여 본문 값과 대조 (아래 표)</td><td>강의노트에 답이 적힌 값은 모두 일치. 예제 12의 $609.06은 강의노트 풀이와 같고, 광고 금액 $610와의 차이는 반올림 때문임을 본문에 밝힘</td></tr>
-          <tr><td>Claude Code</td><td>강의노트 기호(v, a<sub>n|r</sub>, i<sup>(m)</sup>, AER, i<sup>(∞)</sup>) 유지 여부 점검</td><td>강의노트 p.1–14 텍스트와 본문 기호를 대조</td><td>강의노트 표기를 그대로 사용. a<sub>n|r</sub>의 꺾쇠 기호는 웹 수식 표현 한계로 n̄| 형태로 표시</td></tr>
-          <tr><td>headless Chrome 자동 점검</td><td>슬라이더·입력값 경계(r = 0, g = r, 빈 입력)에서 화면 표시 확인</td><td>콘솔 오류와 NaN·Infinity 표시 여부 확인</td><td>r = g, r = 0인 경우를 별도 분기로 처리</td></tr>
-        </table></div>
-        <div class="scroll"><table>
-          <tr><th>예제</th><th class="r">강의노트 값</th><th class="r">Python 재계산</th><th>비고</th></tr>
-          <tr><td>APR 12% 월복리의 AER (p.6)</td><td class="r">12.683%</td><td class="r">12.6825%</td><td>일치</td></tr>
-          <tr><td>APR 12% 분기복리의 AER (p.6)</td><td class="r">12.551%</td><td class="r">12.5509%</td><td>일치</td></tr>
-          <tr><td>예제 9: e<sup>0.1</sup> − 1 (p.8)</td><td class="r">10.517%</td><td class="r">10.5171%</td><td>일치</td></tr>
-          <tr><td>예제 12: 월 상환액 (p.11)</td><td class="r">$609.06</td><td class="r">$609.058</td><td>일치</td></tr>
-          <tr><td>IRR Peter / Lucy (p.12)</td><td class="r">4.35% / 4.88%</td><td class="r">4.3532% / 4.8809%</td><td>일치</td></tr>
-          <tr><td>예제 1: FV<sub>2</sub>, PV, FV<sub>4</sub></td><td class="r">답 없음</td><td class="r">218.36 / 194.3396 / 245.3493</td><td>본문 풀이에 사용</td></tr>
-          <tr><td>예제 3, 4.2</td><td class="r">답 없음</td><td class="r">772,173.49 / 300</td><td>본문 풀이에 사용</td></tr>
-          <tr><td>예제 5.4, 7, 8, 10</td><td class="r">답 없음</td><td class="r">12.3040% 등</td><td>변환기 표와 같은 공식으로 계산</td></tr>
-          <tr><td>예제 11 (1)–(3)</td><td class="r">답 없음</td><td class="r">23.0951 / 46.7675 / 46.6985</td><td>본문 표에 사용</td></tr>
-          <tr><td>예제 13</td><td class="r">답 없음</td><td class="r">2,922.95 / 2,338.36</td><td>본문 풀이에 사용</td></tr>
-        </table></div>
-        <p class="todo">팀원 1이 직접 확인한 내용(강의노트와의 대조, 손계산 확인, 수정한 부분)을 이 표에 추가한다.</p>
-      </section>
 
       <!-- ===================== References ===================== -->
       <section id="ch01-ref">
-        <h2>1.9 참고자료</h2>
+        <h2>1.7 참고자료</h2>
         <ul>
           <li>강의노트 1번, <i>Theory of Interest: A short introduction</i> (1_Lec_TheoryOfInterest_v1a.pdf). 1.1절 p.1–2 (Section 1), 1.2절 p.3–4 (Section 2), 1.3절 p.5–9 (Section 3, 4.1–4.2), 1.4절 p.9–11 (Section 4.3), 1.5절 p.11–14 (Section 5).</li>
           <li>이 장의 내용은 2장(채권 가격결정)의 연금 공식과 수익률 계산으로 이어진다: <a href="#ch02">Chapter 2. Bond Pricing</a></li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch01">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch01">부록 2. 핵심 수식 정리</a></li>
         </ul>
       </section>
     </article>

@@ -3,11 +3,12 @@
 
 사용법
     python build.py              개발용 빌드 → dist/textbook.html
-    python build.py --release    제출용 검사 포함 (작성 예정 장/부록, 미입력 이름이 있으면 실패)
+    python build.py --release    제출용 검사 포함 (작성 예정 표시나 팀원 이름 누락이 있으면 실패)
     python build.py --check      검사만 하고 파일은 쓰지 않음
 
 동작
     1. chapters.json 과 chapters/chXX.html, appendix/*.html 을 읽는다.
+       팀원 이름·학번·역할은 plan/인적사항.md (Git 제외, 로컬 전용) 가 있을 때만 결과물에 넣는다.
     2. 마커(CHAPTER_CSS / CHAPTER_CONTENT / CHAPTER_JS, APPENDIX_CONTENT) 사이를 추출하고
        ID 접두사, CSS 범위, 장 등록 키, 목차 링크 등 구조를 검사한다.
     3. index.html shell 에 공통 CSS + 장별 CSS, 장별 <template>, 목차 데이터,
@@ -28,7 +29,8 @@ from pathlib import Path
 ROOT_DEFAULT = Path(__file__).resolve().parent
 CHAPTER_ID_RE = re.compile(r"^ch\d{2}$")
 APPENDIX_ID_RE = re.compile(r"^ap-[a-z]+$")
-STATUSES = ("planned", "draft", "sample", "review", "done")
+PEOPLE_FILE = "plan/인적사항.md"
+PEOPLE_RE = re.compile(r"^\s*[-*]?\s*member/(\d+)\s*(?:,\s*([^:：]+?))?\s*[:：]\s*([^,，]+?)\s*[,，]\s*(\d{6,})\s*$")
 CHAPTER_MARKERS = ("CHAPTER_CSS", "CHAPTER_CONTENT", "CHAPTER_JS")
 APPENDIX_MARKERS = ("APPENDIX_CONTENT",)
 SHELL_SLOTS = ("BUILD:STYLE", "BUILD:TEMPLATES", "BUILD:DATA", "BUILD:SCRIPTS")
@@ -348,7 +350,7 @@ def load_meta(root, probs):
     except json.JSONDecodeError as e:
         probs.error("chapters.json", "JSON 형식 오류: {}행 {}열 {}".format(e.lineno, e.colno, e.msg))
         return None
-    for key in ("title", "subtitle", "status_labels", "members", "parts", "chapters", "appendices"):
+    for key in ("title", "subtitle", "members", "parts", "chapters", "appendices"):
         if key not in meta:
             probs.error("chapters.json", "필수 항목 '{}' 누락".format(key))
     if probs.errors:
@@ -358,7 +360,7 @@ def load_meta(root, probs):
     seen = set()
     for i, c in enumerate(meta["chapters"]):
         where = "chapters.json chapters[{}]".format(i)
-        for key in ("id", "number", "part", "title", "title_ko", "lecture", "range", "owner", "status"):
+        for key in ("id", "number", "part", "title", "title_ko", "lecture", "owner"):
             if key not in c:
                 probs.error(where, "필수 항목 '{}' 누락".format(key))
         cid = c.get("id", "")
@@ -373,11 +375,9 @@ def load_meta(root, probs):
             probs.error(where, "part {} 가 parts 에 없습니다".format(c.get("part")))
         if c.get("owner") not in slots:
             probs.error(where, "owner '{}' 가 members 에 없습니다".format(c.get("owner")))
-        if c.get("status") not in STATUSES:
-            probs.error(where, "status '{}' 는 {} 중 하나여야 합니다".format(c.get("status"), ", ".join(STATUSES)))
     for i, a in enumerate(meta["appendices"]):
         where = "chapters.json appendices[{}]".format(i)
-        for key in ("id", "number", "title", "file", "status"):
+        for key in ("id", "number", "title", "file"):
             if key not in a:
                 probs.error(where, "필수 항목 '{}' 누락".format(key))
         if not APPENDIX_ID_RE.match(a.get("id", "")):
@@ -385,9 +385,28 @@ def load_meta(root, probs):
         if a.get("id") in seen:
             probs.error(where, "id '{}' 중복".format(a.get("id")))
         seen.add(a.get("id"))
-        if a.get("status") not in STATUSES:
-            probs.error(where, "status '{}' 오류".format(a.get("status")))
     return meta
+
+
+def load_people(root, probs):
+    """plan/인적사항.md 의 'member/N[, 역할]: 이름, 학번' 줄을 읽어 {'팀원 N': {...}} 로 돌려준다.
+
+    이 파일은 Git 에 올리지 않는 로컬 전용 파일이다. 없으면 빈 dict (결과물에는 '팀원 N' 만 표시).
+    """
+    path = root / PEOPLE_FILE
+    if not path.is_file():
+        return {}
+    text = read_text(path, PEOPLE_FILE, probs)
+    people = {}
+    for i, line in enumerate((text or "").splitlines(), 1):
+        if "member/" not in line:
+            continue
+        m = PEOPLE_RE.match(line)
+        if not m:
+            probs.warn(PEOPLE_FILE, "{}행을 읽지 못했습니다 (형식: member/N[, 역할]: 이름, 학번)".format(i))
+            continue
+        people["팀원 " + m.group(1)] = {"name": m.group(3), "student_id": m.group(4), "role": (m.group(2) or "").strip()}
+    return people
 
 
 # --------------------------------------------------------------------------- 빌드
@@ -463,15 +482,12 @@ def build(root, release=False):
         templates.append('<template id="tpl-{}">{}</template>'.format(cid, content.strip()))
         scripts.append("<!-- {} -->\n{}".format(cid, js))
         todo = len(re.findall(r'class="[^"]*\btodo\b', content))
-        d = {k: c[k] for k in ("id", "number", "part", "title", "title_ko", "lecture", "range", "owner", "status") if k in c}
+        d = {k: c[k] for k in ("id", "number", "part", "title", "title_ko", "owner")}
         d.update(kind="chapter", scope=c.get("scope", []), sections=sections)
         data_chapters.append(d)
-        rows.append((cid, c["status"], c["owner"], len(sections), todo))
-        if release:
-            if c["status"] != "done":
-                probs.error(rel, "[release] 상태가 '{}' 입니다 (done 이어야 함)".format(meta["status_labels"].get(c["status"], c["status"])))
-            if todo:
-                probs.error(rel, '[release] 작성 예정 표시(class="todo") {}개가 남아 있습니다'.format(todo))
+        rows.append((cid, c["owner"], len(sections), todo))
+        if release and todo:
+            probs.error(rel, '[release] 작성 예정 표시(class="todo") {}개가 남아 있습니다'.format(todo))
 
     for a in meta["appendices"]:
         aid, rel = a["id"], a["file"]
@@ -491,20 +507,20 @@ def build(root, release=False):
         all_hrefs += [(rel, h) for h in hrefs]
         templates.append('<template id="tpl-{}">{}</template>'.format(aid, content.strip()))
         todo = len(re.findall(r'class="[^"]*\btodo\b', content))
-        d = {k: a[k] for k in ("id", "number", "title", "status")}
+        d = {k: a[k] for k in ("id", "number", "title")}
         d.update(kind="appendix", sections=sections)
         data_appendices.append(d)
-        rows.append((aid, a["status"], "-", len(sections), todo))
-        if release:
-            if a["status"] != "done":
-                probs.error(rel, "[release] 상태가 '{}' 입니다 (done 이어야 함)".format(meta["status_labels"].get(a["status"], a["status"])))
-            if todo:
-                probs.error(rel, '[release] 작성 예정 표시(class="todo") {}개가 남아 있습니다'.format(todo))
+        rows.append((aid, "-", len(sections), todo))
+        if release and todo:
+            probs.error(rel, '[release] 작성 예정 표시(class="todo") {}개가 남아 있습니다'.format(todo))
 
-    if release:
-        for m in meta["members"]:
-            if not m.get("name", "").strip():
-                probs.error("chapters.json", "[release] {} 의 이름(name)이 비어 있습니다".format(m.get("slot")))
+    people = load_people(root, probs)
+    members = []
+    for m in meta["members"]:
+        p = people.get(m["slot"], {})
+        members.append(dict(slot=m["slot"], **p))
+        if release and not p.get("name"):
+            probs.error(PEOPLE_FILE, "[release] {} 의 이름·학번이 없습니다 (member/{} 줄 필요)".format(m["slot"], m["slot"].split()[-1]))
 
     # 전체 ID 중복 / 목차 링크 검사
     for v, where in sorted(all_ids.items()):
@@ -521,7 +537,9 @@ def build(root, release=False):
         return None, probs, rows
 
     style_text = "\n".join("/* ===== {} ===== */\n{}".format(name, css.strip()) for name, css in styles)
-    data = {k: meta[k] for k in ("title", "subtitle", "status_labels", "members", "parts")}
+    data = {k: meta[k] for k in ("title", "subtitle", "parts")}
+    data["affiliation"] = meta.get("affiliation", "")
+    data["members"] = members
     data["chapters"], data["appendices"] = data_chapters, data_appendices
     data_json = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     script_text = "\n".join([
@@ -580,9 +598,11 @@ def main(argv=None):
     html, probs, rows = build(root, release=args.release)
 
     if rows:
-        print("{:<12} {:<10} {:<8} {:>6}  {:>6}".format("항목", "상태", "담당", "하위목차", "작성예정"))
-        for rid, status, owner, nsec, todo in rows:
-            print("{:<12} {:<10} {:<8} {:>6}  {:>6}".format(rid, status, owner, nsec, todo))
+        print("{:<12} {:<8} {:>6}  {:>6}".format("항목", "담당", "하위목차", "작성예정"))
+        for rid, owner, nsec, todo in rows:
+            print("{:<12} {:<8} {:>6}  {:>6}".format(rid, owner, nsec, todo))
+    if (root / PEOPLE_FILE).is_file():
+        print("팀원 정보: {} 반영 (Git 제외 로컬 파일)".format(PEOPLE_FILE))
     for w in probs.warnings:
         print("[경고] " + w)
     if probs.errors:

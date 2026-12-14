@@ -20,8 +20,8 @@
     <!-- CHAPTER_CONTENT_START -->
     <article class="chapter chapter-ch02" data-chapter="ch02">
       <header>
-        <div class="meta"><span class="badge">제1부 · Chapter 2</span><span class="badge">강의노트: 2번 p.1–20</span></div>
-        <h1>Bond Pricing · 채권 가격결정</h1>
+        <div class="meta"><span class="badge">제1부 · Chapter 2</span></div>
+        <h1>Bond Pricing&nbsp;· 채권 가격결정</h1>
         <p>강의노트 2번 전반부는 채권의 종류를 나열한 뒤 고정 쿠폰 채권의 가격식, 수익률(YTM)의 표기 관례, 가격-수익률 관계를 다룬다. 이 장은 1장의 연금 공식이 채권 가격식으로 바뀌는 과정을 현금흐름 그림으로 보여 주고, "가격이 먼저 주어지고 수익률은 그 결과"라는 점을 계산기로 확인하게 하며, 가격 곡선의 감소성·볼록성과 할증·액면·할인 채권의 관계를 그래프로 보충한다.</p>
         <div class="note"><b>학습 목표</b>
           <ul>
@@ -207,63 +207,23 @@
         </div>
       </section>
 
-      <!-- ===================== Summary ===================== -->
-      <section id="ch02-sum">
-        <h2>2.5 핵심 수식과 기호</h2>
-        <div class="scroll"><table>
-          <tr><th>기호</th><th>뜻</th><th>강의노트</th></tr>
-          <tr><td><math><mi>F</mi></math></td><td>액면가 (원금)</td><td>p.2, p.11</td></tr>
-          <tr><td><math><mi>c</mi></math>, <math><mi>C</mi></math></td><td>쿠폰 이자율(APR), 쿠폰 금액. 반년 지급 C = F·c/2, 연 지급 C = F·c</td><td>p.11</td></tr>
-          <tr><td><math><mi>n</mi></math></td><td>쿠폰 지급 횟수 (만기 연수 × 연간 지급 횟수)</td><td>p.11</td></tr>
-          <tr><td><math><mi>P</mi></math></td><td>시장에서 관찰되는 채권 가격 (입력)</td><td>p.12</td></tr>
-          <tr><td><math><mi>r</mi></math></td><td>쿠폰 주기당 실효수익률, 식 (1)의 해 (출력)</td><td>p.11–12</td></tr>
-          <tr><td>YTM = <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mi>m</mi><mi>r</mi></math></td><td>만기수익률. APR 관례로 연율화한 수익률</td><td>p.13–14</td></tr>
-          <tr><td>위험 프리미엄</td><td>같은 만기의 회사채 수익률 − 국채 수익률</td><td>p.15</td></tr>
-        </table></div>
-        <div class="scroll"><table>
-          <tr><th>공식</th><th>쓰는 상황</th></tr>
-          <tr><td>P = C·a<sub>n|r</sub> + F(1+r)<sup>−n</sup></td><td>가격 P에서 수익률 r을 구할 때 (식 1)</td></tr>
-          <tr><td>YTM = m·r, r = i<sup>(m)</sup>/m</td><td>쿠폰 주기당 수익률과 시장 표시 수익률 사이의 변환</td></tr>
-          <tr><td>P = F(1+r)<sup>−n</sup></td><td>무이표채</td></tr>
-          <tr><td>P′(r) &lt; 0, P″(r) &gt; 0</td><td>금리 변화에 대한 가격 반응의 방향과 비대칭</td></tr>
-          <tr><td>P − F = F(c − r)a<sub>n|r</sub></td><td>할증·액면·할인 채권 판별 (연 1회 쿠폰)</td></tr>
-        </table></div>
-      </section>
-
       <!-- ===================== Quiz ===================== -->
       <section id="ch02-quiz">
-        <h2>2.6 확인 퀴즈</h2>
+        <h2>2.5 확인 퀴즈</h2>
         <div id="ch02-quiz-box"></div>
       </section>
 
       <!-- ===================== AI ===================== -->
-      <section id="ch02-ai">
-        <h2>2.7 AI 활용 및 검증</h2>
-        <div class="scroll"><table>
-          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
-          <tr><td>Claude Code (Claude Opus 5.5)</td><td>강의노트 2번 p.1–20에서 추출한 텍스트를 바탕으로 절 구성, 채권 종류 비교표, MathML 수식, 계산기·그래프 코드, 예제 풀이, 퀴즈 초안 작성</td><td>예제 수치를 Python으로 따로 계산하여 본문 값과 대조 (아래 표)</td><td>강의노트에 답이 적힌 값은 모두 일치</td></tr>
-          <tr><td>Claude Code</td><td>담당 범위 확인 (p.21 이후 현물·선도이자율은 3장 담당)</td><td>분담안과 강의노트 목차 대조</td><td>현물이자율 내용은 넣지 않고 3장 링크로 연결</td></tr>
-          <tr><td>headless Chrome 자동 점검</td><td>슬라이더·입력값 경계(쿠폰 0%, 가격 0 또는 빈 입력)에서 화면 표시 확인</td><td>콘솔 오류와 NaN·Infinity 표시 여부 확인</td><td>잘못된 가격 입력 시 안내 문구를 표시하도록 처리</td></tr>
-        </table></div>
-        <div class="scroll"><table>
-          <tr><th>예제</th><th class="r">강의노트 값</th><th class="r">Python 재계산</th><th>비고</th></tr>
-          <tr><td>p.9 증서: 반년 쿠폰, 만기 지급액</td><td class="r">$21.25 / $1,021.25</td><td class="r">21.25 / 1,021.25</td><td>일치</td></tr>
-          <tr><td>예제 1 (p.14): r, YTM</td><td class="r">인쇄본에 답 없음</td><td class="r">r = 4.0000%, YTM 8%</td><td>P(4%) = 1,197.928로 문제의 가격과 일치</td></tr>
-          <tr><td>예제 2 (p.16): 30년 무이표채</td><td class="r">$169.733</td><td class="r">169.7331</td><td>일치</td></tr>
-          <tr><td>2.4절 금리 충격 (c = r = 6%, n = 10, ±1%p)</td><td class="r">–</td><td class="r">+77.217 / −70.236</td><td>본문 수치 확인에 사용</td></tr>
-          <tr><td>P − F = F(c − r)a<sub>n|r</sub> (c = 8%, r = 6%, n = 10)</td><td class="r">–</td><td class="r">양변 모두 1,147.2017</td><td>항등식 수치 확인</td></tr>
-        </table></div>
-        <p class="todo">팀원 1이 직접 확인한 내용(강의노트와의 대조, 손계산 확인, 수정한 부분)을 이 표에 추가한다.</p>
-      </section>
 
       <!-- ===================== References ===================== -->
       <section id="ch02-ref">
-        <h2>2.8 참고자료</h2>
+        <h2>2.6 참고자료</h2>
         <ul>
           <li>강의노트 2번, <i>Bond Pricing Basics</i> (2_BondPricing_v3a.pdf). 2.1절 p.2, p.8–11, 2.2절 p.3–8, 2.3절 p.10–16, 2.4절 p.17–20.</li>
           <li>연금 공식과 IRR: <a href="#ch01">Chapter 1. Theory of Interest</a></li>
           <li>현물이자율을 이용한 가격결정, Z-spread, 쿠폰 효과: <a href="#ch03">Chapter 3</a></li>
           <li>P′(r), P″(r)에서 출발하는 듀레이션과 볼록성: <a href="#ch04">Chapter 4</a></li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch02">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch02">부록 2. 핵심 수식 정리</a></li>
         </ul>
       </section>
     </article>

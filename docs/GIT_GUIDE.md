@@ -80,4 +80,4 @@ git checkout main && git pull
 python3 build.py --release              # 작성 예정(.todo), 빈 팀원 이름, done이 아닌 상태가 남으면 실패
 ```
 
-결과물 `dist/textbook.html` 하나를 제출합니다. 장 상태와 팀원 이름은 `chapters.json`에서 관리합니다.
+결과물 `dist/textbook.html` 하나를 제출합니다. 팀원 이름·학번은 Git에 올리지 않는 `plan/인적사항.md`에서 빌드 시에만 읽습니다.

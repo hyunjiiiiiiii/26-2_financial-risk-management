@@ -37,10 +37,10 @@
     <!-- CHAPTER_CONTENT_START -->
     <article class="chapter chapter-ch03" data-chapter="ch03">
       <header>
-        <div class="meta"><span class="badge">제1부 · Chapter 3</span><span class="badge">강의노트: 2장 p.21–38 + 3장 전체 (p.1–13)</span></div>
-        <h1>Term Structure of Interest Rates · 이자율 기간구조</h1>
+        <div class="meta"><span class="badge">제1부 · Chapter 3</span></div>
+        <h1>Term Structure of Interest Rates&nbsp;· 이자율 기간구조</h1>
         <p>2023년 6월 말, 미국 국채 2년물 수익률은 4.87%, 10년물은 3.81%였습니다. 정부에 돈을 더 오래 빌려주는데 이자는 오히려 적게 받은 셈입니다. 시장은 왜 이런 가격을 매겼을까요?</p>
-        <p>답을 찾으려면 "이자율은 하나"라는 가정부터 버려야 합니다. 이 장의 앞부분(강의노트 2장)에서는 만기마다 다른 <b>현물이자율</b>로 채권 가격을 매기고, 그 사이에 숨은 미래 금리인 <b>선도이자율</b>을 꺼냅니다. 뒷부분(강의노트 3장)에서는 이를 일반화해 실제 이표채에서 현물곡선을 만들고, 곡선 모양을 해석하는 <b>기간구조 이론</b>으로 질문에 답합니다.</p>
+        <p>답을 찾으려면 "이자율은 하나"라는 가정부터 버려야 합니다. 이 장의 앞부분(강의노트 2번)에서는 만기마다 다른 <b>현물이자율</b>로 채권 가격을 매기고, 그 사이에 숨은 미래 금리인 <b>선도이자율</b>을 꺼냅니다. 뒷부분(강의노트 3번)에서는 이를 일반화해 실제 이표채에서 현물곡선을 만들고, 곡선 모양을 해석하는 <b>기간구조 이론</b>으로 질문에 답합니다.</p>
         <div class="note"><b>학습 목표</b>
           <ul>
             <li>현물이자율의 뜻을 알고, 현물이자율로 채권 가격을 계산한다.</li>
@@ -52,11 +52,11 @@
         </div>
       </header>
 
-      <div class="ch03-part"><span>강의노트 2장</span>Bond Pricing Basics · Spot/Forward rates</div>
+      <div class="ch03-part"><span>강의노트 2번</span>Bond Pricing Basics · Spot/Forward rates</div>
 
       <section id="ch03-n2-spot">
-        <h2>Spot interest rate · 현물이자율</h2>
-        <p class="ch03-pg">강의노트 2장 p.21–26</p>
+        <h2>3.1 Spot interest rate · 현물이자율</h2>
+        <p class="ch03-pg">강의노트 2번 p.21–26</p>
         <p>지금까지는 투자 기간 내내 이자율이 하나라고 가정했습니다. 그러나 실제 국채 수익률은 만기마다 다릅니다. 그래서 시장이자율은 숫자 하나가 아니라 만기별 이자율의 <b>벡터</b>로 나타냅니다.</p>
         <p><b>n년 현물이자율 s<sub>n</sub></b>은 오늘부터 n년 동안 돈을 묶어 둘 때(locked in) 받는 연이자율이고, n년 만기 무이표채(zcb)의 수익률과 같습니다(n-year zero rate). 만기 n, 액면 F인 무이표채의 가격이 P이면</p>
         <math display="block"><mi>P</mi><mo>=</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></math>
@@ -67,8 +67,8 @@
       </section>
 
       <section id="ch03-n2-price">
-        <h2>Bond pricing using spot rates · 현물이자율로 채권 가격 매기기</h2>
-        <p class="ch03-pg">강의노트 2장 p.27–28</p>
+        <h2>3.2 Bond pricing using spot rates · 현물이자율로 채권 가격 매기기</h2>
+        <p class="ch03-pg">강의노트 2번 p.27–28</p>
         <p>이표채는 <b>무이표채 여러 개의 묶음</b>입니다. t년의 현금흐름은 t년 만기 무이표채와 같으므로 t년 현물이자율 s<sub>t</sub>로 할인합니다(연 1회 쿠폰).</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 315" role="img" aria-label="이표채의 현금흐름을 만기별 무이표채로 나누고 각각을 그 만기의 현물이자율로 할인해 더하는 그림"><text x="20" y="44" font-size="14" text-anchor="start" font-weight="700" style="fill:var(--cob)">이표채</text><line x1="130" y1="40" x2="470" y2="40" stroke-width="1.5" style="stroke:var(--sub)"/><line x1="130" y1="35" x2="130" y2="45" stroke-width="1.2" style="stroke:var(--sub)"/><text x="130" y="59" font-size="12" text-anchor="middle" style="fill:var(--sub)">0</text><line x1="210" y1="35" x2="210" y2="45" stroke-width="1.2" style="stroke:var(--sub)"/><text x="210" y="59" font-size="12" text-anchor="middle" style="fill:var(--sub)">1</text><line x1="290" y1="35" x2="290" y2="45" stroke-width="1.2" style="stroke:var(--sub)"/><text x="290" y="59" font-size="12" text-anchor="middle" style="fill:var(--sub)">2</text><text x="370" y="58" font-size="13" text-anchor="middle" style="fill:var(--sub)">⋯</text><line x1="450" y1="35" x2="450" y2="45" stroke-width="1.2" style="stroke:var(--sub)"/><text x="450" y="59" font-size="12" text-anchor="middle" style="fill:var(--sub)">n</text><circle cx="210" cy="40" r="5" style="fill:var(--cob)"/><text x="210" y="29" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C</text><circle cx="290" cy="40" r="5" style="fill:var(--cob)"/><text x="290" y="29" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C</text><text x="370" y="30" font-size="13" text-anchor="middle" style="fill:var(--ink)">⋯</text><circle cx="450" cy="40" r="5" style="fill:var(--cob)"/><text x="450" y="29" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C + F</text><text x="560" y="44" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--ink)">가격 P</text><text x="300" y="84" font-size="13" text-anchor="middle" style="fill:var(--sub)">= 무이표채 n개의 묶음</text><text x="20" y="129" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--org)">무이표채 1</text><line x1="130" y1="125" x2="470" y2="125" stroke-width="1.5" style="stroke:var(--line)"/><line x1="130" y1="120" x2="130" y2="130" stroke-width="1.2" style="stroke:var(--sub)"/><text x="130" y="144" font-size="12" text-anchor="middle" style="fill:var(--sub)">0</text><line x1="210" y1="120" x2="210" y2="130" stroke-width="1.2" style="stroke:var(--sub)"/><text x="210" y="144" font-size="12" text-anchor="middle" style="fill:var(--sub)">1</text><line x1="290" y1="120" x2="290" y2="130" stroke-width="1.2" style="stroke:var(--sub)"/><text x="290" y="144" font-size="12" text-anchor="middle" style="fill:var(--sub)">2</text><text x="370" y="143" font-size="13" text-anchor="middle" style="fill:var(--sub)">⋯</text><line x1="450" y1="120" x2="450" y2="130" stroke-width="1.2" style="stroke:var(--sub)"/><text x="450" y="144" font-size="12" text-anchor="middle" style="fill:var(--sub)">n</text><circle cx="210" cy="125" r="5" style="fill:var(--org)"/><text x="210" y="114" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C</text><text x="560" y="129" font-size="13" text-anchor="middle" style="fill:var(--ink)">C × (1 + s₁)⁻¹</text><text x="20" y="179" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--org)">무이표채 2</text><line x1="130" y1="175" x2="470" y2="175" stroke-width="1.5" style="stroke:var(--line)"/><line x1="130" y1="170" x2="130" y2="180" stroke-width="1.2" style="stroke:var(--sub)"/><text x="130" y="194" font-size="12" text-anchor="middle" style="fill:var(--sub)">0</text><line x1="210" y1="170" x2="210" y2="180" stroke-width="1.2" style="stroke:var(--sub)"/><text x="210" y="194" font-size="12" text-anchor="middle" style="fill:var(--sub)">1</text><line x1="290" y1="170" x2="290" y2="180" stroke-width="1.2" style="stroke:var(--sub)"/><text x="290" y="194" font-size="12" text-anchor="middle" style="fill:var(--sub)">2</text><text x="370" y="193" font-size="13" text-anchor="middle" style="fill:var(--sub)">⋯</text><line x1="450" y1="170" x2="450" y2="180" stroke-width="1.2" style="stroke:var(--sub)"/><text x="450" y="194" font-size="12" text-anchor="middle" style="fill:var(--sub)">n</text><circle cx="290" cy="175" r="5" style="fill:var(--org)"/><text x="290" y="164" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C</text><text x="560" y="179" font-size="13" text-anchor="middle" style="fill:var(--ink)">C × (1 + s₂)⁻²</text><text x="20" y="254" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--org)">무이표채 n</text><line x1="130" y1="250" x2="470" y2="250" stroke-width="1.5" style="stroke:var(--line)"/><line x1="130" y1="245" x2="130" y2="255" stroke-width="1.2" style="stroke:var(--sub)"/><text x="130" y="269" font-size="12" text-anchor="middle" style="fill:var(--sub)">0</text><line x1="210" y1="245" x2="210" y2="255" stroke-width="1.2" style="stroke:var(--sub)"/><text x="210" y="269" font-size="12" text-anchor="middle" style="fill:var(--sub)">1</text><line x1="290" y1="245" x2="290" y2="255" stroke-width="1.2" style="stroke:var(--sub)"/><text x="290" y="269" font-size="12" text-anchor="middle" style="fill:var(--sub)">2</text><text x="370" y="268" font-size="13" text-anchor="middle" style="fill:var(--sub)">⋯</text><line x1="450" y1="245" x2="450" y2="255" stroke-width="1.2" style="stroke:var(--sub)"/><text x="450" y="269" font-size="12" text-anchor="middle" style="fill:var(--sub)">n</text><circle cx="450" cy="250" r="5" style="fill:var(--org)"/><text x="450" y="239" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--ink)">C + F</text><text x="560" y="254" font-size="13" text-anchor="middle" style="fill:var(--ink)">(C + F) × (1 + sₙ)⁻ⁿ</text><text x="300" y="214" font-size="16" text-anchor="middle" style="fill:var(--sub)">⋮</text><text x="560" y="214" font-size="16" text-anchor="middle" style="fill:var(--sub)">⋮</text><line x1="500" y1="282" x2="620" y2="282" stroke-width="1.2" style="stroke:var(--ink)"/><text x="560" y="302" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--ink)">합 = P(s)</text></svg>
@@ -81,8 +81,8 @@
       </section>
 
       <section id="ch03-n2-fwd">
-        <h2>Forward interest rate · 선도이자율</h2>
-        <p class="ch03-pg">강의노트 2장 p.30–33</p>
+        <h2>3.3 Forward interest rate · 선도이자율</h2>
+        <p class="ch03-pg">강의노트 2번 p.30–33</p>
         <p>앞의 무이표채 A, B에서 s<sub>1</sub> = 8%, s<sub>2</sub> = 10%였습니다. 표에 없는 <b>둘째 해 [1, 2] 동안의 이자율</b>을 선도이자율 f<sub>1,2</sub>라고 합니다. $1을 2년 운용하는 아래 두 방법은 무차익 조건에서 2년 뒤 금액이 같아야 합니다.</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 220" role="img" aria-label="1달러를 2년 묶는 투자와 1년 투자 후 선도이자율로 재투자하는 방법의 비교">
@@ -115,12 +115,12 @@
         <p>일반적으로 n년 현물이자율과 선도이자율 사이에는 다음 관계가 있습니다.</p>
         <math display="block"><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo></math>
         <p>선도이자율 f<sub>n−1,n</sub>은 오늘 시장이 암시하는 [n−1, n] 구간의 이자율, 즉 시장이 기대하는 미래 이자율입니다. 하지만 실제 그 구간의 이자율은 n−1 시점이 되어야 알 수 있습니다.</p>
-        <div class="ch03-tip"><b>헷갈리기 쉬운 점</b><ul><li>선도이자율은 미래에 실제로 적용될 금리가 아니라, 오늘의 현물이자율에서 계산되는(오늘 약정하는) 금리입니다. 미래에 실제로 정해지는 금리는 3장 3.4의 단기이자율 r<sub>k</sub>입니다.</li></ul></div>
+        <div class="ch03-tip"><b>헷갈리기 쉬운 점</b><ul><li>선도이자율은 미래에 실제로 적용될 금리가 아니라, 오늘의 현물이자율에서 계산되는(오늘 약정하는) 금리입니다. 미래에 실제로 정해지는 금리는 3.11절의 단기이자율 r<sub>k</sub>입니다.</li></ul></div>
       </section>
 
       <section id="ch03-n2-fc">
-        <h2>Forward contract · 선도계약</h2>
-        <p class="ch03-pg">강의노트 2장 p.34–35</p>
+        <h2>3.4 Forward contract · 선도계약</h2>
+        <p class="ch03-pg">강의노트 2번 p.34–35</p>
         <p><b>설정.</b> 미래 τ 시점에 발행될 국채(액면 F, 연 쿠폰 C, 만기 n, 쿠폰 지급 τ+1, …, τ+n)를 τ 시점에 사기로 오늘 계약합니다. 무위험 현물이자율 s<sub>1</sub>, …, s<sub>τ+n</sub>이 주어질 때, 오늘 정해야 할 가격(선도가격)은?</p>
         <p>곡선이 수평이 아니므로 두 단계로 구합니다. ① 모든 현금흐름을 0 시점으로 할인해 P<sub>0</sub>를 구하고, ② 이를 τ 시점까지 s<sub>τ</sub>로 부립니다.</p>
         <div class="ch03-diag">
@@ -130,8 +130,8 @@
       </section>
 
       <section id="ch03-n2-ce">
-        <h2>Appendix A: Coupon effect · 쿠폰효과</h2>
-        <p class="ch03-pg">강의노트 2장 p.36–37</p>
+        <h2>3.5 Coupon effect · 쿠폰효과</h2>
+        <p class="ch03-pg">강의노트 2번 Appendix A, p.36–37</p>
         <p>YTM은 현물이자율들을 <b>쿠폰 금액으로 가중한 복잡한 평균</b>입니다. 그래서 같은 현물곡선 아래에서 둘 다 공정하게 가격이 매겨진 채권이라도 YTM이 다를 수 있습니다. 곡선이 수평이 아니면 YTM 순서로 투자 우열을 가릴 수 없고, 이 YTM 차이를 <b>쿠폰효과(coupon effect, coupon bias)</b>라고 합니다.</p>
         <p><b>예 (Example 4).</b> s<sub>1</sub> = 8%, s<sub>2</sub> = 10%, 액면 $1,000, 연 1회 쿠폰인 2년 만기 채권 두 개가 있습니다.</p>
         <div class="scroll"><table>
@@ -144,8 +144,8 @@
       </section>
 
       <section id="ch03-n2-par">
-        <h2>Appendix B: Par rate</h2>
-        <p class="ch03-pg">강의노트 2장 p.38</p>
+        <h2>3.6 Par rate</h2>
+        <p class="ch03-pg">강의노트 2번 Appendix B, p.38</p>
         <p><b>Par rate c*</b>는 채권 가격을 액면 F와 같게 만드는 (가상의) 쿠폰이자율입니다.</p>
         <math display="block"><mi>F</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>F</mi><msup><mi>c</mi><mo>*</mo></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msup><mi>c</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></mrow></mfrac></math>
         <math display="block"><mi>P</mi><mo>=</mo><mi>F</mi><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><msup><mi>c</mi><mo>*</mo></msup><mo stretchy="false">)</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></math>
@@ -154,8 +154,8 @@
       </section>
 
       <section id="ch03-lab">
-        <h2>현물곡선 실험실</h2>
-        <p class="ch03-pg">강의노트 2장 p.28, 33, 38</p>
+        <h2>3.7 현물곡선 실험실</h2>
+        <p class="ch03-pg">강의노트 2번 p.28, 33, 38</p>
         <p><b>설정.</b> 만기 n년, 연 쿠폰이자율 c, 액면 F = 100인 채권(연 1회 쿠폰)을 현물이자율 s<sub>1</sub>–s<sub>5</sub>로 평가합니다. 현물이자율을 바꾸면 선도이자율, 가격, YTM, par rate가 함께 바뀝니다.</p>
         <div class="ch03-presets" id="ch03-presets">
           <span>곡선 모양:</span>
@@ -163,12 +163,12 @@
           <button type="button" data-preset="down">하강형</button>
           <button type="button" data-preset="flat">수평형</button>
           <button type="button" data-preset="ex2">무이표채 A, B</button>
-          <button type="button" data-preset="ex35">3장 Example 3.5</button>
+          <button type="button" data-preset="ex35">Example 3.5</button>
         </div>
         <ul class="hint">
           <li>상승형 3, 4, 5, 5.5, 6% · 하강형 7, 6, 5, 4.5, 4% · 수평형 모두 5%</li>
           <li>무이표채 A, B: s<sub>1</sub> = 8%, s<sub>2</sub> = 10% (만기 n = 2)</li>
-          <li>강의노트 3장 Example 3.5: 국채 현물이자율 s<sub>1</sub> = 5%, s<sub>2</sub> = 7%, s<sub>3</sub> = 10%, s<sub>4</sub> = 12% (만기 n = 4, s<sub>5</sub>는 13%로 둠)</li>
+          <li>강의노트 3번 Example 3.5: 국채 현물이자율 s<sub>1</sub> = 5%, s<sub>2</sub> = 7%, s<sub>3</sub> = 10%, s<sub>4</sub> = 12% (만기 n = 4, s<sub>5</sub>는 13%로 둠)</li>
         </ul>
         <div class="ctrl">
           <div><label for="ch03-sp1">s₁ (0–15%) <b id="ch03-sp1-o"></b></label><input type="range" id="ch03-sp1" min="0" max="15" step="0.1" value="5"></div>
@@ -198,22 +198,22 @@
 
       <div class="note ch03-bridge">
         <p>지금까지는 만기마다 무이표채가 있다고 보고 현물이자율을 바로 읽었습니다. 하지만 실제 시장에서 무이표채는 드물고 대부분 이표채입니다. 게다가 미국 국채처럼 반년마다 이자를 주는 채권은 복리 기준도 다릅니다. 또 하나의 질문이 남아 있습니다. 선도이자율은 정말 시장이 기대하는 미래 금리일까요?</p>
-        <p>강의노트 3장에서는 이 문제들을 차례로 풉니다. 복리 표기를 일반화하고 이표채에서 현물이자율을 뽑아내는 <b>부트스트래핑</b>(3.2절), 선도이자율의 <b>무차익 근거</b>(3.3절), 실제 미래 금리인 <b>단기이자율</b>(3.4절), 그리고 처음 질문에 답하는 <b>기간구조 이론</b>(3.5절)입니다.</p>
+        <p>강의노트 3번에서는 이 문제들을 차례로 풉니다. 복리 표기를 일반화하고 이표채에서 현물이자율을 뽑아내는 <b>부트스트래핑</b>(3.9절), 선도이자율의 <b>무차익 근거</b>(3.10절), 실제 미래 금리인 <b>단기이자율</b>(3.11절), 그리고 처음 질문에 답하는 <b>기간구조 이론</b>(3.12절)입니다.</p>
       </div>
 
-      <div class="ch03-part"><span>강의노트 3장</span>The Term Structure of Interest Rates</div>
+      <div class="ch03-part"><span>강의노트 3번</span>The Term Structure of Interest Rates</div>
 
       <section id="ch03-n3-1">
-        <h2>3.1 Spot rates · 현물이자율</h2>
-        <p class="ch03-pg">강의노트 3장 p.1</p>
+        <h2>3.8 Spot rates · 현물이자율</h2>
+        <p class="ch03-pg">강의노트 3번 p.1</p>
         <p>현물이자율 {s<sub>1</sub>, …, s<sub>n</sub>}이 주어지면 할인계수 벡터 v와 현금흐름 벡터 c = (c<sub>1</sub>, …, c<sub>n</sub>)′의 내적으로 가격을 구합니다(연 1회 복리).</p>
         <div class="ch03-eq"><math display="block"><mi mathvariant="bold">v</mi><mo>=</mo><msup><mrow><mo>(</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>,</mo><mo>…</mo><mo>,</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>,</mo><mspace width="1em"></mspace><mi>P</mi><mo>=</mo><msup><mi mathvariant="bold">c</mi><mo>′</mo></msup><mi mathvariant="bold">v</mi></math><span class="ch03-eqn">(3.1)</span></div>
         <p>현물곡선은 무이표채 가격에서 얻을 수 있지만 무이표채는 드뭅니다. 그래서 이표채 가격에서 현물이자율을 추정하는데, 이를 <b>부트스트래핑</b>이라고 합니다. 이표채가 무이표채들의 묶음이라는 성질을 이용합니다.</p>
       </section>
 
       <section id="ch03-n3-2">
-        <h2>3.2 Spot rate convention and bootstrapping · 복리 표기와 부트스트래핑</h2>
-        <p class="ch03-pg">강의노트 3장 p.1–6</p>
+        <h2>3.9 Spot rate convention and bootstrapping · 복리 표기와 부트스트래핑</h2>
+        <p class="ch03-pg">강의노트 3번 p.1–6</p>
         <p>현물이자율도 APR로 표시합니다. 연 m회 복리, 만기 k년 현물이자율을 s<sub>k</sub><sup>(m)</sup>(s<sub>k</sub><sup>(1)</sup> = s<sub>k</sub>), 기간 수를 t = mk, 기간당 실효 현물이자율을 z<sub>t</sub>로 씁니다.</p>
         <div class="ch03-eq"><math display="block"><mi>F</mi><mi>V</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>m</mi></mfrac><mo>)</mo></mrow><mrow><mi>m</mi><mi>k</mi></mrow></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>A</mi><mi>E</mi><mi>R</mi><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mi>t</mi></msup><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mo>=</mo><mi>m</mi><mi>k</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mfrac><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>m</mi></mfrac></math><span class="ch03-eqn">(3.2)–(3.4)</span></div>
         <p class="hint">예: $1을 APR 6%, 반기 복리로 1.5년 투자하면 s<sub>1.5</sub><sup>(2)</sup> = 6%, t = 3, z<sub>3</sub> = 3%, FV = 1.03³ = 1.0927</p>
@@ -230,8 +230,8 @@
       </section>
 
       <section id="ch03-n3-3">
-        <h2>3.3 Forward rates f<sub>j,k</sub> · 선도이자율</h2>
-        <p class="ch03-pg">강의노트 3장 p.6–8</p>
+        <h2>3.10 Forward rates f<sub>j,k</sub> · 선도이자율</h2>
+        <p class="ch03-pg">강의노트 3번 p.6–8</p>
         <p>f<sub>j,k</sub>는 오늘 약정해서 j년 뒤에 빌리고 k년 뒤에 갚는 대출의 이자율입니다(j &lt; k). 한 기간 선도이자율은 f<sub>k</sub> = f<sub>k,k+1</sub>로 쓰고, f<sub>0</sub> = f<sub>0,1</sub> = s<sub>1</sub>입니다.</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 220" role="img" aria-label="시간축 0, j, k 위의 현물이자율 s_j, s_k와 선도이자율 f_j,k의 관계"><line x1="80" y1="150" x2="580" y2="150" stroke-width="1.5" style="stroke:var(--sub)"/><line x1="110" y1="144" x2="110" y2="156" stroke-width="1.4" style="stroke:var(--sub)"/><text x="110" y="172" font-size="12" text-anchor="middle" style="fill:var(--sub)">0 (오늘)</text><line x1="300" y1="144" x2="300" y2="156" stroke-width="1.4" style="stroke:var(--sub)"/><text x="300" y="172" font-size="12" text-anchor="middle" style="fill:var(--sub)">j</text><line x1="550" y1="144" x2="550" y2="156" stroke-width="1.4" style="stroke:var(--sub)"/><text x="550" y="172" font-size="12" text-anchor="middle" style="fill:var(--sub)">k</text><path d="M110 150 Q205.0 80 300 150" fill="none" stroke-width="2.5" style="stroke:var(--cob)"/><text x="205.0" y="108" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--cob)">(1 + s<tspan dy="4" font-size="10">j</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">j</tspan><tspan dy="6">​</tspan></text><path d="M300 150 Q425.0 80 550 150" fill="none" stroke-width="2.5" style="stroke:var(--org)"/><text x="425.0" y="108" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--org)">(1 + f<tspan dy="4" font-size="10">j,k</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">k−j</tspan><tspan dy="6">​</tspan></text><path d="M110 150 Q330.0 -50 550 150" fill="none" stroke-width="2.5" stroke-dasharray="6 5" style="stroke:var(--cob)"/><text x="330.0" y="42" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--cob)">(1 + s<tspan dy="4" font-size="10">k</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">k</tspan><tspan dy="6">​</tspan> : k년 동안 묶음</text><text x="330" y="202" font-size="13" text-anchor="middle" style="fill:var(--ink)">두 방법의 k년 뒤 금액이 같다 → (1 + s<tspan dy="4" font-size="10">k</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">k</tspan><tspan dy="6">​</tspan> = (1 + s<tspan dy="4" font-size="10">j</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">j</tspan><tspan dy="6">​</tspan> (1 + f<tspan dy="4" font-size="10">j,k</tspan><tspan dy="-4">​</tspan>)<tspan dy="-6" font-size="10">k−j</tspan><tspan dy="6">​</tspan></text></svg>
@@ -264,14 +264,14 @@
         <h3>현물이자율과 선도이자율의 관계</h3>
         <div class="ch03-eq"><math display="block"><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo>[</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>⋯</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>]</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>k</mi></mrow></msup></math><span class="ch03-eqn">(3.8)</span></div>
         <div class="note"><b>현물이자율은 선도이자율의 기하평균</b>입니다. 그래서 현물곡선이 오르면 선도이자율이 현물이자율보다 더 빨리 오르고, 내리면 더 빨리 내립니다. 즉 선도이자율의 움직임이 더 큽니다. 두 곡선은 서로를 유일하게 결정합니다(1:1 대응).</div>
-        <div class="ch03-tip"><b>헷갈리기 쉬운 점</b><ul><li>현물이자율은 선도이자율의 단순평균이 아니라 기하평균입니다. 예: (8% + 12.04%)/2 = 10.02%이지만 s<sub>2</sub> = 10%입니다.</li><li>2장의 f<sub>1,2</sub>와 3장의 f<sub>1</sub>은 같은 값(구간 [1, 2])입니다. 3장에서는 f<sub>k,k+1</sub>을 f<sub>k</sub>로 줄여 씁니다.</li></ul></div>
+        <div class="ch03-tip"><b>헷갈리기 쉬운 점</b><ul><li>현물이자율은 선도이자율의 단순평균이 아니라 기하평균입니다. 예: (8% + 12.04%)/2 = 10.02%이지만 s<sub>2</sub> = 10%입니다.</li><li>강의노트 2번의 f<sub>1,2</sub>와 3번의 f<sub>1</sub>은 같은 값(구간 [1, 2])입니다. 3번에서는 f<sub>k,k+1</sub>을 f<sub>k</sub>로 줄여 씁니다.</li></ul></div>
         <p>따라서 채권 가격도 선도이자율로 쓸 수 있습니다.</p>
         <div class="ch03-eq"><math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mi>C</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mfrac><mi>F</mi><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></math><span class="ch03-eqn">(3.9)</span></div>
       </section>
 
       <section id="ch03-n3-4">
-        <h2>3.4 Short rates r<sub>k</sub> · 단기이자율</h2>
-        <p class="ch03-pg">강의노트 3장 p.8</p>
+        <h2>3.11 Short rates r<sub>k</sub> · 단기이자율</h2>
+        <p class="ch03-pg">강의노트 3번 p.8</p>
         <p>단기이자율 r<sub>k</sub>는 미래 k 시점에 시장에서 실제로 정해지는 [k, k+1] 한 기간 이자율입니다. 즉 k 시점의 현물이자율입니다.</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 285" role="img" aria-label="오늘 알 수 있는 현물이자율 s1, s2와 선도이자율 f1, 1 시점에 정해지는 단기이자율 r1을 시간축에 나타낸 그림"><line x1="90" y1="150" x2="570" y2="150" stroke-width="1.5" style="stroke:var(--sub)"/><line x1="110" y1="144" x2="110" y2="156" stroke-width="1.5" style="stroke:var(--sub)"/><text x="110" y="174" font-size="12" text-anchor="middle" style="fill:var(--sub)">0 (오늘)</text><line x1="330" y1="144" x2="330" y2="156" stroke-width="1.5" style="stroke:var(--sub)"/><text x="330" y="174" font-size="12" text-anchor="middle" style="fill:var(--sub)">1</text><line x1="550" y1="144" x2="550" y2="156" stroke-width="1.5" style="stroke:var(--sub)"/><text x="550" y="174" font-size="12" text-anchor="middle" style="fill:var(--sub)">2</text><path d="M110 150 Q220.0 80 330 150" fill="none" stroke-width="2.5" style="stroke:var(--cob)"/><text x="220.0" y="108" font-size="14" text-anchor="middle" font-weight="700" style="fill:var(--cob)">s₁</text><path d="M110 150 Q330.0 -40 550 150" fill="none" stroke-width="2.5" stroke-dasharray="6 5" style="stroke:var(--cob)"/><text x="330.0" y="50" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--cob)">s₂ (2년 묶음)</text><path d="M330 150 Q440.0 80 550 150" fill="none" stroke-width="2.5" style="stroke:var(--org)"/><text x="440.0" y="108" font-size="14" text-anchor="middle" font-weight="700" style="fill:var(--org)">f₁ = f₁,₂</text><path d="M330 150 Q440.0 230 550 150" fill="none" stroke-width="2.5" style="stroke:var(--grn)"/><text x="440.0" y="208" font-size="14" text-anchor="middle" font-weight="700" style="fill:var(--grn)">r₁</text><text x="20" y="22" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--cob)">오늘 아는 것: s₁, s₂, 그리고 이로부터 계산되는 f₁</text><text x="20" y="250" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--grn)">1 시점이 되어야 아는 것: r₁ = 그때의 1년 현물이자율 (오늘 보기에는 확률변수)</text><text x="20" y="272" font-size="13" text-anchor="start" style="fill:var(--sub)">순수기대이론: f₁ = E(r₁)</text></svg>
@@ -287,8 +287,8 @@
       </section>
 
       <section id="ch03-n3-5">
-        <h2>3.5 Theories of the Term Structure · 기간구조 이론</h2>
-        <p class="ch03-pg">강의노트 3장 p.9–11</p>
+        <h2>3.12 Theories of the Term Structure · 기간구조 이론</h2>
+        <p class="ch03-pg">강의노트 3번 p.9–11</p>
         <p>현물곡선은 상승형(normal), 하강형(inverted), 수평형(flat) 등 여러 모양을 띱니다. 아래 이론들은 미래 금리를 예측하는 것이 아니라, 곡선 모양을 움직이는 힘을 설명합니다.</p>
         <div class="ch03-diag">
           <svg viewBox="0 0 640 200" role="img" aria-label="현물곡선의 세 가지 모양: 상승형, 하강형, 수평형"><g transform="translate(20,20)"><line x1="10" y1="10" x2="10" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><line x1="10" y1="120" x2="180" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><path d="M20 105 Q40 40 140 30" fill="none" stroke-width="3" style="stroke:var(--cob)"/><text x="95" y="140" font-size="11" text-anchor="middle" style="fill:var(--sub)">만기</text><text x="14" y="8" font-size="11" style="fill:var(--sub)">수익률</text><text x="95" y="165" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--ink)">상승형 (normal)</text></g><g transform="translate(230,20)"><line x1="10" y1="10" x2="10" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><line x1="10" y1="120" x2="180" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><path d="M20 25 Q40 95 140 100" fill="none" stroke-width="3" style="stroke:var(--cob)"/><text x="95" y="140" font-size="11" text-anchor="middle" style="fill:var(--sub)">만기</text><text x="14" y="8" font-size="11" style="fill:var(--sub)">수익률</text><text x="95" y="165" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--ink)">하강형 (inverted)</text></g><g transform="translate(440,20)"><line x1="10" y1="10" x2="10" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><line x1="10" y1="120" x2="180" y2="120" stroke-width="1.4" style="stroke:var(--sub)"/><path d="M20 65 L140 65" fill="none" stroke-width="3" style="stroke:var(--cob)"/><text x="95" y="140" font-size="11" text-anchor="middle" style="fill:var(--sub)">만기</text><text x="14" y="8" font-size="11" style="fill:var(--sub)">수익률</text><text x="95" y="165" font-size="13" text-anchor="middle" font-weight="700" style="fill:var(--ink)">수평형 (flat)</text></g></svg>
@@ -313,8 +313,8 @@
       </section>
 
       <section id="ch03-n3-c">
-        <h2>3.6 Continuous version of spot and forward rates · 연속복리</h2>
-        <p class="ch03-pg">강의노트 3장 p.11–13 (노트의 4절)</p>
+        <h2>3.13 Continuous version of spot and forward rates · 연속복리</h2>
+        <p class="ch03-pg">강의노트 3번 p.11–13 (노트의 4절)</p>
         <p>이자율 파생상품 등에서는 현물이자율을 연속복리 APR s<sub>k</sub><sup>(∞)</sup>로 씁니다(t = mk, m은 연간 쿠폰 횟수).</p>
         <div class="ch03-eq"><math display="block"><mi>F</mi><mi>V</mi><mo>=</mo><msup><mi>e</mi><mrow><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>·</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mfrac><mi>t</mi><mi>m</mi></mfrac><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>×</mo><mfrac><mi>t</mi><mi>m</mi></mfrac></mrow></msup><mo>+</mo><mi>F</mi><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mfrac><mi>n</mi><mi>m</mi></mfrac><mrow><mo stretchy="false">(</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>×</mo><mfrac><mi>n</mi><mi>m</mi></mfrac></mrow></msup></math><span class="ch03-eqn">(4.1)</span></div>
         <p>선도이자율 관계 (3.6)을 연속복리로 바꾸면 (4.2)가 되고, 이를 f<sub>j,k</sub><sup>(∞)</sup>에 대해 풀면 (4.3)입니다.</p>
@@ -324,9 +324,9 @@
       </section>
 
       <section id="ch03-real">
-        <h2>3.7 실제 데이터: 미국 국채 수익률 곡선</h2>
-        <p class="ch03-pg">적용 강의노트: 2장 p.38, 3장 p.2–5</p>
-        <p>처음 질문으로 돌아갑니다. 미국 재무부가 발표한 국채 par 수익률(반기 쿠폰 기준 APR, m = 2)의 최근 5년 월말 값에 3.2의 부트스트래핑과 par rate 식을 적용해 현물곡선과 선도이자율을 계산합니다.</p>
+        <h2>3.14 실제 데이터: 미국 국채 수익률 곡선</h2>
+        <p class="ch03-pg">강의노트 2번 p.38, 3번 p.2–5</p>
+        <p>처음 질문으로 돌아갑니다. 미국 재무부가 발표한 국채 par 수익률(반기 쿠폰 기준 APR, m = 2)의 최근 5년 월말 값에 3.9절의 부트스트래핑과 par rate 식을 적용해 현물곡선과 선도이자율을 계산합니다.</p>
         <p class="hint">데이터: U.S. Treasury, Daily Treasury Par Yield Curve Rates (2021-12 ~ 2026-12-11, 만기 6개월, 1, 2, 3, 5, 7, 10년). 발표 만기 사이는 직선 보간.</p>
         <math display="block"><mn>100</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><mn>100</mn><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac><msub><mi>v</mi><mi>i</mi></msub><mo>+</mo><mn>100</mn><msub><mi>v</mi><mi>t</mi></msub><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>v</mi><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><msub><mi>c</mi><mi>t</mi></msub><mn>2</mn></mfrac></mrow></mfrac></math>
         <math display="block"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>f</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><msub><mi>v</mi><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><msub><mi>v</mi><mrow><mn>2</mn><mi>k</mi></mrow></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>
@@ -380,53 +380,19 @@
         </div>
       </section>
 
-      <section id="ch03-sym">
-        <h2>3.8 기호와 핵심 수식</h2>
-        <div class="scroll"><table>
-          <tr><th>기호</th><th>뜻</th></tr>
-          <tr><td>s<sub>n</sub></td><td>n년 현물이자율 (n년 무이표채 수익률)</td></tr>
-          <tr><td>s<sub>k</sub><sup>(m)</sup>, z<sub>t</sub></td><td>연 m회 복리 APR 현물이자율, 기간당 실효 현물이자율 (t = mk)</td></tr>
-          <tr><td>f<sub>j,k</sub>, f<sub>k</sub></td><td>j년~k년 선도이자율, 한 기간 선도이자율 f<sub>k,k+1</sub> (f<sub>0</sub> = s<sub>1</sub>)</td></tr>
-          <tr><td>r<sub>k</sub></td><td>k 시점에 실현되는 단기이자율</td></tr>
-          <tr><td>L<sub>k</sub></td><td>유동성(위험) 프리미엄</td></tr>
-          <tr><td>c, c*</td><td>쿠폰이자율, par rate</td></tr>
-          <tr><td>F, C, n, P</td><td>액면, 쿠폰 금액, 만기, 가격</td></tr>
-          <tr><td><b>v</b>, <b>c</b>, <b>C</b>, <b>P</b></td><td>할인계수 벡터, 현금흐름 벡터, 현금흐름 행렬, 가격 벡터 (굵은 글씨 = 벡터·행렬)</td></tr>
-        </table></div>
-        <div class="scroll"><table>
-          <tr><th>핵심 수식</th><th>식</th></tr>
-          <tr><td>현물이자율 가격식</td><td>P(<b>s</b>) = Σ<sub>t=1</sub><sup>n</sup> C(1 + s<sub>t</sub>)<sup>−t</sup> + F(1 + s<sub>n</sub>)<sup>−n</sup></td></tr>
-          <tr><td>현물–선도 관계</td><td>(1 + s<sub>k</sub>)<sup>k</sup> = (1 + s<sub>j</sub>)<sup>j</sup>(1 + f<sub>j,k</sub>)<sup>k−j</sup></td></tr>
-          <tr><td>기하평균</td><td>1 + s<sub>k</sub> = [(1 + f<sub>0</sub>)⋯(1 + f<sub>k−1</sub>)]<sup>1/k</sup></td></tr>
-          <tr><td>Par rate</td><td>c* = [1 − (1 + s<sub>n</sub>)<sup>−n</sup>] / Σ<sub>k=1</sub><sup>n</sup>(1 + s<sub>k</sub>)<sup>−k</sup></td></tr>
-          <tr><td>부트스트래핑</td><td><b>v</b> = <b>C</b><sup>−1</sup><b>P</b></td></tr>
-          <tr><td>기간구조 이론</td><td>f<sub>k</sub> = E(r<sub>k</sub>) + L<sub>k</sub></td></tr>
-          <tr><td>연속복리 선도</td><td>f<sub>j,k</sub><sup>(∞)</sup> = (s<sub>k</sub><sup>(∞)</sup>k − s<sub>j</sub><sup>(∞)</sup>j)/(k − j)</td></tr>
-        </table></div>
-      </section>
-
-      <section id="ch03-quiz">
-        <h2>3.9 확인 퀴즈</h2>
+            <section id="ch03-quiz">
+        <h2>3.15 확인 퀴즈</h2>
         <div id="ch03-quiz-box"></div>
       </section>
 
-      <section id="ch03-ai">
-        <h2>3.10 AI 활용 및 검증</h2>
-        <div class="scroll"><table>
-          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과</th><th>담당자 확인</th></tr>
-          <tr><td>Claude (Anthropic, Claude Opus 5.5)</td><td>강의노트를 바탕으로 장 초안(설명, MathML, 시각화·퀴즈 코드) 작성</td><td>build.py 검사와 자동 테스트, 헤드리스 브라우저로 콘솔 오류와 경계값(0%, 최대값) 확인</td><td>통과, 오류 없음</td><td>확인 완료</td></tr>
-          <tr><td>Claude + Python</td><td>수치 재계산</td><td>본문 수치와 실험실 계산값을 Python으로 다시 계산</td><td>일치 (예: f<sub>1,2</sub> = 12.04%, 실험실 P = 89.2530, YTM 11.5012%)</td><td>확인 완료</td></tr>
-          <tr><td>Claude</td><td>강의노트와 식·기호 대조</td><td>강의노트 식과 본문 식 비교</td><td>오기로 보이는 표기 4곳은 문맥에 맞게 씀 (P = c′v, z<sub>6</sub>, j &lt; k, (1 + s<sub>2</sub>)<sup>2</sup>)</td><td>확인 완료</td></tr>
-          <tr><td>Claude + Python</td><td>미국 국채 데이터 수집과 부트스트래핑 코드</td><td>일부 달을 다시 받아 대조, 61개 곡선 모두 Python 결과와 비교, par 채권 가격 100 재현</td><td>일치</td><td>확인 완료</td></tr>
-        </table></div>
-      </section>
 
       <section id="ch03-ref">
-        <h2>3.11 참고자료</h2>
+        <h2>3.16 참고자료</h2>
         <ul>
-          <li>강의노트 2장 <i>Bond Pricing Basics</i>, p.21–38</li>
-          <li>강의노트 3장 <i>Term structure of interest rates</i>, p.1–13</li>
+          <li>강의노트 2번 <i>Bond Pricing Basics</i>, p.21–38</li>
+          <li>강의노트 3번 <i>Term structure of interest rates</i>, p.1–13</li>
           <li>U.S. Department of the Treasury, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">Daily Treasury Par Yield Curve Rates</a> (2026-12-12 조회)</li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch03">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch03">부록 2. 핵심 수식 정리</a></li>
         </ul>
       </section>
     </article>

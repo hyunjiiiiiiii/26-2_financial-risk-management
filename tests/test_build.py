@@ -55,9 +55,17 @@ class ProjectCopy:
         return self.root / rel
 
     def use_template(self, cid):
-        """chapters/<cid>.html 을 공통 템플릿으로 교체한다 (실패 테스트가 실제 장 내용에 의존하지 않도록)."""
-        tpl = (ROOT / "templates/chapter_template.html").read_text(encoding="utf-8")
-        self.path("chapters/{}.html".format(cid)).write_text(tpl.replace("chXX", cid), encoding="utf-8")
+        """chapters/<cid>.html 을 공통 템플릿으로 교체한다 (실패 테스트가 실제 장 내용에 의존하지 않도록).
+        다른 파일(부록 등)이 그 장의 절로 거는 링크 중 템플릿에 없는 id 는 장 첫머리(#cid)로 돌린다."""
+        tpl = (ROOT / "templates/chapter_template.html").read_text(encoding="utf-8").replace("chXX", cid)
+        self.path("chapters/{}.html".format(cid)).write_text(tpl, encoding="utf-8")
+        ids = set(re.findall(r'id="([^"]+)"', tpl))
+        link = re.compile(r'href="#({}-[^"]*)"'.format(re.escape(cid)))
+        for p in list(self.root.glob("appendix/*.html")) + list(self.root.glob("chapters/*.html")):
+            text = p.read_text(encoding="utf-8")
+            fixed = link.sub(lambda m: m.group(0) if m.group(1) in ids else 'href="#{}"'.format(cid), text)
+            if fixed != text:
+                p.write_text(fixed, encoding="utf-8")
 
     def edit(self, rel, old, new, count=1):
         p = self.path(rel)
@@ -85,7 +93,7 @@ class TestBuildSuccess(unittest.TestCase):
     def test_all_templates_present(self):
         meta = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
         self.assertEqual(len(meta["chapters"]), 10)
-        self.assertEqual(len(meta["appendices"]), 6)
+        self.assertEqual(len(meta["appendices"]), 4)
         self.assertEqual(len(meta["parts"]), 3)
         self.assertEqual(len(meta["members"]), 7)
         for x in meta["chapters"] + meta["appendices"]:
@@ -113,15 +121,14 @@ class TestBuildSuccess(unittest.TestCase):
         self.assertLess(self.html.index("registerChapter('ch10'"), self.html.index("app.js ====="))
 
     def test_toc_data_from_h2(self):
-        """목차 데이터가 각 장 본문의 h2 와 chapters.json 상태를 그대로 반영하는지 (장 내용과 무관한 검사)."""
+        """목차 데이터가 각 장 본문의 h2 를 그대로 반영하고 개발용 정보는 담지 않는지 (장 내용과 무관한 검사)."""
         m = re.search(r'<script type="application/json" id="tb-data">(.*?)</script>', self.html, re.S)
         data = json.loads(m.group(1))
-        meta = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
-        status = {c["id"]: c["status"] for c in meta["chapters"]}
+        self.assertNotIn("status_labels", data)
         for c in data["chapters"]:
             self.assertTrue(c["sections"], c["id"])
             self.assertTrue(all(s["id"].startswith(c["id"] + "-") for s in c["sections"]), c["id"])
-            self.assertEqual(c["status"], status[c["id"]])
+            self.assertNotIn("status", c)
             for s in c["sections"]:
                 self.assertIn('id="{}"'.format(s["id"]), self.html)
 
@@ -145,7 +152,27 @@ class TestBuildSuccess(unittest.TestCase):
         code, log = run_build(self.pc.root, "--check", "--release")
         self.assertEqual(code, 1)
         self.assertIn("[release]", log)
-        self.assertIn("이름(name)이 비어 있습니다", log)
+        self.assertIn("이름·학번이 없습니다", log)
+
+    def test_names_only_from_local_file(self):
+        """이름은 chapters.json 이 아니라 Git 제외 파일(plan/인적사항.md)에서만 들어온다."""
+        meta = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
+        self.assertEqual([set(m) for m in meta["members"]], [{"slot"}] * 7)
+        m = re.search(r'<script type="application/json" id="tb-data">(.*?)</script>', self.html, re.S)
+        self.assertEqual([set(x) for x in json.loads(m.group(1))["members"]], [{"slot"}] * 7)
+        with ProjectCopy() as pc:
+            pc.path("plan").mkdir()
+            lines = ["제목 줄", "member/1, 총괄: 가나다, 2099000001"] + \
+                    ["member/{}: 사람{}, 20990000{:02d}".format(i, i, i) for i in range(2, 8)]
+            pc.path(build.PEOPLE_FILE).write_text("\n".join(lines), encoding="utf-8")
+            code, log = run_build(pc.root)
+            self.assertEqual(code, 0, log)
+            html = pc.path("dist/textbook.html").read_text(encoding="utf-8")
+            data = json.loads(re.search(r'id="tb-data">(.*?)</script>', html, re.S).group(1))
+            _, log = run_build(pc.root, "--check", "--release")
+        self.assertNotIn("이름·학번이 없습니다", log)
+        self.assertEqual(data["members"][0], {"slot": "팀원 1", "name": "가나다", "student_id": "2099000001", "role": "총괄"})
+        self.assertEqual(data["members"][6]["name"], "사람7")
 
 
 class TestBuildFailures(unittest.TestCase):
@@ -230,7 +257,7 @@ class TestBuildFailures(unittest.TestCase):
         self.assertFails(lambda pc: pc.edit("chapters.json", '"owner": "팀원 6"', '"owner": "팀원 9"'), "members 에 없습니다")
 
     def test_appendix_id_prefix(self):
-        self.assertFails(lambda pc: pc.edit("appendix/review.html", 'id="ap-review-part1"', 'id="part1"'), "ap-review-")
+        self.assertFails(lambda pc: pc.edit("appendix/glossary.html", 'id="ap-glossary-part1"', 'id="part1"'), "ap-glossary-")
 
 
 class TestTemplateAndContent(unittest.TestCase):
