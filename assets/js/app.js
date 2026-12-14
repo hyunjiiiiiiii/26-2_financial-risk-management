@@ -37,11 +37,14 @@
   function roleOf(m) {
     return (m.role ? m.role.split(/\s*,\s*/) : []).concat(['담당 장 집필·구현']).join(', ');
   }
+  // 학번 열은 로컬 파일(plan/인적사항.md)에 학번이 있을 때만 그린다
   function teamTable() {
-    return '<table class="team"><tr><th>팀원</th><th>담당 Chapter</th><th>역할</th></tr>' +
+    var withId = DATA.members.some(function (m) { return m.student_id; });
+    return '<table class="team"><tr><th>팀원</th>' + (withId ? '<th>학번</th>' : '') + '<th>담당 Chapter</th><th>역할</th></tr>' +
       DATA.members.map(function (m) {
         var mine = CH.filter(function (c) { return c.owner === m.slot; }).map(function (c) { return c.number + '. ' + c.title; });
-        return '<tr><td>' + esc(ownerLabel(m.slot)) + '</td><td>' + esc(mine.join(', ')) + '</td><td>' + esc(roleOf(m)) + '</td></tr>';
+        return '<tr><td>' + esc(ownerLabel(m.slot)) + '</td>' + (withId ? '<td class="sid">' + esc(m.student_id || '') + '</td>' : '') +
+          '<td>' + esc(mine.join(', ')) + '</td><td>' + esc(roleOf(m)) + '</td></tr>';
       }).join('') + '</table>';
   }
   // 부록 본문의 자리표시: <span data-member="팀원 N"> → 이름, <div data-team> → 분담표

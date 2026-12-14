@@ -179,6 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .card b{display:block;font-size:.98rem;line-height:1.35}
 .card small{display:block;margin-top:.2rem;color:var(--sub);font-size:.8rem;line-height:1.5}
 table.team td:first-child{white-space:nowrap}
+table.team td.sid{white-space:nowrap;font-variant-numeric:tabular-nums}
 .appendix .eq{padding:.3rem .8rem;background:var(--pale);border-radius:8px;overflow-x:auto;margin:.6rem 0}
 .appendix td.r,.appendix th.r{text-align:right}
 table.keep2 td:nth-child(-n+2){white-space:nowrap}
