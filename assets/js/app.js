@@ -148,6 +148,8 @@
     return h;
   }
 
+  // 외부 링크는 새 탭으로 연다: 누르더라도 교재 화면은 그대로 남는다
+  function newTab(a) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   function showView(v) {
     if (current && byId[current] && byId[current].kind === 'chapter') TB.unmountChapter(current);
     main.innerHTML = '';
@@ -163,6 +165,7 @@
       document.title = titleOf(v) + ' · ' + DATA.title;
       if (x.kind === 'chapter') TB.mountChapter(v, main.querySelector('.chapter-' + v));
     }
+    [].forEach.call(main.querySelectorAll('a[href^="http"]'), newTab);
     current = v;
   }
 
@@ -253,6 +256,10 @@
   syncSettings();
 
   /* ----------------------------- 이벤트 ----------------------------- */
+  main.addEventListener('click', function (e) {   // 장 스크립트가 나중에 만든 외부 링크도 같은 방식으로
+    var a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (a && a.target !== '_blank') newTab(a);
+  }, true);
   search.addEventListener('input', function () { navHTML(current || 'home', search.value); markSpy(); });
   $('tb-tog').addEventListener('click', function () {
     var closed = $('tb-side').classList.toggle('closed');
