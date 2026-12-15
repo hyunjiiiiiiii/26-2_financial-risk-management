@@ -539,6 +539,7 @@ def build(root, release=False):
     style_text = "\n".join("/* ===== {} ===== */\n{}".format(name, css.strip()) for name, css in styles)
     data = {k: meta[k] for k in ("title", "subtitle", "parts")}
     data["affiliation"] = meta.get("affiliation", "")
+    data["repository"] = meta.get("repository", "")
     data["members"] = members
     data["chapters"], data["appendices"] = data_chapters, data_appendices
     data_json = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")

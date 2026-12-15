@@ -128,6 +128,7 @@
     var h = '<section class="hero"><div class="eyebrow">' + esc(DATA.subtitle) + '</div>' +
       '<h1>' + esc(DATA.title) + '</h1>' +
       (DATA.affiliation ? '<p class="affil">' + esc(DATA.affiliation) + '</p>' : '') +
+      (DATA.repository ? '<p class="repo"><a href="' + esc(DATA.repository) + '" target="_blank" rel="noopener noreferrer">' + esc(DATA.repository) + '</a></p>' : '') +
       '<div class="stats"><div><b>' + DATA.parts.length + '</b>Parts</div><div><b>' + CH.length + '</b>Chapters</div><div><b>' + AP.length + '</b>Appendices</div></div></section>';
     h += '<h2><span class="eyebrow">Structure</span>각 장의 구성</h2><div class="frame">' +
       [['학습 목표·핵심 개념', '강의노트 범위와 직관적 설명'], ['수식과 기호', '강의노트와 동일한 정의·기호'], ['인터랙티브 시각화', '입력에 따라 갱신되는 그림'],

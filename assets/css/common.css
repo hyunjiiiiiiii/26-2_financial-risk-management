@@ -215,6 +215,10 @@ table.ap-map-c td:last-child{font-size:.88rem;color:var(--sub);min-width:13rem}
 .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cob)}
 .hero h1{font-size:clamp(2.3rem,4.6vw,3.2rem);margin:.6rem 0 1rem}
 .hero .affil{margin:-.5rem 0 1.1rem;font-size:.95rem;font-weight:600;color:var(--ink)}
+.hero .affil:has(+ .repo){margin-bottom:.3rem}
+.hero .repo{margin:0 0 1.1rem;font-size:.85rem}
+.hero .repo a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line)}
+.hero .repo a:hover{color:var(--cob);border-bottom-color:currentColor}
 .lead{font-size:1.1rem;color:var(--sub);max-width:40rem}
 .stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:1.75rem}
 .stats div{font-size:.78rem;color:var(--sub)}
