@@ -7,9 +7,7 @@
   <link rel="stylesheet" href="../assets/css/common.css">
   <!-- CHAPTER_CSS_START -->
   <style>
-    .chapter-ch08 h1 .ch08-h1en{display:block}
     .chapter-ch08 #ch08-ref li{overflow-wrap:anywhere}
-    .chapter-ch08 h1 .ch08-h1ko{display:block;font-size:.72em;font-weight:600;margin-top:.35rem;color:var(--sub)}
     .chapter-ch08 math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math","STIX Two Text","Times New Roman",math}
     .chapter-ch08 .ch08-m{font-family:"Latin Modern Math","STIX Two Math","Cambria Math","STIX Two Text","Times New Roman",serif;font-style:italic;font-size:1.06em;letter-spacing:0}
     .chapter-ch08 .ch08-mu{font-style:normal}
@@ -69,7 +67,7 @@
     <article class="chapter chapter-ch08" data-chapter="ch08">
       <header>
         <div class="meta"><span class="badge">제2부 · Chapter 8</span></div>
-        <h1><span class="ch08-h1en">Binomial Option Pricing Model</span><span class="ch08-h1ko">이항옵션가격결정모형</span></h1>
+        <h1>Binomial Option Pricing Model&nbsp;· 이항옵션가격결정모형</h1>
         <p>옵션 가격을 구하는 가장 자연스러운 방법은 "만기에 받을 돈의 기댓값을 현재가치로 바꾸는 것"입니다. 그런데 그러려면 두 가지를 알아야 합니다. 주가가 오를 실제 확률, 그리고 위험을 감수하는 대가로 투자자가 요구하는 할인율입니다. 둘 다 시장에서 직접 관찰할 수 없습니다.</p>
         <p>이항옵션가격결정모형(BOPM)은 이 문제를 정면으로 풀지 않고 비켜 갑니다. 옵션과 똑같은 현금흐름을 주식과 채권으로 <b>만들어 낼 수 있다면</b>, 옵션 가격은 그 재료비와 같아야 한다는 논리입니다. 이 장은 이 한 가지 아이디어가 단일기간에서 다기간으로, 다시 연속시간의 블랙-숄즈-머튼(BSM) 공식으로 이어지는 과정을 따라가고, 마지막으로 그 복제가 현실에서 얼마나 완벽한지를 실험합니다.</p>
         <div class="note ch08-objs">
@@ -459,22 +457,10 @@
         <div id="ch08-quiz-box"></div>
       </section>
 
-      <section id="ch08-ai">
-        <h2>8.8 AI 활용 및 검증</h2>
-        <p class="hint">실제로 한 일만 적었습니다. 통합 과정에서 부록 「팀원별 역할 및 기여 내용」으로 옮겨질 내용입니다.</p>
-        <div class="scroll"><table>
-          <tr><th>사용 도구</th><th>맡긴 작업</th><th>검증 방법</th><th>결과 / 수정 사항</th></tr>
-          <tr><td>Claude (Anthropic)</td><td>절 구성 기획, 위젯 HTML/JS 초안, MathML 수식 작성</td><td>강의노트 8번(2026-11-25 판)의 식·기호·가정과 한 줄씩 대조</td><td>개정판 기준으로 식 번호를 맞춤(q: 식 18, BSM: 식 33). 예제 4는 본문(하락 시 ÷1.15)과 그림(−15%)의 설정이 달라, 그림의 노드 값과 답($4.52)에 맞춰 d = 0.85로 통일</td></tr>
-          <tr><td>Python (numpy, scipy)</td><td>본문의 모든 계산 예제 재계산</td><td>위젯 계산 엔진과 별도로 Python으로 다시 계산해 소수 넷째 자리까지 비교 (예제 1, 2, 4, 룩백, BSM, CRR 수렴, 위험중립 평균·중앙값)</td><td>모두 일치. 강의노트 그림의 노드 값(13.02, 9.25, 6.50, 1.97, 1.25)과도 일치</td></tr>
-          <tr><td>Python (numpy)</td><td>동적 델타 헤징 시뮬레이션 설계</td><td>경로 2,000개로 따로 시뮬레이션해 추적오차 표준편차가 리밸런싱 빈도의 제곱근에 반비례하는지 확인</td><td>월 3.97, 주 1.98, 일 0.91로 위젯 값(3.86, 1.89, 0.87)과 같은 수준. 이항 세계에서는 추적오차가 정확히 0</td></tr>
-          <tr><td>Claude (브라우저) + Python</td><td>Microsoft 일별 주가 수집과 정리</td><td>Yahoo Finance 표에서 260거래일 수정종가를 추출하고, 중복일·주말·4일 넘는 공백·배당 행 혼입 여부를 확인. σ̂, BSM 가격, 실제 경로 추적오차를 Python으로 다시 계산</td><td>배당 행 4개를 가격 행과 분리. 위젯 값과 일치(σ̂ 0.3213, C₀ $38.49, 매일 헤지 TE −7.42)</td></tr>
-          <tr><td>Claude (헤드리스 브라우저)</td><td>위젯 동작 점검</td><td>모든 버튼·프리셋·선택지를 조작하고 경계값을 입력해 콘솔 오류와 NaN 표시 여부 확인</td><td>콘솔 오류 없음, NaN·Infinity 표시 없음</td></tr>
-        </table></div>
-      </section>
 
       <section id="ch08-ref">
-        <h2>8.9 참고자료</h2>
-        <p class="hint">통합 과정에서 부록 「참고자료 및 출처」로 옮겨질 내용입니다.</p>
+        <h2>8.8 참고자료</h2>
+        
         <ul>
           <li>강의노트 8번: J.H.T. Kim, <i>BOPM</i> (Lec_BOPM_v1a, 2026-11-25 판).</li>
           <li>Cox, J. C., Ross, S. A., &amp; Rubinstein, M. (1979). Option pricing: A simplified approach. <i>Journal of Financial Economics</i>, 7(3), 229–263.</li>
@@ -482,6 +468,7 @@
           <li>Merton, R. C. (1973). Theory of rational option pricing. <i>Bell Journal of Economics and Management Science</i>, 4(1), 141–183.</li>
           <li>multpl.com. 6 Month Treasury Rate (원자료: U.S. Treasury), 2026-06-12 3.82%. https://www.multpl.com/6-month-treasury-rate (2026-12-12 조회). 8.4의 무위험이자율 4%가 실제 수준과 비슷한지 확인하는 데 사용.</li>
           <li>Yahoo Finance. Microsoft Corporation (MSFT) Historical Data, 일별 Adj Close, 2025-12-01 ~ 2026-12-11. https://finance.yahoo.com/quote/MSFT/history/ (2026-12-12 조회).</li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch08">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch08">부록 2. 핵심 수식 정리</a></li>
         </ul>
       </section>
     </article>

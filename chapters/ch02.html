@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="../assets/css/common.css">
   <!-- CHAPTER_CSS_START -->
   <style>
-    /* 필요할 때만 추가. 모든 선택자는 .chapter-ch02 범위로 제한 */
+    .chapter-ch02 .ch02-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:.75rem 0}
+    .chapter-ch02 .ch02-row>span{font-size:.84rem;color:var(--sub)}
+    .chapter-ch02 input[type=number]{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+    .chapter-ch02 .ch02-warn{color:var(--org);font-weight:600}
+    .chapter-ch02 td.ch02-grp{font-weight:600;color:var(--cob);white-space:nowrap}
+    .chapter-ch02 .ch02-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.9rem}
+    .chapter-ch02 .ch02-two .fig{min-height:260px}
   </style>
   <!-- CHAPTER_CSS_END -->
 </head>
@@ -16,46 +22,283 @@
     <!-- CHAPTER_CONTENT_START -->
     <article class="chapter chapter-ch02" data-chapter="ch02">
       <header>
-        <div class="meta"><span class="badge">제1부 · Chapter 2</span><span class="badge">강의노트: 2번 p.1–20</span></div>
-        <h1>Bond Pricing · 채권 가격결정</h1>
-        <p class="todo">학습 목표 및 소개: 담당 강의노트에서 보완하고자 하는 학습 내용을 작성합니다.</p>
-        <div class="note"><b>담당 범위 (분담안 기준)</b> · 2_BondPricing_v3a.pdf<ul><li>Bond Introduction</li><li>Types of Bonds</li><li>Level Coupon Bond Valuation</li><li>Bond Yield</li><li>Bond Properties</li></ul>
-        아래 절 구성은 예시입니다. 강의노트 주제에 맞게 절을 나누고, 개념·수식·시각화를 한 절 안에 함께 배치해도 됩니다. 작업 방법은 templates/chapter_template.html 과 chapters/ch04.html 을 참고하세요.</div>
+        <div class="meta"><span class="badge">제1부 · Chapter 2</span></div>
+        <h1>Bond Pricing&nbsp;· 채권 가격결정</h1>
+        <p>국고채 이름에는 쿠폰 이자율이 적혀 있다. 하지만 오늘 그 채권을 사서 만기까지 들고 있을 때의 수익률은 그 숫자가 아니다. 그 값은 오늘의 가격이 정한다. 이 장은 채권 가격식과 수익률, 그리고 가격과 수익률이 반대로 움직이는 이유를 계산으로 확인한다. 마지막 절에서는 2026년 12월의 실제 국고채 금리로 같은 계산을 해 본다.</p>
+        <div class="note"><b>학습 목표</b>
+          <ul>
+            <li>채권의 현금흐름을 그리고 가격식으로 바꾼다.</li>
+            <li>시장 가격에서 수익률(YTM)을 구한다.</li>
+            <li>가격과 수익률이 반대로 움직이고, 가격 곡선이 볼록한 이유를 설명한다.</li>
+            <li>쿠폰 이자율과 수익률을 비교해 할증·액면·할인 채권을 가른다.</li>
+          </ul>
+        </div>
       </header>
 
+      <!-- ===================== 2.1 Basics ===================== -->
       <section id="ch02-s1">
-        <h2>2.1 핵심 개념</h2>
-        <p class="todo">직관적인 설명과 근거 강의노트 페이지</p>
+        <h2>2.1 채권의 구조 · Bond Basics</h2>
+        <p>채권은 발행자(차입자)와 보유자(대여자) 사이에 상환 일정이 법적으로 정해진 채무 증서이다. 상환은 주기적인 이자(쿠폰)와 만기의 원금 상환으로 이루어지며, 일정이 미리 정해져 있어 고정소득증권(fixed-income securities)이라 부른다. <span class="hint">강의노트 2번 p.2, p.8–11</span></p>
+        <div class="scroll"><table>
+          <tr><th>용어</th><th>기호</th><th>뜻</th><th>예 (p.9 증서)</th></tr>
+          <tr><td>액면가 (face value, par)</td><td><math><mi>F</mi></math></td><td>대출 원금. 만기에 돌려받는 금액</td><td class="r">$1,000</td></tr>
+          <tr><td>쿠폰 이자율 (coupon rate)</td><td><math><mi>c</mi></math></td><td>항상 APR로 표시한다</td><td class="r">4.25%</td></tr>
+          <tr><td>쿠폰 (coupon amount)</td><td><math><mi>C</mi></math></td><td>미국·한국 반년 지급 <math><mi>C</mi><mo>=</mo><mi>F</mi><mo>×</mo><mi>c</mi><mo>/</mo><mn>2</mn></math>, 유럽 연 지급 <math><mi>C</mi><mo>=</mo><mi>F</mi><mo>×</mo><mi>c</mi></math></td><td class="r">$21.25</td></tr>
+          <tr><td>지급 횟수</td><td><math><mi>n</mi></math></td><td>만기까지 쿠폰 지급 횟수. 5년 미국 채권이면 <math><mi>n</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>10</mn></math></td><td class="r">10</td></tr>
+          <tr><td>만기 (maturity)</td><td>–</td><td>마지막 쿠폰과 원금을 함께 지급하는 날</td><td class="r">$1,021.25</td></tr>
+        </table></div>
+        <p>고정 쿠폰 채권은 "회당 <math><mi>C</mi></math>를 <math><mi>n</mi></math>번 주는 연금"과 "<math><mi>n</mi></math>번째 시점에 <math><mi>F</mi></math>를 주는 무이표채"를 합친 것이다. 아래 그림에서 쿠폰 막대는 1장의 연금, 마지막 주황색 막대는 액면가이다.</p>
+        <div class="ctrl">
+          <div><label for="ch02-cf-c">쿠폰 이자율 c (0–15%, APR) <output id="ch02-cf-c-out" for="ch02-cf-c"></output></label><input type="range" id="ch02-cf-c" min="0" max="15" step="0.05" value="4.25"></div>
+          <div><label for="ch02-cf-t">만기 (1–30년) <output id="ch02-cf-t-out" for="ch02-cf-t"></output></label><input type="range" id="ch02-cf-t" min="1" max="30" step="1" value="5"></div>
+          <div><span class="hint" id="ch02-cf-m-lab">쿠폰 지급 주기 (액면가 F = $1,000)</span><br>
+            <div class="seg" role="radiogroup" aria-labelledby="ch02-cf-m-lab" id="ch02-cf-m">
+              <button type="button" role="radio" aria-checked="true" data-m="2">반년 (미국·한국)</button><button type="button" role="radio" aria-checked="false" data-m="1">연 1회 (유럽)</button>
+            </div></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>쿠폰 C</span><b id="ch02-cf-cc"></b></div>
+          <div><span>지급 횟수 n</span><b id="ch02-cf-n"></b></div>
+          <div><span>만기 지급액 F + C</span><b id="ch02-cf-last"></b></div>
+          <div><span>총 수령액 nC + F</span><b id="ch02-cf-tot"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob);border-top-width:6px"></i>쿠폰 C</span><span><i style="border-color:var(--org);border-top-width:6px"></i>액면가 F</span></div>
+        <div class="fig" id="ch02-cf-fig"><svg role="img" aria-label="채권 현금흐름 막대그래프"></svg></div>
+        <p class="hint">쿠폰 이자율을 0으로 두면 쿠폰 막대가 사라지고 만기의 F만 남는다. 이것이 무이표채(2.3절)이다.</p>
       </section>
 
+      <!-- ===================== 2.2 Types ===================== -->
       <section id="ch02-s2">
-        <h2>2.2 수식과 기호</h2>
-        <p class="todo">MathML 수식, 기호표 (강의노트의 정의·가정·표기 유지)</p>
+        <h2>2.2 채권의 종류 · Types of Bonds</h2>
+        <p>강의노트 p.3–7의 채권 종류를 "현금흐름이 표준 채권과 어떻게 다른가"와 "누가 선택권을 갖는가"를 기준으로 다시 정리한다. 이 장의 가격식은 맨 아래의 고정 쿠폰 채권을 대상으로 한다. <span class="hint">강의노트 2번 p.3–8</span></p>
+        <div class="scroll"><table>
+          <tr><th>분류</th><th>종류</th><th>특징</th><th>표준 채권과의 차이</th></tr>
+          <tr><td class="ch02-grp" rowspan="4">미국 정부채</td><td>T-bonds</td><td>만기 10–30년, 매우 안전</td><td>–</td></tr>
+          <tr><td>T-notes</td><td>만기 1–10년</td><td>–</td></tr>
+          <tr><td>T-bills</td><td>만기 1년 미만, 할인 방식 발행 (actual/360)</td><td>쿠폰 없음 (무이표채)</td></tr>
+          <tr><td>Municipal bonds</td><td>지방정부 발행, 이자 연방세 면제가 많음</td><td>세금 효과</td></tr>
+          <tr><td class="ch02-grp" rowspan="4">회사채</td><td>Debentures</td><td>담보 없이 발행자 신용으로만 보증</td><td>더 높은 수익률로 위험 보상</td></tr>
+          <tr><td>Investment-grade</td><td>높은 신용등급</td><td>낮은 위험, 낮은 수익률</td></tr>
+          <tr><td>High-yield (junk)</td><td>낮은 신용등급</td><td>높은 위험, 높은 수익률</td></tr>
+          <tr><td>Convertible</td><td>정해진 수의 보통주로 전환 가능</td><td>보유자가 전환 선택권 보유</td></tr>
+          <tr><td class="ch02-grp" rowspan="2">변동 쿠폰</td><td>Floating-rate</td><td>쿠폰이 기준금리(SOFR 등)에 연동. LIBOR는 2022년 폐지</td><td>쿠폰이 시간에 따라 변함</td></tr>
+          <tr><td>Step-up</td><td>미리 정한 시점마다 쿠폰 인상</td><td>쿠폰이 점점 커짐</td></tr>
+          <tr><td class="ch02-grp" rowspan="5">기타</td><td>Zero-coupon</td><td>쿠폰 없이 크게 할인 발행, 만기에 F만 지급</td><td>중간 현금흐름 없음</td></tr>
+          <tr><td>Inflation-linked (TIPS)</td><td>물가에 따라 원금 조정, 조정 원금에 이자 지급</td><td>현금흐름이 물가에 연동</td></tr>
+          <tr><td>Callable</td><td>발행자가 만기 전 상환 가능 (보통 금리 하락 시 차환)</td><td>발행자가 선택권 보유 → 더 높은 수익률로 보상</td></tr>
+          <tr><td>Puttable</td><td>보유자가 만기 전 발행자에게 되팔 수 있음</td><td>보유자가 선택권 보유 → 금리 상승에 대한 보호</td></tr>
+          <tr><td>Perpetual (consols)</td><td>만기 없이 이자를 영원히 지급</td><td>가격 = 영구연금 현가 C/r (1장 a<sub>n|r</sub>에서 n → ∞)</td></tr>
+          <tr><td class="ch02-grp" rowspan="2">외국채</td><td>Foreign sovereign</td><td>외국 정부 발행. 신흥국이면 위험할 수 있음</td><td>국가 신용위험</td></tr>
+          <tr><td>Eurobond / Yankee / Samurai / Bulldog / Dim Sum</td><td>판매국과 다른 통화로 발행 (Eurobond), 외국 기관이 미국·일본·영국·홍콩에서 달러·엔·파운드·위안으로 발행</td><td>통화와 발행 시장</td></tr>
+          <tr><td class="ch02-grp">이 장의 대상</td><td>Level coupon bond</td><td>고정 쿠폰을 주기적으로 지급, 만기에 F + C</td><td>기준</td></tr>
+        </table></div>
       </section>
 
+      <!-- ===================== 2.3 Yield ===================== -->
       <section id="ch02-s3">
-        <h2>2.3 인터랙티브 시각화</h2>
-        <p class="todo">입력 UI(단위·범위 표시)와 SVG/Canvas 그래프 (축·범례·단위 포함)</p>
+        <h2>2.3 채권 수익률과 YTM · Bond Yield</h2>
+        <p>채권 투자도 하나의 투자이므로 1장의 IRR을 그대로 적용한다. 시장 가격 <math><mi>P</mi></math>와 미래 현금흐름의 현재가치를 같게 만드는 <math><mi>r</mi></math>이 채권 수익률이다. <span class="hint">강의노트 2번 p.10–13</span></p>
+        <math display="block"><munder><mi>P</mi><mtext>Price</mtext></munder><mo>=</mo><munder><munder accentunder="true"><mrow><mi>C</mi><mo>·</mo><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub><mo>+</mo><mi>F</mi><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mo>⏟</mo></munder><mtext>PV(Future CFs)</mtext></munder><mspace width="2em"></mspace><mtext>(1)</mtext></math>
+        <div class="note"><b>입력과 출력의 방향이 중요하다.</b> <math><mi>F</mi></math>, <math><mi>C</mi></math>, <math><mi>n</mi></math>은 발행 시 정해지고, <math><mi>P</mi></math>는 시장에서 매일 관찰된다. 식 (1)은 <math><mi>P</mi></math>를 넣고 <math><mi>r</mi></math>을 푸는 식이다. <math><mi>r</mi></math>을 넣어 <math><mi>P</mi></math>를 계산하는 것은 진정한 가격결정이 아니며, 올바른 가격결정은 현물이자율(<a href="#ch03">3장</a>)로 한다. <span class="hint">p.10, p.12</span></div>
+        <p>식 (1)의 해 <math><mi>r</mi></math>은 <b>쿠폰 주기당</b> 실효수익률이다. 장기채의 수익률은 1장과 같은 APR 관례로 연율화하며, 이를 만기수익률(YTM)이라 한다. <span class="hint">p.13–14</span></p>
+        <div class="scroll"><table>
+          <tr><th>쿠폰 주기</th><th>주로 쓰는 곳</th><th>YTM</th><th>식 (1)에 넣는 r</th></tr>
+          <tr><td>연 1회</td><td>유럽</td><td>i<sup>(1)</sup> = r = AER</td><td>YTM</td></tr>
+          <tr><td>반년</td><td>북미, 한국</td><td>i<sup>(2)</sup> = 2r</td><td>YTM / 2</td></tr>
+          <tr><td>분기</td><td>일부 변동금리채</td><td>i<sup>(4)</sup> = 4r</td><td>YTM / 4</td></tr>
+        </table></div>
+        <math display="block"><mi>P</mi><mo>=</mo><mi>C</mi><mo>·</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mi>m</mi></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mfrac><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mi>m</mi></mfrac></mfrac><mo>+</mo><mi>F</mi><mo>·</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mi>m</mi></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></math>
+
+        <h3>가격 → 수익률 계산기</h3>
+        <p>식 (1)은 <math><mi>r</mi></math>에 대해 닫힌 해가 없으므로 수치적으로 푼다. 아래 그래프에서 파란 곡선 <math><mi>P</mi><mo stretchy="false">(</mo><mtext>YTM</mtext><mo stretchy="false">)</mo></math>과 시장 가격 수평선이 만나는 점이 답이다.</p>
+        <div class="ch02-row"><span>예제 불러오기</span>
+          <button type="button" id="ch02-y-ex1">예제 1 (p.14)</button>
+          <button type="button" id="ch02-y-cert">증서 예시 (p.9)</button>
+          <button type="button" id="ch02-y-zcb">예제 2 · 무이표채 (p.16)</button>
+        </div>
+        <div class="ctrl">
+          <div><label for="ch02-y-c">쿠폰 이자율 c (0–15%) <output id="ch02-y-c-out" for="ch02-y-c"></output></label><input type="range" id="ch02-y-c" min="0" max="15" step="0.05" value="10"></div>
+          <div><label for="ch02-y-t">만기 (1–30년) <output id="ch02-y-t-out" for="ch02-y-t"></output></label><input type="range" id="ch02-y-t" min="1" max="30" step="1" value="20"></div>
+          <div><label for="ch02-y-p"><span>시장 가격 P (달러, F = $1,000)</span></label><input type="number" id="ch02-y-p" min="1" step="0.01" value="1197.93"></div>
+          <div><span class="hint" id="ch02-y-m-lab">쿠폰 주기</span><br>
+            <div class="seg" role="radiogroup" aria-labelledby="ch02-y-m-lab" id="ch02-y-m">
+              <button type="button" role="radio" aria-checked="true" data-m="2">반년 (m = 2)</button><button type="button" role="radio" aria-checked="false" data-m="1">연 1회 (m = 1)</button>
+            </div></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>쿠폰 C / 횟수 n</span><b id="ch02-y-cn"></b></div>
+          <div><span>쿠폰 주기당 수익률 r</span><b id="ch02-y-r"></b></div>
+          <div><span>YTM = i<sup>(m)</sup> = m·r</span><b id="ch02-y-ytm"></b></div>
+          <div><span>가격 구분 (P와 F 비교)</span><b id="ch02-y-kind"></b></div>
+        </div>
+        <p class="ch02-warn" id="ch02-y-msg" aria-live="polite"></p>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>P(YTM): 수익률별 이론 가격</span><span><i style="border-color:var(--org);border-top-style:dashed"></i>시장 가격 P</span><span><i style="border-color:var(--faint);border-top-style:dotted"></i>액면가 F</span></div>
+        <div class="fig" id="ch02-y-fig"><svg role="img" aria-label="수익률에 따른 채권 가격 곡선과 시장 가격"></svg></div>
+        <p class="hint">시장 가격을 올리면 교점이 왼쪽(낮은 수익률)으로 이동한다. 같은 채권을 비싸게 살수록 얻는 수익률은 낮아진다.</p>
+
+        <div id="ch02-ex1">
+          <button type="button" class="pri" id="ch02-ex1-next">다음 단계 보기</button> <button type="button" id="ch02-ex1-reset">처음부터</button>
+          <div class="step"><h3>예제 1 · 1단계: 쿠폰과 횟수</h3><p>미국 채권, c = 10% 반년 지급, F = $1,000, 만기 20년, 가격 $1,197.93. C = 1,000 × 10%/2 = <b>$50</b>, n = 2 × 20 = <b>40</b>회.</p></div>
+          <div class="step"><h3>2단계: 식 (1)을 푼다</h3><p>1,197.93 = 50·a<sub>40|r</sub> + 1,000(1 + r)<sup>−40</sup>. 수치 해는 r = <b>4%</b> (반년 실효). 확인: 50 × 19.7928 + 1,000 × 0.20829 = 989.64 + 208.29 = 1,197.93.</p></div>
+          <div class="step"><h3>3단계: YTM으로 표시</h3><p>YTM = i<sup>(2)</sup> = 2 × 4% = <b>8%</b>. 연 실효수익률(AER)은 1.04<sup>2</sup> − 1 = 8.16%이지만 시장에서 부르는 값은 8%이다.</p></div>
+          <div class="step"><h3>해석</h3><p>쿠폰 이자율 10%가 YTM 8%보다 높으므로 가격이 액면가보다 높은 할증 채권이다(2.4절). 투자자는 높은 쿠폰을 받는 대가로 액면가보다 $197.93을 더 낸다.</p></div>
+        </div>
+
+        <h3>수익률을 결정하는 요인 <span class="hint">강의노트 2번 p.15</span></h3>
+        <p>YTM은 투자자가 요구하는 수익률이며, 발행자의 신용, 유동성, 계약 조건 등 채권에 담긴 위험을 반영한다. 위험이 클수록 수익률이 높다. 위험이 거의 없는 국채의 수익률은 시장 이자율로 볼 수 있고, 같은 만기의 회사채와 국채의 수익률 차이를 <b>위험 프리미엄</b>이라 한다.</p>
+        <math display="block"><mtext>위험 프리미엄</mtext><mo>=</mo><msub><mi>y</mi><mtext>회사채</mtext></msub><mo>−</mo><msub><mi>y</mi><mtext>국채</mtext></msub><mspace width="1em"></mspace><mtext>(같은 만기)</mtext></math>
+        <p class="hint">현물이자율 곡선 전체에 일정한 값을 더해 회사채 가격을 맞추는 Z-spread는 3장에서 다룬다.</p>
+
+        <h3>무이표채 · Zero-Coupon Bonds <span class="hint">강의노트 2번 p.16</span></h3>
+        <p>무이표채는 쿠폰이 없으므로 식 (1)에서 <math><mi>C</mi><mo>=</mo><mn>0</mn></math>인 경우이다. 수익률은 전부 매입가와 액면가의 차이에서 나온다. 이자율이 양수이면 <math><mi>P</mi><mo>=</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo>&lt;</mo><mi>F</mi></math>이므로 액면가보다 비싸게 팔릴 수 없다. T-bills가 대표적인 예이다.</p>
+        <div id="ch02-ex2">
+          <button type="button" class="pri" id="ch02-ex2-next">다음 단계 보기</button> <button type="button" id="ch02-ex2-reset">처음부터</button>
+          <div class="step"><h3>예제 2 · 30년 캐나다 무이표채, F = $1,000, YTM 6%</h3><p>쿠폰이 없어도 북미 관례에 따라 반년 복리를 유지한다. r = 6%/2 = 3%, n = 60.</p></div>
+          <div class="step"><h3>계산</h3><p>P = 1,000 × 1.03<sup>−60</sup> = <b>$169.733</b></p></div>
+          <div class="step"><h3>해석</h3><p>액면가의 17% 정도에 사서 30년 뒤 $1,000을 받는다. 위 계산기에서 "예제 2"를 불러오면 같은 가격에서 YTM이 6%로 계산된다.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 2.4 Properties ===================== -->
       <section id="ch02-s4">
-        <h2>2.4 계산 예제</h2>
-        <p class="todo">문제, 가정, 단계별 풀이, 결과 해석</p>
+        <h2>2.4 가격-수익률 관계 · Bond Properties</h2>
+        <p>가격을 수익률의 함수 <math><mi>P</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></math>로 보면 두 가지 성질이 있다. <span class="hint">강의노트 2번 p.17–19</span></p>
+        <math display="block"><mi>P</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mo>·</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mi>r</mi></mfrac><mo>+</mo><mi>F</mi><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup><mo separator="true">,</mo><mspace width="1.5em"></mspace><msup><mi>P</mi><mo>′</mo></msup><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"></mspace><msup><mi>P</mi><mo>″</mo></msup><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></math>
+        <div class="scroll"><table>
+          <tr><th>성질</th><th>수학적 설명</th><th>금융적 설명</th><th>함의</th></tr>
+          <tr><td>감소 <math><msup><mi>P</mi><mo>′</mo></msup><mo>&lt;</mo><mn>0</mn></math></td><td>현금흐름은 그대로인데 할인율이 오르면 각 현재가치가 줄어든다</td><td>시장 금리가 오르면 발행 시 고정된 쿠폰의 매력이 떨어져 보유자가 채권을 판다</td><td>금리 상승이 예상되면 지금 채권을 파는 것이 유리하다</td></tr>
+          <tr><td>볼록 <math><msup><mi>P</mi><mo>″</mo></msup><mo>&gt;</mo><mn>0</mn></math></td><td>곡선이 접선보다 위에 있다</td><td>같은 크기의 금리 변화에 대해 가격 상승폭이 하락폭보다 크다</td><td><math><mo stretchy="false">|</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><mi>P</mi><mo stretchy="false">|</mo><mo>&gt;</mo><mo stretchy="false">|</mo><msub><mi>P</mi><mn>2</mn></msub><mo>−</mo><mi>P</mi><mo stretchy="false">|</mo></math>. 듀레이션·볼록성(<a href="#ch04">4장</a>)으로 이어진다</td></tr>
+        </table></div>
+
+        <h3>할증·액면·할인 채권 <span class="hint">강의노트 2번 p.20</span></h3>
+        <p>편의상 연 1회 쿠폰(<math><mi>C</mi><mo>=</mo><mi>F</mi><mi>c</mi></math>)을 가정하면, <math><mi>F</mi><msup><mi>v</mi><mi>n</mi></msup><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub><mo stretchy="false">)</mo></math>를 대입하여 다음 관계를 얻는다. 가격이 액면가보다 높은지는 <math><mi>c</mi></math>와 <math><mi>r</mi></math>의 대소만으로 정해진다.</p>
+        <math display="block"><mi>P</mi><mo>−</mo><mi>F</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mo>·</mo><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math>
+        <div class="scroll"><table>
+          <tr><th>조건</th><th>가격</th><th>이름</th></tr>
+          <tr><td><math><mi>c</mi><mo>=</mo><mi>r</mi></math></td><td><math><mi>P</mi><mo>=</mo><mi>F</mi></math></td><td>액면 채권 (par bond). 발행 시 쿠폰을 시장 금리에 맞추면 액면가에 팔린다</td></tr>
+          <tr><td><math><mi>c</mi><mo>&gt;</mo><mi>r</mi></math></td><td><math><mi>P</mi><mo>&gt;</mo><mi>F</mi></math></td><td>할증 채권 (premium bond)</td></tr>
+          <tr><td><math><mi>c</mi><mo>&lt;</mo><mi>r</mi></math></td><td><math><mi>P</mi><mo>&lt;</mo><mi>F</mi></math></td><td>할인 채권 (discount bond)</td></tr>
+        </table></div>
+
+        <h3>그래프로 확인하기</h3>
+        <div class="ctrl">
+          <div><label for="ch02-pr-c">쿠폰 이자율 c (0–15%) <output id="ch02-pr-c-out" for="ch02-pr-c"></output></label><input type="range" id="ch02-pr-c" min="0" max="15" step="0.25" value="6"></div>
+          <div><label for="ch02-pr-t">만기 n (1–30년) <output id="ch02-pr-t-out" for="ch02-pr-t"></output></label><input type="range" id="ch02-pr-t" min="1" max="30" step="1" value="10"></div>
+          <div><label for="ch02-pr-y">현재 수익률 r (0.5–15%) <output id="ch02-pr-y-out" for="ch02-pr-y"></output></label><input type="range" id="ch02-pr-y" min="0.5" max="15" step="0.25" value="6"></div>
+          <div><label for="ch02-pr-d">금리 충격 크기 (0–300bp) <output id="ch02-pr-d-out" for="ch02-pr-d"></output></label><input type="range" id="ch02-pr-d" min="0" max="300" step="25" value="100"></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>현재 가격 P (F = $1,000)</span><b id="ch02-pr-p"></b></div>
+          <div><span>금리 하락 시 P<sub>1</sub> − P</span><b id="ch02-pr-up"></b></div>
+          <div><span>금리 상승 시 P<sub>2</sub> − P</span><b id="ch02-pr-dn"></b></div>
+          <div><span>|P<sub>1</sub>−P| − |P<sub>2</sub>−P|</span><b id="ch02-pr-asym"></b></div>
+          <div><span>P − F = F(c−r)a<sub>n|r</sub></span><b id="ch02-pr-gap"></b></div>
+        </div>
+        <p class="hint" id="ch02-pr-kind" aria-live="polite"></p>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>가격 곡선 P(r)</span><span><i style="border-color:var(--sub);border-top-style:dashed"></i>현재 점의 접선</span><span><i style="border-color:var(--faint);border-top-style:dotted"></i>액면가 F</span><span><i style="border-color:var(--grn);border-top-width:6px;opacity:.5"></i>r &lt; c: 할증 구간</span><span><i style="border-color:var(--org);border-top-width:6px;opacity:.5"></i>r &gt; c: 할인 구간</span></div>
+        <div class="fig" id="ch02-pr-fig"><svg role="img" aria-label="수익률에 따른 채권 가격 곡선, 접선, 금리 충격"></svg></div>
+        <p class="hint">연 1회 쿠폰, F = $1,000 (강의노트 p.20과 같은 가정). 곡선이 접선보다 항상 위에 있는 것이 볼록성이다. 충격 크기를 키우면 상승폭과 하락폭의 차이가 더 커지고, 만기가 길수록 곡선이 가파르고 더 휘어진다.</p>
+
+        <div id="ch02-ex3">
+          <button type="button" class="pri" id="ch02-ex3-next">다음 단계 보기</button> <button type="button" id="ch02-ex3-reset">처음부터</button>
+          <div class="step"><h3>증명 1 · 감소 (DIY, p.17)</h3><p>P(r) = Σ<sub>t=1</sub><sup>n</sup> CF<sub>t</sub>(1+r)<sup>−t</sup>로 쓰면 P′(r) = −Σ t·CF<sub>t</sub>(1+r)<sup>−t−1</sup>. 모든 CF<sub>t</sub> ≥ 0이고 적어도 하나는 양수이므로 <b>P′(r) &lt; 0</b>.</p></div>
+          <div class="step"><h3>증명 2 · 볼록 (DIY, p.17)</h3><p>한 번 더 미분하면 P″(r) = Σ t(t+1)·CF<sub>t</sub>(1+r)<sup>−t−2</sup> <b>&gt; 0</b>. 두 도함수는 4장에서 듀레이션과 볼록성으로 정규화된다.</p></div>
+          <div class="step"><h3>증명 3 · P − F = F(c − r)a<sub>n|r</sub> (p.20)</h3><p>a<sub>n|r</sub> = (1 − v<sup>n</sup>)/r에서 v<sup>n</sup> = 1 − r·a<sub>n|r</sub>. 따라서 P = Fc·a<sub>n|r</sub> + F(1 − r·a<sub>n|r</sub>) = F + F(c − r)a<sub>n|r</sub>.</p></div>
+          <div class="step"><h3>수치 확인 (그래프 기본값)</h3><p>c = 6%, n = 10, r = 6%이면 P = $1,000(액면 채권). r이 1%p 내리면 +$77.22, 1%p 오르면 −$70.24로 상승폭이 $6.98 크다. c = 8%, r = 6%이면 P = 1,000 + 1,000 × 2% × a<sub>10|6%</sub> = 1,000 + 20 × 7.3601 = $1,147.20.</p></div>
+        </div>
       </section>
 
+      <!-- ===================== 2.5 Market today ===================== -->
+      <section id="ch02-s5">
+        <h2>2.5 지금 채권시장에서 · Korean Treasury Bonds Today</h2>
+        <div class="note"><b>기준일 2026년 12월 14일(월) 장 마감.</b> 금리는 한국은행 경제통계시스템(ECOS)의 시장금리이며 2026년 12월 14일에 내려받았다. 국고채 수익률은 반년 쿠폰 관례의 YTM <math><msup><mi>i</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msup></math>이다.</div>
+        <p>2026년 4월부터 한국 국채가 세계국채지수(WGBI)에 편입되기 시작했다. 11월까지 여덟 번에 나눠 편입하는 일정이다. 이 지수를 따라가는 해외 자금이 국고채를 사야 하므로 가격이 오르고 수익률은 내릴 것이라는 기대가 컸다. 그런데 10년물 수익률은 9월 월평균 4.45%까지 올랐다. 앞 절의 식으로 지금의 국고채 시장을 계산해 본다.</p>
+
+        <h3>오늘의 국고채 수익률과 위험 프리미엄 <span class="hint">2.3절</span></h3>
+        <div class="scroll"><table>
+          <tr><th>만기</th><th class="r">1년</th><th class="r">2년</th><th class="r">3년</th><th class="r">5년</th><th class="r">10년</th><th class="r">20년</th><th class="r">30년</th><th class="r">50년</th></tr>
+          <tr><td>국고채 수익률</td><td class="r">3.661%</td><td class="r">3.662%</td><td class="r">3.558%</td><td class="r">3.593%</td><td class="r">3.623%</td><td class="r">3.819%</td><td class="r">3.782%</td><td class="r">3.776%</td></tr>
+        </table></div>
+        <p>2.3절의 위험 프리미엄을 같은 날 3년 만기 회사채로 계산하면 다음과 같다. 신용등급이 낮을수록 투자자가 요구하는 수익률이 높다.</p>
+        <div class="scroll"><table>
+          <tr><th>3년 만기</th><th class="r">수익률</th><th class="r">위험 프리미엄 (국고채 3년 3.558% 대비)</th></tr>
+          <tr><td>회사채 AA−</td><td class="r">4.249%</td><td class="r">0.691%p (69bp)</td></tr>
+          <tr><td>회사채 BBB−</td><td class="r">10.076%</td><td class="r">6.518%p (652bp)</td></tr>
+        </table></div>
+
+        <h3>종목 이름 읽기 · 국고01500-5003(20-2) <span class="hint">2.1절</span></h3>
+        <p>국고채 이름에는 현금흐름을 정하는 숫자가 들어 있다. 이 종목은 2025년 1–5월 개인투자자가 가장 많이 순매수한 국고채(7,472억 원)이다.</p>
+        <div class="scroll"><table>
+          <tr><th>이름의 부분</th><th>뜻</th><th>이 종목</th></tr>
+          <tr><td>01500</td><td>표면금리(쿠폰 이자율 <math><mi>c</mi></math>, APR)를 소수점 셋째 자리까지</td><td><math><mi>c</mi></math> = 1.500%, 6개월마다 지급</td></tr>
+          <tr><td>5003</td><td>만기 연월</td><td>2050년 3월 (10일)</td></tr>
+          <tr><td>(20-2)</td><td>발행 연도와 그해 종목 번호</td><td>2020년 2호</td></tr>
+        </table></div>
+        <p>국고채는 장내에서 액면 10,000원당 가격으로 거래한다. <math><mi>F</mi><mo>=</mo><mn>10,000</mn></math>원이면 쿠폰은 <math><mi>C</mi><mo>=</mo><mn>10,000</mn><mo>×</mo><mn>1.5</mn><mo>%</mo><mo>/</mo><mn>2</mn><mo>=</mo><mn>75</mn></math>원이고, 기준일 뒤에 남은 지급은 2027년 3월 10일부터 2050년 3월 10일까지 47회이다. 잔존 만기 23.2년에 맞춰 20년물(3.819%)과 30년물(3.782%) 수익률 사이를 직선으로 보간한 3.807%를 이 종목의 YTM으로 두면 가격은 <b>6,462.7원</b>이다. 쿠폰 1.5%가 수익률 3.807%보다 낮으므로 할인 채권이다.</p>
+        <p class="hint">기준일이 이자 지급일 사이에 있으므로 다음 이자일까지 남은 기간의 비율 w = 86/181로 할인 지수를 맞추고, 지난 이자일부터 쌓인 경과이자 C(1 − w)를 뺐다. P = Σ<sub>k=1</sub><sup>47</sup> CF<sub>k</sub>(1 + r)<sup>−(k−1+w)</sup> − C(1 − w)이고, w = 1이면 식 (1)과 같다. 실제 시장 가격은 종목별 수익률과 한국 시장의 계산 관행(분수 기간은 단리로 할인)에 따라 조금 다르다.</p>
+
+        <h3>2026년: 수익률이 오르자 가격은 <span class="hint">2.4절</span></h3>
+        <p>같은 방법으로 2024년 1월부터 매달의 월평균 수익률을 잔존 만기에 맞게 보간해 이 종목의 가격을 다시 계산했다. 시점을 움직여 보자.</p>
+        <div class="ctrl">
+          <div><label for="ch02-mk-t">시점 (2024년 1월–2026년 12월 14일) <output id="ch02-mk-t-out" for="ch02-mk-t"></output></label><input type="range" id="ch02-mk-t" min="0" max="35" step="1" value="35"></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>국고채 10년 수익률</span><b id="ch02-mk-y10"></b></div>
+          <div><span>이 종목의 YTM (보간)</span><b id="ch02-mk-y"></b></div>
+          <div><span>가격 (액면 10,000원)</span><b id="ch02-mk-p"></b></div>
+          <div><span>2025년 4월 대비</span><b id="ch02-mk-chg"></b></div>
+        </div>
+        <div class="leg"><span><i style="border-color:var(--cob)"></i>국고채 10년</span><span><i style="border-color:var(--org)"></i>국고채 30년</span><span><i style="border-color:var(--grn);border-top-width:6px;opacity:.5"></i>WGBI 편입 기간 (2026년 4–11월)</span></div>
+        <div class="ch02-two">
+          <div class="fig" id="ch02-mk-fig1"><svg role="img" aria-label="국고채 10년, 30년 수익률 추이"></svg></div>
+          <div class="fig" id="ch02-mk-fig2"><svg role="img" aria-label="국고01500-5003 가격 추이"></svg></div>
+        </div>
+        <p>개인 매수가 몰린 2025년 4월의 가격 8,066원은 2026년 8월 5,587원으로 30.7% 내렸다. 그사이 이 종목의 수익률은 2.55%에서 4.58%로 2%p 남짓 올랐고, 연 1.5% 쿠폰으로는 이 손실을 메울 수 없다. 만기가 길고 쿠폰이 낮을수록 가격이 크게 움직이는 이유는 <a href="#ch04">4장</a>의 듀레이션에서 다룬다.</p>
+        <p>WGBI 편입이 진행된 4–11월에도 수익률은 올랐다. 해외 자금의 매수는 가격을 정하는 여러 요인 가운데 하나일 뿐이고, 같은 기간 물가 우려와 미국 장기 금리 상승, 국내 수급이 함께 작용했다. 자본시장연구원은 2026년 10월 보고서에서 이 상승이 해외에서 옮겨 온 것인지 국내 요인 때문인지를 나누어 분석했다.</p>
+        <p class="hint">월평균 수익률로 계산한 이론 가격이며 실제 체결 가격과 다를 수 있다. 마지막 점(12월 14일)만 일별 수익률이다.</p>
+
+        <h3>개인은 왜 저쿠폰 국채를 살까 <span class="hint">2.4절 증명 3</span></h3>
+        <p>개인투자자는 쿠폰 이자에 15.4%(지방소득세 포함)를 원천징수당하지만, 채권을 싸게 사서 액면가로 돌려받는 차익에는 세금을 내지 않는다. 2.4절의 식을 뒤집으면 할인 채권의 할인액은 <math><mi>F</mi><mo>−</mo><mi>P</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>·</mo><msub><mi>a</mi><mrow><mover><mi>n</mi><mo>‾</mo></mover><mo stretchy="false">|</mo><mi>r</mi></mrow></msub></math>, 즉 "덜 받는 쿠폰"의 현재가치이다. 저쿠폰 채권은 수익의 큰 부분을 쿠폰 대신 이 할인액으로, 곧 세금이 없는 형태로 받는다.</p>
+        <div class="ch02-row"><span>세율 불러오기</span>
+          <button type="button" id="ch02-tx-low">15.4% (원천징수)</button>
+          <button type="button" id="ch02-tx-high">49.5% (종합과세 최고)</button>
+        </div>
+        <div class="ctrl">
+          <div><label for="ch02-tx-y">세전 YTM (1–8%) <output id="ch02-tx-y-out" for="ch02-tx-y"></output></label><input type="range" id="ch02-tx-y" min="1" max="8" step="0.001" value="3.807"></div>
+          <div><label for="ch02-tx-t">이자소득 세율 (0–49.5%) <output id="ch02-tx-t-out" for="ch02-tx-t"></output></label><input type="range" id="ch02-tx-t" min="0" max="49.5" step="0.1" value="15.4"></div>
+        </div>
+        <div class="kpi" aria-live="polite">
+          <div><span>국고01500-5003 세후 수익률</span><b id="ch02-tx-a"></b></div>
+          <div><span>같은 만기 액면채 (c = 세전 YTM) 세후 수익률</span><b id="ch02-tx-b"></b></div>
+          <div><span>차이</span><b id="ch02-tx-d"></b></div>
+          <div><span>할인액 F − P (세금 없음)</span><b id="ch02-tx-disc"></b></div>
+        </div>
+        <p class="hint">기준일(2026-12-14), 같은 만기, 같은 세전 YTM을 가정한 단순 비교이다. 세후 수익률은 세후 쿠폰 C(1 − 세율)과 액면가로 식 (1)을 다시 푼 값이다. 49.5%는 금융소득이 연 2,000만 원을 넘어 종합과세될 때의 최고세율(지방소득세 포함)이다.</p>
+      </section>
+
+      <!-- ===================== Quiz ===================== -->
       <section id="ch02-quiz">
-        <h2>2.5 확인 퀴즈</h2>
-        <p class="todo">선택형 또는 입력형 문제, 즉시 채점, 정답 및 해설</p>
+        <h2>2.6 확인 퀴즈</h2>
+        <div id="ch02-quiz-box"></div>
       </section>
 
-      <section id="ch02-ai">
-        <h2>2.6 AI 활용 및 검증</h2>
-        <p class="todo">실제 사용한 AI 도구, 활용 내용, 검증 방법, 수정 사항</p>
-      </section>
+      <!-- ===================== AI ===================== -->
 
+      <!-- ===================== References ===================== -->
       <section id="ch02-ref">
         <h2>2.7 참고자료</h2>
-        <p class="todo">강의노트 페이지 및 외부 자료 출처</p>
+        <ul>
+          <li>강의노트 2번, <i>Bond Pricing Basics</i> (2_BondPricing_v3a.pdf). 2.1절 p.2, p.8–11, 2.2절 p.3–8, 2.3절 p.10–16, 2.4절 p.17–20. 2.5절은 강의노트 밖의 실제 자료에 2.1–2.4절의 식을 적용한다.</li>
+          <li>연금 공식과 IRR: <a href="#ch01">Chapter 1. Theory of Interest</a></li>
+          <li>2.5절 국고채·회사채 수익률: 한국은행 경제통계시스템(ECOS), 시장금리(일별, 통계표 817Y002)와 시장금리(월, 721Y001). 2026-12-14 조회. <a href="https://ecos.bok.or.kr/" target="_blank" rel="noopener noreferrer">ecos.bok.or.kr</a></li>
+          <li>WGBI 편입 일정: FTSE Russell, <a href="https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2025/ftse-russell-country-classification-march-2025" target="_blank" rel="noopener noreferrer">Country Classification March 2025 결과</a> (2025-04-08, 2026년 4–11월 8회 균등 분할 편입), <a href="https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-results-march-2026-semi-annual-country-classification-review-equities-fixed-income" target="_blank" rel="noopener noreferrer">March 2026 반기 국가분류 결과</a> (2026-04-07, 4월 편입 개시).</li>
+          <li>국고01500-5003(20-2): 개인 순매수 7,472억 원은 서울경제, <a href="https://www.sedaily.com/article/14073359" target="_blank" rel="noopener noreferrer">「“절세 기회 놓치면 후회”… 저쿠폰국채에 7472억 ‘쏠림 현상’」</a> (2025-05-31) 보도. 만기일 2050-03-10과 ISIN KR103502GA34는 <a href="https://cbonds.ru/bonds/690873/" target="_blank" rel="noopener noreferrer">Cbonds 종목 정보</a>에서 확인.</li>
+          <li>채권 과세(쿠폰 이자 15.4% 원천징수, 매매차익 비과세): 삼일PwC, <a href="https://www.pwc.com/kr/ko/insights/issue-brief/one-point-tax-10.html" target="_blank" rel="noopener noreferrer">「자산관리를 위한 One Point Tax ⑩」</a> (2025-10).</li>
+          <li>2026년 국고채 금리 상승: 자본시장연구원, 「선진국 국채금리 상승의 확산과 국고채 시장의 대응」(2026-10-19), <a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000207831" target="_blank" rel="noopener noreferrer">KDI 경제정보센터 요약</a>. 인베스트조선, <a href="https://www.investchosun.com/site/data/html_dir/2026/05/19/2026051980096.html" target="_blank" rel="noopener noreferrer">「국고채 10년물 4% 돌파…채권시장 손절 물량 쏟아진다」</a> (2026-05-19).</li>
+          <li>현물이자율을 이용한 가격결정, Z-spread, 쿠폰 효과: <a href="#ch03">Chapter 3</a></li>
+          <li>P′(r), P″(r)에서 출발하는 듀레이션과 볼록성: <a href="#ch04">Chapter 4</a></li>
+          <li>이 장의 기호와 핵심 수식: <a href="#ap-glossary-ch02">부록 1. 금융 용어 및 기호 정리</a>, <a href="#ap-formulas-ch02">부록 2. 핵심 수식 정리</a></li>
+        </ul>
       </section>
     </article>
     <!-- CHAPTER_CONTENT_END -->
@@ -67,11 +310,321 @@
       'use strict';
       var ui = window.Textbook.ui;
       var $ = function (name) { return root.querySelector('#ch02-' + name); };
-      // 이 장의 인터랙티브 기능을 여기에 작성합니다. (예시: templates/chapter_template.html, chapters/ch04.html)
+      var offs = [];
+      function on(el, ev, fn) { el.addEventListener(ev, fn); offs.push(function () { el.removeEventListener(ev, fn); }); }
+      var F = 1000;
 
-      return function cleanup() {
-        // 위에서 추가한 이벤트 리스너, ResizeObserver, setInterval 등을 여기서 정리합니다.
+      /* ---------- 공통 계산 도우미 ---------- */
+      function comma(v, d) {
+        var s = ui.fmt(v, d);
+        if (s === '–') return s;
+        var p = s.split('.');
+        p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return p.join('.');
+      }
+      function pct(v, d) { var s = ui.fmt(v * 100, d == null ? 3 : d); return s === '–' ? s : s + '%'; }
+      function ann(n, r) { return Math.abs(r) < 1e-12 ? n : (1 - Math.pow(1 + r, -n)) / r; }
+      function price(C, n, r) { return C * ann(n, r) + F * Math.pow(1 + r, -n); }
+      function sup(s) { return '<tspan baseline-shift="super" font-size="8">' + s + '</tspan>'; }
+
+      /* ---------- 공통 SVG 그래프 ---------- */
+      function niceTicks(a, b, n) {
+        var span = b - a;
+        if (!(span > 0)) return [a];
+        var step = Math.pow(10, Math.floor(Math.log(span / n) / Math.LN10)), e = span / n / step;
+        if (e >= 7.5) step *= 10; else if (e >= 3.5) step *= 5; else if (e >= 1.5) step *= 2;
+        var t = [];
+        for (var v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-9; v += step) t.push(+v.toFixed(10));
+        return t;
+      }
+      function plot(svg, o) {
+        var W = svg.clientWidth, H = svg.clientHeight;
+        if (!W || !H) return;
+        var L = o.left || 58, R = o.right || 18, T = 16, B = 42;
+        var xa = o.x[0], xb = o.x[1], ya = o.y[0], yb = o.y[1];
+        if (!(yb > ya)) yb = ya + 1;
+        var X = function (x) { return L + (x - xa) / (xb - xa) * (W - L - R); };
+        var Y = function (y) { return T + (1 - (y - ya) / (yb - ya)) * (H - T - B); };
+        var xf = o.xf || function (v) { return String(v); }, yf = o.yf || function (v) { return String(v); };
+        var cid = 'ch02-clip-' + o.key, h = [];
+        function ln(x1, x2, y1, y2, st) { return '<line x1="' + x1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + y2.toFixed(1) + '" style="' + st + '"/>'; }
+        function tx(x, y, s, anchor, color, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="11" text-anchor="' + (anchor || 'middle') + '" style="fill:' + (color || 'var(--sub)') + '"' + (extra || '') + '>' + s + '</text>'; }
+        h.push('<defs><clipPath id=' + cid + '><rect x="' + L + '" y="' + T + '" width="' + Math.max(0, W - L - R) + '" height="' + Math.max(0, H - T - B) + '"/></clipPath></defs>');
+        (o.bands || []).forEach(function (b) {
+          var a = Math.max(xa, b.a), z = Math.min(xb, b.b);
+          if (z <= a) return;
+          h.push('<rect x="' + X(a).toFixed(1) + '" y="' + T + '" width="' + (X(z) - X(a)).toFixed(1) + '" height="' + (H - T - B) + '" style="fill:' + b.c + ';opacity:.08"/>');
+          if (b.label) h.push(tx((X(a) + X(z)) / 2, T + 14, b.label, 'middle', b.c, ' font-weight="600"'));
+        });
+        (o.yt || niceTicks(ya, yb, 5)).forEach(function (v) {
+          h.push(ln(L, W - R, Y(v), Y(v), 'stroke:var(--line);stroke-width:.6'));
+          h.push(tx(L - 6, Y(v) + 4, yf(v), 'end'));
+        });
+        (o.xt || niceTicks(xa, xb, 6)).forEach(function (v) {
+          h.push(ln(X(v), X(v), H - B, H - B + 4, 'stroke:var(--sub)'));
+          h.push(tx(X(v), H - B + 16, xf(v)));
+        });
+        h.push('<g clip-path="url(#' + cid + ')">');
+        (o.bars || []).forEach(function (b) {
+          var y0 = Y(b.y0), y1 = Y(b.y1);
+          h.push('<rect x="' + (X(b.x) - b.w / 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="' + Math.abs(y0 - y1).toFixed(1) + '" rx="1" style="fill:' + b.c + '"/>');
+        });
+        (o.hl || []).forEach(function (l) {
+          h.push(ln(L, W - R, Y(l.y), Y(l.y), 'stroke:' + l.c + ';stroke-width:' + (l.w || 1.2) + (l.dash ? ';stroke-dasharray:' + l.dash : '')));
+          if (l.label) h.push(tx(W - R - 4, Y(l.y) - 5, l.label, 'end', l.c));
+        });
+        (o.vl || []).forEach(function (l) {
+          h.push(ln(X(l.x), X(l.x), T, H - B, 'stroke:' + l.c + ';stroke-width:' + (l.w || 1) + (l.dash ? ';stroke-dasharray:' + l.dash : '')));
+        });
+        (o.lines || []).forEach(function (s) {
+          var pts = s.pts.filter(function (p) { return isFinite(p[1]); }).map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); });
+          if (pts.length > 1) h.push('<polyline fill="none" points="' + pts.join(' ') + '" style="stroke:' + s.c + ';stroke-width:' + (s.w || 2) + (s.dash ? ';stroke-dasharray:' + s.dash : '') + '"/>');
+        });
+        h.push('</g>');
+        h.push(ln(L, W - R, H - B, H - B, 'stroke:var(--sub)'), ln(L, L, T, H - B, 'stroke:var(--sub)'));
+        (o.dots || []).forEach(function (d) {
+          if (!isFinite(d.y) || d.y < ya || d.y > yb || d.x < xa || d.x > xb) return;
+          h.push('<circle cx="' + X(d.x).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="' + (d.r || 4.5) + '" style="fill:' + d.c + ';stroke:var(--bg);stroke-width:1.5"/>');
+          if (d.label) h.push(tx(X(d.x) + (d.dx || 8), Y(d.y) + (d.dy || -8), d.label, d.anchor || 'start', d.c, ' font-weight="700"'));
+        });
+        if (o.xl) h.push(tx(W - R, H - 6, o.xl, 'end'));
+        if (o.yl) h.push(tx(L + 6, T + 10, o.yl, 'start', 'var(--sub)', ' font-weight="600"'));
+        svg.innerHTML = h.join('');
+      }
+      function setupSeg(box, fn) {
+        on(box, 'click', function (e) {
+          var b = e.target.closest('button[role=radio]');
+          if (!b || !box.contains(b)) return;
+          [].forEach.call(box.querySelectorAll('button[role=radio]'), function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+          fn();
+        });
+      }
+      function segVal(box) { var b = box.querySelector('button[aria-checked=true]'); return b ? +b.getAttribute('data-m') : 1; }
+      function setSeg(box, v) { [].forEach.call(box.querySelectorAll('button[role=radio]'), function (x) { x.setAttribute('aria-checked', +x.getAttribute('data-m') === v ? 'true' : 'false'); }); }
+
+      /* ---------- 2.1 현금흐름 ---------- */
+      var cfC = $('cf-c'), cfT = $('cf-t'), cfM = $('cf-m');
+      function drawCF() {
+        var svg = $('cf-fig').querySelector('svg'), W = svg.clientWidth;
+        var c = +cfC.value / 100, T = +cfT.value, m = segVal(cfM), n = T * m, C = F * c / m;
+        var w = Math.max(2, Math.min(22, (W - 90) / (n + 1) * 0.6)), bars = [];
+        for (var k = 1; k <= n; k++) {
+          if (C > 0) bars.push({ x: k / m, y0: 0, y1: C, c: 'var(--cob)', w: w });
+          if (k === n) bars.push({ x: k / m, y0: C, y1: C + F, c: 'var(--org)', w: w });
+        }
+        var tmax = T + 1 / m;
+        plot(svg, {
+          key: 'cf', x: [0, tmax], y: [0, (F + C) * 1.08], xl: '시점 (년)', yl: '현금흐름 ($)', left: 64,
+          yf: function (v) { return comma(v, 0); }, bars: bars,
+          dots: C > 0 ? [{ x: 1 / m, y: C, c: 'var(--cob)', r: 0.1, label: 'C = ' + comma(C, 2), dx: 0, dy: -10, anchor: 'start' }] : []
+        });
+      }
+      function updCF() {
+        var c = +cfC.value / 100, T = +cfT.value, m = segVal(cfM), n = T * m, C = F * c / m;
+        $('cf-c-out').textContent = ui.fmt(+cfC.value, 2) + '%';
+        $('cf-t-out').textContent = T + '년';
+        $('cf-cc').textContent = '$' + comma(C, 2);
+        $('cf-n').textContent = n + '회';
+        $('cf-last').textContent = '$' + comma(F + C, 2);
+        $('cf-tot').textContent = '$' + comma(n * C + F, 2);
+        drawCF();
+      }
+      on(cfC, 'input', updCF); on(cfT, 'input', updCF); setupSeg(cfM, updCF);
+
+      /* ---------- 2.3 가격 → 수익률 ---------- */
+      var yC = $('y-c'), yT = $('y-t'), yP = $('y-p'), yM = $('y-m');
+      function solveR(C, n, P) {                    // P(r) 는 r 에 대해 감소 → 이분법
+        var lo = -0.9, hi = 10;
+        if (!(P > 0) || price(C, n, lo) < P || price(C, n, hi) > P) return NaN;
+        for (var i = 0; i < 200; i++) { var mid = (lo + hi) / 2; if (price(C, n, mid) > P) lo = mid; else hi = mid; }
+        return (lo + hi) / 2;
+      }
+      function yState() {
+        var c = +yC.value / 100, T = +yT.value, m = segVal(yM), n = T * m, C = F * c / m, P = parseFloat(yP.value);
+        var r = solveR(C, n, P);
+        return { c: c, T: T, m: m, n: n, C: C, P: P, r: r };
+      }
+      function drawY(s) {
+        var ytm = s.m * s.r, xmax = Math.max(0.2, isFinite(ytm) ? Math.min(ytm * 1.6, 1) : 0.2);
+        var pts = [];
+        for (var k = 0; k <= 200; k++) { var y = xmax * k / 200; pts.push([y, price(s.C, s.n, y / s.m)]); }
+        var top = Math.max(pts[0][1], isFinite(s.P) ? s.P : 0, F) * 1.08;
+        var dots = isFinite(ytm) ? [{ x: ytm, y: s.P, c: 'var(--org)', label: 'YTM ' + pct(ytm, 3), dx: ytm > xmax * 0.7 ? -10 : 10, dy: -10, anchor: ytm > xmax * 0.7 ? 'end' : 'start' }] : [];
+        plot($('y-fig').querySelector('svg'), {
+          key: 'y', x: [0, xmax], y: [0, top], xl: 'YTM = i' + sup('(m)'), yl: '가격 ($)', left: 64,
+          xf: function (v) { return pct(v, 0); }, yf: function (v) { return comma(v, 0); },
+          lines: [{ pts: pts, c: 'var(--cob)', w: 2.5 }],
+          hl: (isFinite(s.P) && s.P > 0 ? [{ y: s.P, c: 'var(--org)', dash: '6 4', label: '시장 가격 ' + comma(s.P, 2) }] : []).concat([{ y: F, c: 'var(--faint)', dash: '2 3', w: 1 }]),
+          vl: isFinite(ytm) ? [{ x: ytm, c: 'var(--org)', dash: '2 3' }] : [],
+          dots: dots
+        });
+      }
+      function updY() {
+        var s = yState(), ok = isFinite(s.r);
+        $('y-c-out').textContent = ui.fmt(+yC.value, 2) + '%';
+        $('y-t-out').textContent = s.T + '년';
+        $('y-cn').textContent = '$' + comma(s.C, 2) + ' / ' + s.n + '회';
+        $('y-r').textContent = ok ? pct(s.r, 4) : '–';
+        $('y-ytm').textContent = ok ? pct(s.m * s.r, 3) : '–';
+        var kind = !ok ? '–' : Math.abs(s.P - F) < 0.005 ? '액면 (P = F)' : s.P > F ? '할증 (P > F)' : '할인 (P < F)';
+        $('y-kind').textContent = kind;
+        $('y-msg').textContent = ok ? (s.r < 0 ? '가격이 미래 현금흐름의 단순 합보다 커서 수익률이 음수이다.' : '') : '가격은 0보다 큰 값을 입력하세요.';
+        drawY(s);
+      }
+      function presetY(c, T, m, P) { yC.value = c; yT.value = T; setSeg(yM, m); yP.value = P; updY(); }
+      [yC, yT, yP].forEach(function (el) { on(el, 'input', updY); });
+      setupSeg(yM, updY);
+      on($('y-ex1'), 'click', function () { presetY(10, 20, 2, 1197.93); });
+      on($('y-cert'), 'click', function () { presetY(4.25, 5, 2, 1000); });
+      on($('y-zcb'), 'click', function () { presetY(0, 30, 2, 169.73); });
+
+      /* ---------- 2.4 가격-수익률 관계 ---------- */
+      var pC = $('pr-c'), pT = $('pr-t'), pY = $('pr-y'), pD = $('pr-d');
+      function dP(C, n, r) { var s = 0; for (var t = 1; t <= n; t++) s -= t * (t === n ? C + F : C) * Math.pow(1 + r, -t - 1); return s; }
+      function drawPR() {
+        var c = +pC.value / 100, n = +pT.value, Y = +pY.value / 100, d = +pD.value / 10000, C = F * c;
+        var xmax = 0.18, pts = [];
+        for (var k = 0; k <= 180; k++) { var y = xmax * k / 180; pts.push([y, price(C, n, y)]); }
+        var P0 = price(C, n, Y), slope = dP(C, n, Y);
+        var tan = [[0, P0 - slope * Y], [xmax, P0 + slope * (xmax - Y)]];
+        var top = pts[0][1] * 1.06;
+        var dots = [{ x: Y, y: P0, c: 'var(--cob)', label: 'P = ' + comma(P0, 2), dx: 10, dy: -10 }];
+        if (d > 0) {
+          dots.push({ x: Y - d, y: price(C, n, Y - d), c: 'var(--grn)', label: 'P₁', dx: -8, dy: -8, anchor: 'end' });
+          dots.push({ x: Y + d, y: price(C, n, Y + d), c: 'var(--org)', label: 'P₂', dx: 8, dy: 16 });
+        }
+        plot($('pr-fig').querySelector('svg'), {
+          key: 'pr', x: [0, xmax], y: [0, top], xl: '수익률 r (연 실효)', yl: '가격 ($)', left: 64,
+          xf: function (v) { return pct(v, 0); }, yf: function (v) { return comma(v, 0); },
+          bands: c > 0 ? [{ a: 0, b: c, c: 'var(--grn)', label: '할증 P > F' }, { a: c, b: xmax, c: 'var(--org)', label: '할인 P < F' }] : [{ a: 0, b: xmax, c: 'var(--org)', label: '할인 P < F (무이표채)' }],
+          lines: [{ pts: tan, c: 'var(--sub)', w: 1.2, dash: '5 4' }, { pts: pts, c: 'var(--cob)', w: 2.5 }],
+          hl: [{ y: F, c: 'var(--faint)', dash: '2 3', w: 1, label: 'F = 1,000' }],
+          vl: d > 0 ? [{ x: Y - d, c: 'var(--grn)', dash: '2 3' }, { x: Y + d, c: 'var(--org)', dash: '2 3' }] : [],
+          dots: dots
+        });
+      }
+      function updPR() {
+        var c = +pC.value / 100, n = +pT.value, Y = +pY.value / 100, d = +pD.value / 10000, C = F * c;
+        $('pr-c-out').textContent = ui.fmt(+pC.value, 2) + '%';
+        $('pr-t-out').textContent = n + '년';
+        $('pr-y-out').textContent = ui.fmt(+pY.value, 2) + '%';
+        $('pr-d-out').textContent = (+pD.value) + 'bp';
+        var P0 = price(C, n, Y), P1 = price(C, n, Y - d), P2 = price(C, n, Y + d);
+        $('pr-p').textContent = '$' + comma(P0, 2);
+        $('pr-up').textContent = ui.signed(P1 - P0, 2);
+        $('pr-dn').textContent = ui.signed(P2 - P0, 2);
+        $('pr-asym').textContent = ui.signed(Math.abs(P1 - P0) - Math.abs(P2 - P0), 2);
+        var gap = F * (c - Y) * ann(n, Y);
+        $('pr-gap').textContent = ui.signed(gap, 2);
+        $('pr-kind').textContent = '현재 상태: ' + (Math.abs(c - Y) < 1e-9 ? '액면 채권 (c = r, P = F)' : c > Y ? '할증 채권 (c > r, P > F)' : '할인 채권 (c < r, P < F)') + '. 쿠폰 이자율이나 수익률을 움직여 경계(c = r)를 넘어 보자.';
+        drawPR();
+      }
+      [pC, pT, pY, pD].forEach(function (el) { on(el, 'input', updPR); });
+
+      /* ---------- 2.5 지금 채권시장 (기준일 2026-12-14, 한국은행 ECOS) ---------- */
+      // 2024.1–2026.11 은 월평균(721Y001), 마지막 값은 2026-12-14 일별(817Y002)
+      var MK = {
+        lab: ['2024.1', '2024.2', '2024.3', '2024.4', '2024.5', '2024.6', '2024.7', '2024.8', '2024.9', '2024.10', '2024.11', '2024.12', '2025.1', '2025.2', '2025.3', '2025.4', '2025.5', '2025.6', '2025.7', '2025.8', '2025.9', '2025.10', '2025.11', '2025.12', '2026.1', '2026.2', '2026.3', '2026.4', '2026.5', '2026.6', '2026.7', '2026.8', '2026.9', '2026.10', '2026.11', '2026.12.14'],
+        y10: [3.353, 3.429, 3.39, 3.567, 3.527, 3.337, 3.171, 2.999, 3.011, 3.07, 3.006, 2.771, 2.821, 2.83, 2.795, 2.658, 2.71, 2.842, 2.84, 2.815, 2.849, 2.933, 3.248, 3.366, 3.485, 3.612, 3.728, 3.737, 4.075, 4.181, 4.286, 4.286, 4.454, 4.21, 3.902, 3.623],
+        y20: [3.291, 3.394, 3.374, 3.491, 3.462, 3.294, 3.138, 2.997, 2.963, 2.962, 2.939, 2.708, 2.745, 2.746, 2.688, 2.6, 2.678, 2.826, 2.835, 2.838, 2.844, 2.904, 3.245, 3.34, 3.461, 3.638, 3.728, 3.696, 4.097, 4.289, 4.473, 4.563, 4.545, 4.257, 4.025, 3.819],
+        y30: [3.242, 3.333, 3.295, 3.397, 3.378, 3.223, 3.06, 2.906, 2.912, 2.921, 2.865, 2.635, 2.696, 2.669, 2.581, 2.507, 2.584, 2.737, 2.738, 2.74, 2.754, 2.819, 3.169, 3.239, 3.358, 3.549, 3.618, 3.615, 4.026, 4.268, 4.496, 4.612, 4.636, 4.309, 4.004, 3.782]
       };
+      var KTB = { c: 0.015, F: 10000, mat: Date.UTC(2050, 2, 10) };   // 국고01500-5003(20-2), 3·9월 10일 이자
+      var TODAY = Date.UTC(2026, 11, 14), BASE = 15;                    // BASE: 2025년 4월
+      function mkDate(i) { return i === 35 ? TODAY : Date.UTC(2024 + Math.floor(i / 12), i % 12, 15); }
+      function ktbSched(t) {                       // 기준일 뒤 남은 이자 횟수 n, 다음 이자일까지 비율 w
+        var ds = [], y = 2020, m = 8;
+        for (;;) { var d = Date.UTC(y, m, 10); if (d > KTB.mat) break; if (d > t) ds.push(d); m += 6; if (m > 11) { m -= 12; y++; } }
+        var f = new Date(ds[0]), pm = f.getUTCMonth() - 6, py = f.getUTCFullYear();
+        if (pm < 0) { pm += 12; py--; }
+        return { n: ds.length, w: (ds[0] - t) / (ds[0] - Date.UTC(py, pm, 10)) };
+      }
+      function ktbPV(cpn, y, s, tax) {              // 경과이자 포함 가격, 쿠폰에만 세율 적용
+        var C = KTB.F * cpn / 2 * (1 - (tax || 0)), r = y / 2, p = 0;
+        for (var i = 0; i < s.n; i++) p += (C + (i === s.n - 1 ? KTB.F : 0)) * Math.pow(1 + r, -(i + s.w));
+        return p;
+      }
+      function ktbClean(cpn, y, s) { return ktbPV(cpn, y, s, 0) - KTB.F * cpn / 2 * (1 - s.w); }
+      function ktbY(i) {                            // 잔존 만기로 20년·30년물 사이 직선 보간
+        var T = (KTB.mat - mkDate(i)) / (365.25 * 864e5);
+        return (MK.y20[i] + (T - 20) / 10 * (MK.y30[i] - MK.y20[i])) / 100;
+      }
+      var mkP = MK.y10.map(function (_, i) { return ktbClean(KTB.c, ktbY(i), ktbSched(mkDate(i))); });
+      var mkT = $('mk-t');
+      function mkXf(v) { return MK.lab[v] || ''; }
+      function drawMK() {
+        var i = +mkT.value, xs = [0, 6, 12, 18, 24, 30];
+        var band = [{ a: 26.5, b: 34.5, c: 'var(--grn)', label: 'WGBI' }];
+        plot($('mk-fig1').querySelector('svg'), {
+          key: 'mk1', x: [0, 35], y: [2, 5], xt: xs, xf: mkXf, yl: '수익률', yf: function (v) { return ui.fmt(v, 1) + '%'; }, bands: band,
+          lines: [{ pts: MK.y10.map(function (v, k) { return [k, v]; }), c: 'var(--cob)', w: 2.2 }, { pts: MK.y30.map(function (v, k) { return [k, v]; }), c: 'var(--org)', w: 2.2 }],
+          vl: [{ x: i, c: 'var(--sub)', dash: '2 3' }],
+          dots: [{ x: i, y: MK.y10[i], c: 'var(--cob)' }, { x: i, y: MK.y30[i], c: 'var(--org)' }]
+        });
+        plot($('mk-fig2').querySelector('svg'), {
+          key: 'mk2', x: [0, 35], y: [5000, 8500], xt: xs, xf: mkXf, yl: '국고01500-5003 가격 (원)', left: 52, yf: function (v) { return comma(v, 0); }, bands: [{ a: 26.5, b: 34.5, c: 'var(--grn)' }],
+          lines: [{ pts: mkP.map(function (v, k) { return [k, v]; }), c: 'var(--cob)', w: 2.4 }],
+          hl: [{ y: mkP[BASE], c: 'var(--sub)', dash: '4 4', w: 1, label: '2025.4 · ' + comma(mkP[BASE], 0) }],
+          vl: [{ x: i, c: 'var(--sub)', dash: '2 3' }],
+          dots: [{ x: i, y: mkP[i], c: 'var(--cob)', label: comma(mkP[i], 0), dx: i > 26 ? -8 : 8, dy: i > 0 && mkP[i] > mkP[i - 1] ? -10 : 18, anchor: i > 26 ? 'end' : 'start' }]
+        });
+      }
+      function updMK() {
+        var i = +mkT.value;
+        $('mk-t-out').textContent = i === 35 ? '2026년 12월 14일' : MK.lab[i].replace('.', '년 ') + '월 (월평균)';
+        $('mk-y10').textContent = ui.fmt(MK.y10[i], 3) + '%';
+        $('mk-y').textContent = pct(ktbY(i), 3);
+        $('mk-p').textContent = comma(mkP[i], 1) + '원';
+        $('mk-chg').textContent = ui.signed((mkP[i] / mkP[BASE] - 1) * 100, 1) + '%';
+        drawMK();
+      }
+      on(mkT, 'input', updMK);
+
+      var txY = $('tx-y'), txT = $('tx-t'), sNow = ktbSched(TODAY);
+      function afterTax(cpn, y, tax) {              // 세전 YTM y 의 가격을 세후 현금흐름으로 다시 풀기
+        var target = ktbPV(cpn, y, sNow, 0), lo = -0.5, hi = 1;
+        for (var k = 0; k < 120; k++) { var mid = (lo + hi) / 2; if (ktbPV(cpn, mid, sNow, tax) > target) lo = mid; else hi = mid; }
+        return (lo + hi) / 2;
+      }
+      function updTX() {
+        var y = +txY.value / 100, tax = +txT.value / 100;
+        var a = afterTax(KTB.c, y, tax), b = afterTax(y, y, tax), disc = KTB.F - ktbClean(KTB.c, y, sNow);
+        $('tx-y-out').textContent = ui.fmt(+txY.value, 3) + '%';
+        $('tx-t-out').textContent = ui.fmt(+txT.value, 1) + '%';
+        $('tx-a').textContent = pct(a, 3);
+        $('tx-b').textContent = pct(b, 3);
+        $('tx-d').textContent = ui.signed((a - b) * 10000, 1) + 'bp';
+        $('tx-disc').textContent = disc >= 0 ? comma(disc, 1) + '원' : '없음 (할증 채권)';
+      }
+      [txY, txT].forEach(function (el) { on(el, 'input', updTX); });
+      on($('tx-low'), 'click', function () { txT.value = 15.4; updTX(); });
+      on($('tx-high'), 'click', function () { txT.value = 49.5; updTX(); });
+
+      /* ---------- 단계별 예제 ---------- */
+      ['ex1', 'ex2', 'ex3'].forEach(function (k) {
+        offs.push(ui.setupSteps({ steps: $(k).querySelectorAll('.step'), next: $(k + '-next'), reset: $(k + '-reset') }));
+      });
+
+      /* ---------- 퀴즈 ---------- */
+      offs.push(ui.setupQuiz($('quiz-box'), [
+        { q: '액면가 $1,000, 쿠폰 이자율 4.25%(APR), 반년 지급 채권의 1회 쿠폰은?', o: ['$42.50', '$21.25', '$4.25', '$10.63'], a: 1, x: 'C = F × c/2 = 1,000 × 4.25%/2 = $21.25. 쿠폰 이자율은 항상 APR로 표시된다.' },
+        { q: '만기 5년 미국 채권의 지급 횟수 n은?', o: ['5', '10', '20', '60'], a: 1, x: '미국 채권은 반년마다 쿠폰을 주므로 n = 2 × 5 = 10. 유럽 채권이면 n = 5.' },
+        { q: '고정 쿠폰 채권 시장에서 "입력"과 "출력"의 관계로 옳은 것은?', o: ['r을 정하면 P가 계산된다', 'P가 시장에서 관찰되고 r은 그로부터 계산된다', 'C가 시장에서 매일 바뀐다', 'n이 가격에 따라 바뀐다'], a: 1, x: 'F, C, n은 발행 시 고정되고 P가 매일 관찰된다. 수익률 r은 식 (1)의 해로 얻는 출력이다(p.12).' },
+        { q: '반년 쿠폰 채권의 식 (1) 해가 r = 4%이다. 시장에서 부르는 YTM은?', o: ['4%', '8%', '8.16%', '2%'], a: 1, x: 'YTM = i<sup>(2)</sup> = 2r = 8%. 8.16%는 AER이다.' },
+        { q: '시장 금리가 오를 것으로 예상될 때 채권 보유자의 합리적인 행동은?', o: ['채권을 더 산다', '지금 채권을 판다', '아무 영향 없다', '쿠폰을 올려 달라고 요구한다'], a: 1, x: 'P(r)은 r에 대해 감소하므로 금리가 오르면 가격이 떨어진다. 미리 팔면 손실을 피할 수 있다(p.18).' },
+        { q: '같은 크기(1%p)의 금리 하락과 금리 상승이 각각 일어날 때 가격 변화의 크기는?', o: ['하락 시 가격 상승폭이 더 크다', '상승 시 가격 하락폭이 더 크다', '같다', '쿠폰에 따라 반대가 될 수 있다'], a: 0, x: 'P(r)이 볼록하므로 |P<sub>1</sub> − P| &gt; |P<sub>2</sub> − P|. 기본값(c = r = 6%, 10년)에서 +77.22 대 −70.24.' },
+        { q: '쿠폰 이자율 c = 7%, 수익률 r = 5%인 채권은?', o: ['할증 채권 (P > F)', '액면 채권 (P = F)', '할인 채권 (P < F)', '판단할 수 없다'], a: 0, x: 'P − F = F(c − r)a<sub>n|r</sub> &gt; 0이므로 할증 채권이다.' },
+        { q: '이자율이 양수일 때 무이표채의 가격은?', o: ['항상 액면가보다 낮다', '항상 액면가와 같다', '항상 액면가보다 높다', '만기에 따라 높거나 낮다'], a: 0, x: 'P = F(1 + r)<sup>−n</sup> &lt; F. 무이표채는 액면가보다 비싸게 팔릴 수 없다(p.16).' },
+        { q: '국고채 종목 "국고02750-5409"의 표면금리와 만기는?', o: ['2.75%, 2054년 9월', '27.5%, 2054년 9월', '2.75%, 2009년 5월', '0.275%, 2054년 9월'], a: 0, x: '앞의 다섯 자리는 표면금리(02750 → 2.750%), 뒤의 네 자리는 만기 연월(5409 → 2054년 9월)이다(2.5절).' },
+        { q: '2026-12-14 회사채 3년 AA−의 수익률은 4.249%, 국고채 3년은 3.558%였다. 위험 프리미엄은?', o: ['69.1bp', '42.5bp', '355.8bp', '780.7bp'], a: 0, x: '위험 프리미엄 = 4.249% − 3.558% = 0.691%p = 69.1bp. 같은 날 BBB−는 652bp였다(2.5절).' },
+        { q: '세전 YTM이 같은 두 국고채 가운데 개인투자자의 세후 수익률이 더 높은 것은?', o: ['쿠폰이 낮은 할인 채권', '쿠폰이 YTM과 같은 액면 채권', '같다', '만기에 따라 다르다'], a: 0, x: '개인은 쿠폰 이자에만 과세되고 할인액(액면가로 돌려받는 차익)에는 세금이 없다. 할인 채권은 수익의 더 큰 부분을 할인액으로 받는다. 기준일 값과 세율 15.4%로 약 3.50% 대 3.21%(2.5절).' }
+      ], 'ch02-quiz'));
+
+      /* ---------- 초기 표시 ---------- */
+      updCF(); updY(); updPR(); updMK(); updTX();
+      offs.push(ui.observeResize([$('cf-fig'), $('y-fig'), $('pr-fig'), $('mk-fig1'), $('mk-fig2')], function () { drawCF(); drawY(yState()); drawPR(); drawMK(); }));
+
+      return function cleanup() { offs.forEach(function (f) { f(); }); offs = []; };
     });
   </script>
   <!-- CHAPTER_JS_END -->

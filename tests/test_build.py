@@ -54,6 +54,19 @@ class ProjectCopy:
     def path(self, rel):
         return self.root / rel
 
+    def use_template(self, cid):
+        """chapters/<cid>.html 을 공통 템플릿으로 교체한다 (실패 테스트가 실제 장 내용에 의존하지 않도록).
+        다른 파일(부록 등)이 그 장의 절로 거는 링크 중 템플릿에 없는 id 는 장 첫머리(#cid)로 돌린다."""
+        tpl = (ROOT / "templates/chapter_template.html").read_text(encoding="utf-8").replace("chXX", cid)
+        self.path("chapters/{}.html".format(cid)).write_text(tpl, encoding="utf-8")
+        ids = set(re.findall(r'id="([^"]+)"', tpl))
+        link = re.compile(r'href="#({}-[^"]*)"'.format(re.escape(cid)))
+        for p in list(self.root.glob("appendix/*.html")) + list(self.root.glob("chapters/*.html")):
+            text = p.read_text(encoding="utf-8")
+            fixed = link.sub(lambda m: m.group(0) if m.group(1) in ids else 'href="#{}"'.format(cid), text)
+            if fixed != text:
+                p.write_text(fixed, encoding="utf-8")
+
     def edit(self, rel, old, new, count=1):
         p = self.path(rel)
         text = p.read_text(encoding="utf-8")
@@ -80,7 +93,7 @@ class TestBuildSuccess(unittest.TestCase):
     def test_all_templates_present(self):
         meta = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
         self.assertEqual(len(meta["chapters"]), 10)
-        self.assertEqual(len(meta["appendices"]), 6)
+        self.assertEqual(len(meta["appendices"]), 4)
         self.assertEqual(len(meta["parts"]), 3)
         self.assertEqual(len(meta["members"]), 7)
         for x in meta["chapters"] + meta["appendices"]:
@@ -108,13 +121,16 @@ class TestBuildSuccess(unittest.TestCase):
         self.assertLess(self.html.index("registerChapter('ch10'"), self.html.index("app.js ====="))
 
     def test_toc_data_from_h2(self):
+        """목차 데이터가 각 장 본문의 h2 를 그대로 반영하고 개발용 정보는 담지 않는지 (장 내용과 무관한 검사)."""
         m = re.search(r'<script type="application/json" id="tb-data">(.*?)</script>', self.html, re.S)
         data = json.loads(m.group(1))
-        ch04 = next(c for c in data["chapters"] if c["id"] == "ch04")
-        self.assertEqual([s["id"] for s in ch04["sections"]], ["ch04-s1", "ch04-s2", "ch04-s3", "ch04-s4", "ch04-s5"])
-        self.assertEqual(ch04["status"], "sample")
-        others = [c for c in data["chapters"] if c["id"] != "ch04"]
-        self.assertTrue(all(c["status"] == "planned" for c in others))
+        self.assertNotIn("status_labels", data)
+        for c in data["chapters"]:
+            self.assertTrue(c["sections"], c["id"])
+            self.assertTrue(all(s["id"].startswith(c["id"] + "-") for s in c["sections"]), c["id"])
+            self.assertNotIn("status", c)
+            for s in c["sections"]:
+                self.assertIn('id="{}"'.format(s["id"]), self.html)
 
     def test_ids_unique_in_output(self):
         ids = re.findall(r'\bid="([^"]+)"', self.html)
@@ -136,14 +152,37 @@ class TestBuildSuccess(unittest.TestCase):
         code, log = run_build(self.pc.root, "--check", "--release")
         self.assertEqual(code, 1)
         self.assertIn("[release]", log)
-        self.assertIn("이름(name)이 비어 있습니다", log)
+        self.assertIn("이름·학번이 없습니다", log)
+
+    def test_names_only_from_local_file(self):
+        """이름은 chapters.json 이 아니라 Git 제외 파일(plan/인적사항.md)에서만 들어온다."""
+        meta = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
+        self.assertEqual([set(m) for m in meta["members"]], [{"slot"}] * 7)
+        m = re.search(r'<script type="application/json" id="tb-data">(.*?)</script>', self.html, re.S)
+        self.assertEqual([set(x) for x in json.loads(m.group(1))["members"]], [{"slot"}] * 7)
+        with ProjectCopy() as pc:
+            pc.path("plan").mkdir()
+            lines = ["제목 줄", "member/1, 총괄: 가나다, 2099000001"] + \
+                    ["member/{}: 사람{}, 20990000{:02d}".format(i, i, i) for i in range(2, 8)]
+            pc.path(build.PEOPLE_FILE).write_text("\n".join(lines), encoding="utf-8")
+            code, log = run_build(pc.root)
+            self.assertEqual(code, 0, log)
+            html = pc.path("dist/textbook.html").read_text(encoding="utf-8")
+            data = json.loads(re.search(r'id="tb-data">(.*?)</script>', html, re.S).group(1))
+            _, log = run_build(pc.root, "--check", "--release")
+        self.assertNotIn("이름·학번이 없습니다", log)
+        self.assertEqual(data["members"][0], {"slot": "팀원 1", "name": "가나다", "student_id": "2099000001", "role": "총괄"})
+        self.assertEqual(data["members"][6]["name"], "사람7")
 
 
 class TestBuildFailures(unittest.TestCase):
     """구조 오류가 있으면 실패 코드와 파일명·원인을 출력하고 기존 결과물을 보존해야 한다."""
 
-    def assertFails(self, mutate, expect):
+    def assertFails(self, mutate, expect, template=None):
+        """template 에 장 ID 를 주면 그 장을 공통 템플릿으로 바꾼 상태에서 정상 빌드를 확인한 뒤 망가뜨린다."""
         with ProjectCopy() as pc:
+            if template:
+                pc.use_template(template)
             code, log = run_build(pc.root)
             self.assertEqual(code, 0, log)
             good = pc.path("dist/textbook.html").read_bytes()
@@ -159,56 +198,57 @@ class TestBuildFailures(unittest.TestCase):
         self.assertIn("chapters/ch05.html", log)
 
     def test_missing_marker(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch02.html", "<!-- CHAPTER_JS_END -->", ""), "필수 마커 누락")
+        self.assertFails(lambda pc: pc.edit("chapters/ch02.html", "<!-- CHAPTER_JS_END -->", ""), "필수 마커 누락", "ch02")
 
     def test_duplicate_marker(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch02.html", "<!-- CHAPTER_CSS_END -->",
-                                            "<!-- CHAPTER_CSS_END --><!-- CHAPTER_CSS_END -->"), "마커 중복")
+                                            "<!-- CHAPTER_CSS_END --><!-- CHAPTER_CSS_END -->"), "마커 중복", "ch02")
 
     def test_id_prefix(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch01.html", 'id="ch01-s1"', 'id="s1"'), "로 시작해야 합니다")
+        self.assertFails(lambda pc: pc.edit("chapters/ch01.html", 'id="ch01-s1"', 'id="s1"'), "로 시작해야 합니다", "ch01")
 
     def test_radio_name_prefix(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch01.html", '<p class="todo">직관적',
-                                            '<input type="radio" name="q1"><p class="todo">직관적'), 'name="q1"')
+        self.assertFails(lambda pc: pc.edit("chapters/ch01.html", "</header>",
+                                            '</header><input type="radio" name="q1">'), 'name="q1"', "ch01")
 
     def test_duplicate_id_across_files(self):
         # 다른 장의 ID 를 그대로 복사한 경우 (접두사 오류 + 중복)
-        self.assertFails(lambda pc: pc.edit("chapters/ch02.html", 'id="ch02-s1"', 'id="ch01-s1"'), "ch01-s1")
+        self.assertFails(lambda pc: (pc.use_template("ch01"), pc.edit("chapters/ch02.html", 'id="ch02-s1"', 'id="ch01-s1"')),
+                         "ch01-s1", "ch02")
 
     def test_wrong_register_key(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch03.html", "registerChapter('ch03'", "registerChapter('ch01'"),
-                         "잘못된 장 등록 키")
+        self.assertFails(lambda pc: pc.edit("chapters/ch03.html", "registerChapter('ch03'", "registerChapter('ch01'", count=-1),
+                         "잘못된 장 등록 키", "ch03")
 
     def test_unscoped_css(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch06.html", "/* 필요할 때만 추가",
-                                            "h2{color:red}\n/* 필요할 때만 추가"), "CSS 선택자 'h2'")
+                                            "h2{color:red}\n/* 필요할 때만 추가"), "CSS 선택자 'h2'", "ch06")
 
     def test_keyframes_prefix(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch06.html", "/* 필요할 때만 추가",
-                                            "@keyframes spin{to{opacity:0}}\n/* 필요할 때만 추가"), "@keyframes")
+                                            "@keyframes spin{to{opacity:0}}\n/* 필요할 때만 추가"), "@keyframes", "ch06")
 
     def test_h2_without_anchor(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch07.html", "</header>", "</header><h2>id 없는 제목</h2>"),
-                         "<h2> 에 id 가 없고")
+                         "<h2> 에 id 가 없고", "ch07")
 
     def test_broken_internal_link(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch08.html", '<p class="todo">직관적',
-                                            '<a href="#ch08-nowhere">x</a><p class="todo">직관적'), "가리키는")
+        self.assertFails(lambda pc: pc.edit("chapters/ch08.html", "</header>",
+                                            '</header><a href="#ch08-nowhere">x</a>'), "가리키는", "ch08")
 
     def test_nested_document_tags(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch09.html", "</header>", "</header><body></body>"), "<body>")
+        self.assertFails(lambda pc: pc.edit("chapters/ch09.html", "</header>", "</header><body></body>"), "<body>", "ch09")
 
     def test_script_inside_content(self):
-        self.assertFails(lambda pc: pc.edit("chapters/ch09.html", "</header>", "</header><script>1</script>"), "<script>")
+        self.assertFails(lambda pc: pc.edit("chapters/ch09.html", "</header>", "</header><script>1</script>"), "<script>", "ch09")
 
     def test_external_image(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch10.html", "</header>",
-                                            '</header><img src="https://example.com/a.png" alt="">'), "외부 리소스")
+                                            '</header><img src="https://example.com/a.png" alt="">'), "외부 리소스", "ch10")
 
     def test_fetch_forbidden(self):
         self.assertFails(lambda pc: pc.edit("chapters/ch10.html", "'use strict';", "'use strict'; fetch('data.json');"),
-                         "fetch()")
+                         "fetch()", "ch10")
 
     def test_invalid_json(self):
         self.assertFails(lambda pc: pc.path("chapters.json").write_text("{", encoding="utf-8"), "JSON 형식 오류")
@@ -217,7 +257,7 @@ class TestBuildFailures(unittest.TestCase):
         self.assertFails(lambda pc: pc.edit("chapters.json", '"owner": "팀원 6"', '"owner": "팀원 9"'), "members 에 없습니다")
 
     def test_appendix_id_prefix(self):
-        self.assertFails(lambda pc: pc.edit("appendix/review.html", 'id="ap-review-part1"', 'id="part1"'), "ap-review-")
+        self.assertFails(lambda pc: pc.edit("appendix/glossary.html", 'id="ap-glossary-part1"', 'id="part1"'), "ap-glossary-")
 
 
 class TestTemplateAndContent(unittest.TestCase):
